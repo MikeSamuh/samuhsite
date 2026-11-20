@@ -697,3 +697,15 @@ the open tab's. The tiers' and the assessments' buttons are under the head
 at desktop width, under the panel on a phone. The sprint's button reads
 "Book an Executive Sprint". About's bios open on three lines with a Read
 more button (Jake, 17 Nov). — Wilfred
+
+**2026-11-20 — About's bios open on the whole first paragraph.**
+Each person's bio shows its first paragraph in full, not three lines of it,
+and Read more opens the rest. A bio of one paragraph has no button. — Wilfred
+
+**2026-11-20 — Eyebrows in the text colour, Supported first, a slower carousel.**
+From the call of 20 November. Eyebrows, the stage's line and the tabs' tags
+are the text colour, not cyan: blue only where it is needed (Calina). On
+Solutions the Supported sprint is the first tab and Self-guided the second,
+and the contact form lists them in that order (Rahul); Self-guided is to be
+renamed later. The testimonial carousel changes every 9 seconds, was 5.55.
+— Wilfred

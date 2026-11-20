@@ -905,7 +905,8 @@
   font-size: 15px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  /* the text colour, not cyan (Calina, 20 Nov 2026: less blue) */
+  color: var(--text);
   margin: 0 0 26px;
   display: flex;
   align-items: center;

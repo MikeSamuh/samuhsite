@@ -1265,7 +1265,7 @@
 .L-stage { --stage-art: 220px; display: grid; grid-template-columns: minmax(0, 1fr) var(--stage-art); gap: 10px 40px; align-items: center; padding-bottom: calc(56px * var(--space, 1)); }
 .L-stage + .L-stage { border-top: var(--rule-thin) solid var(--border); padding-top: calc(56px * var(--space, 1)); }
 .L-stage:last-child { padding-bottom: 0; }
-.L-stage-line { grid-column: 1 / -1; order: -3; margin: 0; color: var(--accent); }
+.L-stage-line { grid-column: 1 / -1; order: -3; margin: 0; }
 .L-stage-verb { grid-column: 1 / -1; order: -2; margin: 0 0 6px; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 2.2cqw, 28px); line-height: 1.2; }
 .L-stage-copy { display: grid; gap: 8px; }
 .L-stage-copy .L-mid { font-size: 17px; max-width: 48ch; transition: color calc(var(--dur) * 2) var(--ease); }
@@ -1333,9 +1333,8 @@
 .L-person-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
 .L-person-text { display: grid; row-gap: 6px; }
 .L-person p + p { margin-top: 8px; }
-/* shut: the first paragraph's first three lines; the button opens the rest */
+/* shut: the whole first paragraph; the button opens the rest */
 .L-person-bio:not([data-open]) p:not(:first-child) { display: none; }
-.L-person-bio:not([data-open]) p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .L-person-more { justify-self: start; margin-top: 8px; padding: 6px 0; background: none; border: 0; border-bottom: var(--rule-thin) solid currentColor; font: inherit; font-size: 15px; color: var(--accent); cursor: pointer; transition: color var(--dur) var(--ease); }
 .L-person-more:hover { color: var(--text); }
 .L-person-more:focus-visible { outline: var(--rule-fat) solid var(--accent-2); outline-offset: 4px; }
@@ -2155,7 +2154,7 @@
   .L-page[data-comp="comp-editorial"] .L-exec-stages .L-stage-text :is(.L-stage-line, .L-stage-verb) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .L-page[data-comp="comp-editorial"] .L-sec-h .L-head .L-stage-now { display: block; order: 5; width: 100%; margin-top: var(--now-gap, 28px); }
   .L-stage-now .L-kick-swap { display: grid; gap: 10px; }
-  .L-page[data-comp="comp-editorial"] .L-sec-h .L-head .L-stage-now .L-stage-line { order: 0; color: var(--accent); margin: 0; }
+  .L-page[data-comp="comp-editorial"] .L-sec-h .L-head .L-stage-now .L-stage-line { order: 0; margin: 0; }
   .L-page[data-comp="comp-editorial"] .L-sec-h .L-head .L-stage-now .L-stage-verb { order: 1; }
   .L-stage-now .L-stage-verb { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 2.2cqw, 28px); line-height: 1.2; color: var(--text); }
   .L-page[data-comp="comp-editorial"] .L-exec-stages .L-stage-art { display: none; }
@@ -2182,11 +2181,11 @@
 
 /* Solutions, 16 Nov 2026: the tiers and the assessments as tabs over one
    panel, in the column beside the head as every other section is. The
-   labels are the cyan of the eyebrow in the body face, the answers in the
+   labels are the eyebrow's colour in the body face, the answers in the
    text colour, the same rows under every tab */
 .L-tabs { display: flex; gap: 0; margin: 0 0 calc(18px * var(--space, 1)); border-bottom: var(--rule-thin) solid var(--border); }
 .L-tab { flex: 1 1 0; min-width: 0; display: grid; gap: 6px; align-content: end; text-align: left; padding: 0 16px 14px 0; margin: 0 0 calc(var(--rule-thin) * -1); background: none; border: 0; border-bottom: var(--rule-fat) solid transparent; border-radius: 0; color: var(--muted); font: inherit; cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
-.L-tab-tag { font-size: 13px; line-height: 1.3; color: var(--accent-2); }
+.L-tab-tag { font-size: 13px; line-height: 1.3; color: var(--text); }
 .L-tab-name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, 2.2cqw, 28px); line-height: 1.1; }
 .L-tab:hover { color: var(--text); }
 .L-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }

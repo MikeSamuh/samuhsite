@@ -229,7 +229,7 @@ function Stages({ figures, c, tag, listRef, figRef, stage }: { figures?: boolean
 /** Contact, with the form's dropdown opened on what the button was under
  *  (Wilfred, 17 Nov 2026). The keys are the form's interests in the content layer. */
 const talkAbout = (key: "executive-sprints" | "self-guided" | "supported" | "orgq" | "workshops") => `${ROUTES.contact}?interest=${key}`;
-const TIER_KEYS = ["self-guided", "supported"] as const;
+const TIER_KEYS = ["supported", "self-guided"] as const;
 
 /** The active stage's line and verb, under the section's title (Wilfred,
  *  17 Nov 2026): a copy for the eye, where the stages swap in place. The
@@ -529,8 +529,9 @@ function Insights() {
 // The team comes first and one person to a row (Wilfred, 5 Nov 2026), so
 // the people are the page's most prominent thing. What we believe closes
 // the page (Wilfred, 6 Nov 2026)
-// A bio opens on its first few lines, and a button under it opens the rest
-// (Jake, 17 Nov 2026: too much shown for each person at first). The whole
+// A bio opens on its first paragraph, and a button under it opens the rest
+// (Jake, 17 Nov 2026: too much shown for each person at first; Wilfred,
+// 20 Nov 2026: the whole first paragraph, not three lines of it). The whole
 // bio stays in the page, so a crawler and a screen reader's find still
 // reach it; the closed state is CSS's
 function Person({ name, role, bio, about, photo }: AboutContent["team"]["members"][number]) {
@@ -546,7 +547,7 @@ function Person({ name, role, bio, about, photo }: AboutContent["team"]["members
         <div className="L-person-bio" id={id} data-open={open || undefined}>
           {paras.length ? paras.map((x, i) => <p key={i}>{x}</p>) : <p>{bio}</p>}
         </div>
-        {paras.length ? (
+        {paras.length > 1 ? (
           <button type="button" className="L-person-more" aria-expanded={open} aria-controls={id} aria-label={`${open ? "Read less" : "Read more"} about ${name}`} onClick={() => setOpen((v) => !v)}>
             {open ? "Read less" : "Read more"}
           </button>

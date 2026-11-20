@@ -324,7 +324,7 @@ export const DEFAULTS = {
     // the sprints (call of 6 Nov 2026): on the platform, two tiers, then
     // Executive Team Sprints, which was Guided and is the main offering.
     // No price on the tiers (Wilfred, 16 Nov 2026): the two are tabs, the
-    // same rows under each
+    // same rows under each. Supported is the first tab (Rahul, 20 Nov 2026)
     tiers: {
       kicker: "Sprints",
       title: "Then the 90-day sprint.",
@@ -332,16 +332,16 @@ export const DEFAULTS = {
       // under each tier, to /contact with that tier picked (17 Nov 2026)
       button: "Talk to us about this sprint",
       items: [
-        { tag: "Option 1", name: "Self-guided", what: "On the platform. The team works through the sprint on its own.", who: "Teams with a strong leader who want the method without the meetings, and organizations rolling it out across many teams.", get: "The team process, two TeamQ measures a year, and the material to run one ritual for ninety days." },
-        { tag: "Option 2", name: "Supported", what: "Self-guided plus periodic support calls from the Samuh team.", who: "Teams that want a second pair of eyes at the moments that matter: choosing the practice, and the check-in at day 45.", get: "Everything in Self-guided, with scheduled calls to read the data together and keep the ritual on track." },
+        { tag: "Option 1", name: "Supported", what: "On the platform, with periodic support calls from the Samuh team.", who: "Teams that want a second pair of eyes at the moments that matter: choosing the practice, and the check-in at day 45.", get: "The team process, two TeamQ measures a year, and the material to run one ritual for ninety days, with scheduled calls to read the data together and keep the ritual on track." },
+        { tag: "Option 2", name: "Self-guided", what: "On the platform. The team works through the sprint on its own.", who: "Teams with a strong leader who want the method without the meetings, and organizations rolling it out across many teams.", get: "The team process, two TeamQ measures a year, and the material to run one ritual for ninety days." },
       ],
       rowWhat: "What it is",
       rowWho: "Who it is for",
       rowGet: "What you get",
       rows: [
-        { label: "Support calls", a: "Not included", b: "Scheduled" },
+        { label: "Support calls", a: "Scheduled", b: "Not included" },
         { label: "TeamQ baseline and re-measure", a: "Included", b: "Included" },
-        { label: "Ritual keeper coaching", a: "Self-directed", b: "At check-ins" },
+        { label: "Ritual keeper coaching", a: "At check-ins", b: "Self-directed" },
       ],
       note: "A sprint is ninety days: one practice, co-created, iterated inside the team’s regular work, and measured again at the end.",
     },
@@ -459,8 +459,8 @@ export const DEFAULTS = {
       interestedIn: "and I’m interested in",
       interests: [
         { key: "executive-sprints", label: "Executive Team Sprints" },
-        { key: "self-guided", label: "a Self-guided sprint" },
         { key: "supported", label: "a Supported sprint" },
+        { key: "self-guided", label: "a Self-guided sprint" },
         { key: "leadq", label: "LeadQ" },
         { key: "teamq", label: "TeamQ" },
         { key: "orgq", label: "OrgQ" },
