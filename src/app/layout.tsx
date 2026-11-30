@@ -3,6 +3,7 @@ import { Marcellus, Inter, Gilda_Display, IBM_Plex_Mono } from "next/font/google
 import { Analytics } from "@vercel/analytics/next";
 import { UtmCapture } from "@/components/lead/UtmCapture";
 import { GoogleTag } from "@/components/GoogleTag";
+import { MetaPixel } from "@/components/MetaPixel";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/seo";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
         {/* GA4 once NEXT_PUBLIC_GA_ID is set; Vercel Analytics once it is
             switched on for the project. Both read in the admin's Analytics tab */}
         <GoogleTag />
+        <MetaPixel />
         <Analytics />
       </body>
     </html>

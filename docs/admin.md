@@ -119,7 +119,9 @@ ones in CLAUDE.md, `docs/brief.md` and `docs/assets.md`.
 (`src/lib/admin/ga4.ts`), cached ten minutes. The GA4 tag itself is in the
 root layout and switches on with `NEXT_PUBLIC_GA_ID`. Vercel Analytics is
 on the page too and reports once it is enabled on the project; it has no
-read API, so the tab links out.
+read API, so the tab links out. The Meta Pixel (`src/components/MetaPixel.tsx`)
+sits beside them and renders on the production deployment only; its
+numbers are read in Meta's Events Manager, not here.
 
 ## Setting it up on Vercel
 
