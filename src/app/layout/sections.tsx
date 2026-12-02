@@ -1121,7 +1121,25 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
         {def.id === "meaning" && !copy.thesisWithMeaning && (copy.revealIntro ? <Reveal><Dictionary d={h.dictionary} /></Reveal> : <Dictionary d={h.dictionary} />)}
 
         {/* who we work with carries its own head, beside the picture */}
-        {def.id === "who" && <Who c={h.who} />}
+        {def.id === "who" && v === "morph" && <Who c={h.who} />}
+
+        {/* the team states (2 Dec 2026): each card a state a leader knows, in their own words */}
+        {def.id === "who" && v === "cards" && (
+          <>
+            <Head def={headOf(h.states)} />
+            <div className="L-states-wrap">
+              <ul className="L-states">
+                {h.states.items.map((it) => (
+                  <li className="card L-state" key={it.name}>
+                    <h3>{it.name}</h3>
+                    <p>&ldquo;{it.quote}&rdquo;</p>
+                  </li>
+                ))}
+              </ul>
+              {h.states.ahead ? <p className="L-states-ahead">{h.states.ahead}</p> : null}
+            </div>
+          </>
+        )}
 
         {def.id === "circles" && v === "nested" && (
           <>
@@ -1199,9 +1217,8 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
           <>
             <Head def={headOf(h.case)} />
             <div className="L-case-wrap">
-            {copy.caseWithResearch ? (
-              <ReportCard cls="L-case-research" onlyDownload report={g.report} />
-            ) : null}
+            {/* the Work Culture Report came out of this section on 2 Dec 2026
+                (the site map): it is on The Science, Insights and the footer */}
             {copy.caseWithResearch ? (
               /* the case study in the report's shape: a portrait cover, the
                  mark and the tag on black, beside the line and the numbers.

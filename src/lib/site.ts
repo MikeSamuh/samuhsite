@@ -33,7 +33,7 @@ export const SITE: Site = {
   // Then Mike's call the same day: the funnel narrows to the free LeadQ,
   // the tool sits straight under the circles with nothing explained
   // around it, and the thesis band goes
-  layout: { ...BASE, sections: { ...BASE.sections, who: "who-morph", circles: "circles-morph", thesis: "thesis-band", cards: "cards-one" } },
+  layout: { ...BASE, sections: { ...BASE.sections, who: "who-cards", circles: "circles-morph", thesis: "thesis-band", cards: "cards-one" } },
   // About, Methodology, Solutions, Insights (Wilfred, 11 Nov 2026); the lists under each are NAV_MENUS
   nav: { links: ["about", "process", "solutions", "insights"], brand: "icons" },
   // the metaphor cards came off the home on 6 Nov 2026: they are a landing
@@ -46,6 +46,8 @@ export const SITE: Site = {
   // the sitemap of 11 Nov 2026: who we work with, on the org chart, comes
   // in ahead of the circles, and the closing block of three links ("offer")
   // is off; the FAQ ends the page
+  // 2 Dec 2026, the site map again: section 3 is the team states, as
+  // cards; the people and their rings are off ("who-morph" has them)
   order: ["hero", "meaning", "who", "circles", "voices", "case", "faq"],
   copy: {
     heroLede: null,
@@ -60,14 +62,14 @@ export const SITE: Site = {
     ],
     revealIntro: true,
     // every section after the pinned ones fades up the same way (16 Nov 2026)
-    revealSections: ["tool", "voices", "case", "faq"],
+    revealSections: ["who", "tool", "voices", "case", "faq"],
     startSub: null,
     // TODO(content): the tool asks for the assessment, draft words
     tool: {
       kicker: "TeamQ",
-      title: "Find your team’s hidden performance tax",
+      title: "Want to explore your team’s performance?",
       pitch: null,
-      cta: "Take LeadQ, free",
+      cta: "Take LeadQ",
       ctaHref: "/#assess",
     },
     // the client's network background, until the real film arrives. Not

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { DEFAULTS, type HomeContent, type StartContent } from "@/lib/content/defaults";
 import { StartEmail } from "@/components/start/StartEmail";
 import { mark } from "@/lib/content/shared";
-import { MHQ_BANDS, MHQ_SCALE, mhqBand } from "@/lib/tokens";
-import { TAX_STEPS, days as fmtDays, money } from "@/lib/performance-tax";
+import { DIAL, days as fmtDays, money, teamCost } from "@/lib/performance-tax";
+import { REPORT } from "@/lib/report";
 
 // Where others focus, where we focus, then what we aspire to, in one
 // picture. The section is a tall track; its content pins while the visitor
@@ -21,17 +21,16 @@ import { TAX_STEPS, days as fmtDays, money } from "@/lib/performance-tax";
 // 2 November 2026; its geometry stays only so the shapes still interpolate.
 // Between the circles and that beat a call-out holds the stage alone
 // (Wilfred, 16 Nov 2026): how Samuh finds the tax, and with whom.
-// In its place (Wilfred, 6 Nov 2026) a fourth beat in steps (three then,
-// six since 17 Nov 2026, one for each band, Distressed first): the
-// circles give way to three hollow people, the team, and water rises
-// through all three as one level, a struggling team environment, then a
-// managing one, then thriving, when the team is full. Beside them the
-// capacity meter from the TeamQ section steps up through the same three
-// MHQ windows, and under it a readout gives each step's days lost and the
-// performance tax per person per year, from the client's sheet
-// (src/lib/performance-tax.ts). The last step says the tax is gone, and
-// the CTA to find your own follows under the people. Scrolling back
-// reverses it. No animation library: the scroll position is the clock,
+// In its place (Wilfred, 6 Nov 2026) a fourth beat: the circles give way
+// to three hollow people, the team, and water rises through all three as
+// one level. Beside them a dial of the work environment, tagged at its
+// two ends alone, toxic and thriving. One scroll since 2 Dec 2026 (the
+// client's site map; it was six steps, a hold on each): the needle sweeps
+// from the foot of the dial on the left to the foot on the right and never
+// stops between, and under the picture the days lost per person and the
+// annual cost for a team of ten change with it, in proportion, between the
+// client's two ends (src/lib/performance-tax.ts). The CTA follows under
+// the people. Scrolling back reverses it. No animation library: the scroll position is the clock,
 // and the geometry is interpolated; only the water's surface runs on its
 // own time.
 //
@@ -92,12 +91,10 @@ const GROW = { from: 0.2, to: 0.95 };
 /** three beats on the pinned scroll (Wilfred, 2 Nov 2026): the enterprise
  *  alone, then the individual appears at its centre, then the team arrives
  *  between them */
-/** the track grew when the steps went from three to six (17 Nov 2026):
- *  the beats keep the shares they were tuned at and TRACK, the old travel
- *  over the new (layout.css, the section's min-height), puts them on the
- *  longer track, so each still takes the scroll it took */
-const TRACK = 0.647;
-const span = (from: number, to: number) => ({ from: from * TRACK, to: to * TRACK });
+/** the shares are of the track as it is in layout.css (the section's
+ *  min-height, 865vh): the six steps and their longer track went on
+ *  2 Dec 2026, and the beats before them take the scroll they always took */
+const span = (from: number, to: number) => ({ from, to });
 const INDIVIDUAL = span(0.03, 0.105);
 const ARRIVE = span(0.15, 0.2325);
 /** the call-out between the circles and the people (Wilfred, 16 Nov 2026):
@@ -106,21 +103,19 @@ const ARRIVE = span(0.15, 0.2325);
 const AWAY = span(0.27, 0.3075);
 const SAY = span(0.2925, 0.33);
 const SAID = span(0.3825, 0.4125);
-/** the fourth beat (6 Nov 2026): the circles cross to three people (PEOPLE),
- *  then the steps, each the water rising to the next level and the
- *  meter and readout moving with it; the CTA last. The Venn never comes */
+/** the fourth beat (6 Nov 2026): the circles cross to three people
+ *  (PEOPLE), then one sweep of the dial, a little over two screens of
+ *  scroll, the water, the needle and the figures moving with it; the CTA
+ *  last. The Venn never comes */
 const PEOPLE = span(0.39, 0.465);
-/** each step is a short move and a long hold, most of a screen of scroll,
- *  so a step is not scrolled past by accident (Wilfred, 16 Nov 2026) */
-const STEP = { first: 0.49, move: 0.05, every: 0.14 };
-const STEPS = TAX_STEPS.map((_, j) => span(STEP.first + j * STEP.every, STEP.first + j * STEP.every + STEP.move));
+const SWEEP = span(0.49, 0.79);
 /** the ask comes in, then holds the stage alone for a screen of scroll,
- *  a section of its own (Wilfred, 17 Nov 2026): the track's last tenth */
-const CTA = span(STEP.first + TAX_STEPS.length * STEP.every + 0.02, STEP.first + TAX_STEPS.length * STEP.every + 0.07);
+ *  a section of its own (Wilfred, 17 Nov 2026) */
+const CTA = span(0.81, 0.86);
 
 /** the three people, hollow, in a row where the team circle was. One
- *  water level fills all three, held to their insides; the level is the step's place on the MHQ
- *  scale, and the last step fills them. The surface is two slow waves,
+ *  water level fills all three, held to their insides; the level is how far
+ *  the dial has swept, nearly empty at toxic and full at thriving. The surface is two slow waves,
  *  calming as the team fills */
 // the drawing is the client's own (17 Nov 2026), placed and never redrawn:
 // two masks cut from it by scripts/figures/team.py, its lines and the
@@ -130,14 +125,12 @@ const TEAM_H = 250;
 const TEAM_W = (TEAM_H * 1280) / 772;
 const TEAM = { x: FRAME.w / 2 - TEAM_W / 2, y: 56, w: TEAM_W, h: TEAM_H, lines: "/icons/home-team-lines.png", fill: "/icons/home-team-fill.png" };
 const WATER = { x0: 100, x1: 540, top: TEAM.y, bottom: TEAM.y + TEAM.h, amp: 4, step: 16 };
-/** how full the team is at each step: the window's middle on the scale, the last step full */
-const LEVELS = TAX_STEPS.map((t, j) => (j === TAX_STEPS.length - 1 ? 1 : ((t.from + t.to) / 2 - MHQ_SCALE.min) / (MHQ_SCALE.max - MHQ_SCALE.min)));
-/** where the needle points at each step: the window's middle, inside its band */
-const SCORES = TAX_STEPS.map((t) => (t.from + t.to) / 2);
-/** where each step's needle sits along the meter's gradient, 0 at the pink
- *  end and 1 at the cyan: the gradient runs across the arc, left to right.
- *  The step's figures take that colour (Wilfred, 16 Nov 2026) */
-const TINTS = SCORES.map((sc) => (1 - Math.cos(((sc - MHQ_SCALE.min) / (MHQ_SCALE.max - MHQ_SCALE.min)) * Math.PI)) / 2);
+/** how full the team is along the sweep: a little water at the toxic end, full at the thriving */
+const levelAt = (sweep: number) => lerp(0.05, 1, sweep);
+/** where the needle sits along the dial's gradient, 0 at the pink end and
+ *  1 at the cyan: the gradient runs across the arc, left to right. The
+ *  figures take that colour (Wilfred, 16 Nov 2026) */
+const tintAt = (sweep: number) => (1 - Math.cos(sweep * Math.PI)) / 2;
 /** the water's outline at a level, its surface at time t (seconds) */
 function waterPath(level: number, t: number): string {
   const surface = WATER.bottom - (WATER.bottom - WATER.top + 6) * level;
@@ -150,20 +143,10 @@ function waterPath(level: number, t: number): string {
   return `${d} L ${WATER.x1} ${WATER.bottom} Z`;
 }
 
-/** the meter: the TeamQ section's half circle, from -100 on the left to
- *  200 on the right, the bands along it and a needle that steps through
- *  the steps' windows, resting in the middle of each */
-const GAUGE = { cx: 100, cy: 100, r: 78, gap: 1.6 };
-const gAngle = (score: number) => 180 - ((score - MHQ_SCALE.min) / (MHQ_SCALE.max - MHQ_SCALE.min)) * 180;
-const gPoint = (deg: number) => {
-  const rad = (deg * Math.PI) / 180;
-  return { x: GAUGE.cx + GAUGE.r * Math.cos(rad), y: GAUGE.cy - GAUGE.r * Math.sin(rad) };
-};
-const gArc = (from: number, to: number) => {
-  const a = gPoint(gAngle(from) - GAUGE.gap);
-  const b = gPoint(gAngle(to) + GAUGE.gap);
-  return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${GAUGE.r} ${GAUGE.r} 0 0 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
-};
+/** the dial: the TeamQ section's half circle, one arc from the foot on
+ *  the left, toxic, to the foot on the right, thriving */
+const GAUGE = { cx: 100, cy: 100, r: 78 };
+const GAUGE_ARC = `M ${GAUGE.cx - GAUGE.r} ${GAUGE.cy} A ${GAUGE.r} ${GAUGE.r} 0 0 1 ${GAUGE.cx + GAUGE.r} ${GAUGE.cy}`;
 
 /** how each circle moves, the Circles diagram's numbers. share: how much
  *  of the tether it takes. lag: follow time in --dur units. float: idle
@@ -200,9 +183,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 /** where a stretch of the track has got to, eased, 0 before it and 1 after */
 const over = (p: number, span: { from: number; to: number }) => ease(clamp((p - span.from) / (span.to - span.from)));
-/** how full the team is, from the steps' progress: each step lifts
- *  the water from the last level to its own */
-const levelAt = (steps: number[]) => steps.reduce((acc, t, j) => lerp(acc, LEVELS[j], t), 0);
+/** the same, uneased: the sweep follows the scroll as it is, so the
+ *  figures move the moment the page does */
+const along = (p: number, span: { from: number; to: number }) => clamp((p - span.from) / (span.to - span.from));
 
 /** the circles at this point of the travel: g is the growth from the dot,
  *  i the individual's arrival, q the team's arrival (the individual rises
@@ -283,7 +266,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       m.current.q = over(next, ARRIVE);
       m.current.e = over(next, PEOPLE);
       m.current.away = over(next, AWAY);
-      m.current.level = levelAt(STEPS.map((sp) => over(next, sp)));
+      m.current.level = levelAt(along(next, SWEEP));
       stage.style.setProperty("--h", over(enter, HEAD).toFixed(4));
       stage.style.setProperty("--c", over(next, CTA).toFixed(4));
       // the ask takes the whole stage (Wilfred, 17 Nov 2026): how far the
@@ -324,7 +307,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   const i = over(p, INDIVIDUAL);
   const q = over(p, ARRIVE);
   const e = over(p, PEOPLE);
-  const steps = STEPS.map((sp) => over(p, sp));
+  const sweep = along(p, SWEEP);
   const joined = i > 0.5;
   const arrived = q > 0.5;
   const people = e > 0.5;
@@ -333,18 +316,12 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   const saying = over(p, SAY) > 0.5 && over(p, SAID) < 0.5;
   // the circles hold their nested shape while they fade (no Venn)
   const shapes = shapesAt(0, q, g, i);
-  const level = levelAt(steps);
-  // the needle: before the first step it waits a little below the first
-  // window (the foot of the scale, now the first is Distressed), then
-  // steps through them; the band under it lights
-  const meter = steps.reduce((acc, t, j) => lerp(acc, SCORES[j], t), Math.max(MHQ_SCALE.min, SCORES[0] - 30));
-  const meterBand = mhqBand(meter);
-  const meterTurn = 180 - gAngle(meter);
-  /** each readout's presence: in over the second half of its step's move,
-   *  out over the first half of the next, so two are never on screen
-   *  together (Wilfred, 17 Nov 2026: they crossed and read as a muddle) */
-  const readouts = steps.map((t, j) => clamp(t * 2 - 1) * (1 - clamp((steps[j + 1] ?? 0) * 2)));
-  const stepNow = steps.reduce((acc, t) => (t > 0.5 ? acc + 1 : acc), 0);
+  const level = levelAt(sweep);
+  // the needle: flat to the left at toxic, flat to the right at thriving,
+  // and the scroll between them is its whole travel
+  const meterTurn = 180 * sweep;
+  // the figures under the picture, moving in proportion between the two ends
+  const lost = lerp(DIAL.toxic, DIAL.thriving, sweep);
   // the ask has the stage: the head, the meter and the readout are gone
   const asking = over(p, CTA) > 0.5;
 
@@ -446,29 +423,6 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
     return () => { stop(); io.disconnect(); };
   }, []);
 
-  // the meter's bands are a way through the steps (Wilfred, 16 Nov 2026):
-  // a band takes the page to the step nearest it on the scale, by
-  // scrolling, since the scroll is the clock. Every band has its own
-  // step (src/lib/performance-tax.ts)
-  const stepOf = (b: { min: number; max: number }) => {
-    const mid = (b.min + b.max) / 2;
-    return SCORES.reduce((best, sc, j) => (Math.abs(sc - mid) < Math.abs(SCORES[best] - mid) ? j : best), 0);
-  };
-  const goStep = (j: number) => {
-    const track = root.current?.closest<HTMLElement>(".L-sec");
-    const stage = root.current?.closest<HTMLElement>(".L-wrap");
-    if (!track || !stage) return;
-    const rect = track.getBoundingClientRect();
-    const cs = getComputedStyle(track);
-    const padTop = parseFloat(cs.paddingTop) || 0;
-    const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
-    const travel = rect.height - padTop - (parseFloat(cs.paddingBottom) || 0) - stage.offsetHeight;
-    // the step at rest: after its own move, before the next begins
-    const at = (STEPS[j].to + (STEPS[j + 1]?.from ?? CTA.from)) / 2;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: window.scrollY + rect.top + padTop - navH + travel * at, behavior: still ? "auto" : "smooth" });
-  };
-
   const keyHover = (k: Key) => (ev: React.PointerEvent) => { if (ev.pointerType !== "touch") setHotIfChanged([k]); };
   const on = (k: Key) => hot.includes(k) || undefined;
 
@@ -505,13 +459,12 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
               ))}
             </dl>
           ))}
-          {/* the fourth beat's left side: the meter from the TeamQ section
-              stepping through the windows. The readout for the
-              step (the window, the days, the money) is under the picture,
-              across the section; they share one cell and take turns */}
+          {/* the fourth beat's left side: the dial, its two ends tagged
+              and nothing between (the site map, 2 Dec 2026). The figures
+              are under the picture, across the section */}
           <div className="L-fm-legend L-fm-meter L-fm-in" aria-hidden={!people || asking || undefined}>
             <span className="L-cap">{words.howLabel}</span>
-            <svg className="capacity-gauge L-fm-gauge" viewBox="0 0 200 116" role="group" aria-label={`A meter at ${meterBand.name}, stepping from ${mhqBand(SCORES[0]).name} to ${mhqBand(SCORES[SCORES.length - 1]).name}`}>
+            <svg className="capacity-gauge L-fm-gauge" viewBox="0 0 200 116" role="img" aria-label={`A dial of the ${words.howLabel.toLowerCase()}, from ${words.dialLow} to ${words.dialHigh}`}>
               {/* the brand's two colours along the arc (Wilfred, 6 Nov 2026): pink
                   at the left end, cyan at the right, blended between */}
               <defs>
@@ -520,23 +473,11 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
                   <stop offset="1" style={{ stopColor: "var(--accent-2)" }} />
                 </linearGradient>
               </defs>
-              {[...MHQ_BANDS].reverse().map((b) => (
-                <path
-                  key={b.id}
-                  d={gArc(b.min, b.max)}
-                  className="gauge-band L-fm-band"
-                  data-on={b.id === meterBand.id || undefined}
-                  role="button"
-                  tabIndex={people && !asking ? 0 : -1}
-                  aria-label={`${b.name}: show a ${(words.steps?.[stepOf(b)]?.label ?? "").replace(/^A /, "")}`}
-                  onClick={() => goStep(stepOf(b))}
-                  onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); goStep(stepOf(b)); } }}
-                />
-              ))}
+              <path d={GAUGE_ARC} className="gauge-band" data-on />
               <line className="gauge-needle L-fm-needle" x1={GAUGE.cx - GAUGE.r + 18} y1={GAUGE.cy} x2={GAUGE.cx - GAUGE.r - 14} y2={GAUGE.cy} style={{ transform: `rotate(${meterTurn.toFixed(2)}deg)` }} />
-              <text className="L-fm-gauge-word" x={GAUGE.cx} y={GAUGE.cy - 4}>{meterBand.name}</text>
+              <text className="L-fm-gauge-end" x={GAUGE.cx - GAUGE.r - 14} y={GAUGE.cy + 14}>{words.dialLow}</text>
+              <text className="L-fm-gauge-end" x={GAUGE.cx + GAUGE.r + 14} y={GAUGE.cy + 14} textAnchor="end">{words.dialHigh}</text>
             </svg>
-            <p className="L-fm-meter-line">{words.source}</p>
           </div>
         </div>
       </div>
@@ -554,7 +495,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
           className="L-c-svg"
           viewBox={`0 0 ${FRAME.w} ${FRAME.h}`}
           role="img"
-          aria-label={saying ? "" : people ? "Three people, filling with water as the capacity meter steps up" : arrived ? "Three nested circles: enterprise, team, individual" : joined ? "Two nested circles: enterprise and individual" : "One circle: the enterprise"}
+          aria-label={saying ? "" : people ? "Three people, filling with water as the dial moves from toxic to thriving" : arrived ? "Three nested circles: enterprise, team, individual" : joined ? "Two nested circles: enterprise and individual" : "One circle: the enterprise"}
           onPointerMove={onMove}
           onPointerLeave={onLeave}
           onClick={(ev) => { const ks = hit(toFrame(ev)); setHotIfChanged(same(ks, m.current.hot) ? [] : ks); }}
@@ -596,38 +537,31 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
         {/* the end of the beat: the team is full, and the ask follows
             (Wilfred, 6 Nov 2026: the CTA moved up here from the foot of the page) */}
         {cta ? (
-          <div className="L-fm-cta" aria-hidden={stepNow < TAX_STEPS.length || undefined}>
+          <div className="L-fm-cta" aria-hidden={!asking || undefined}>
             <p className="L-fm-cta-title">{mark(cta.title, "L-hl")}</p>
             {asked ? (
               <div className="L-fm-cta-box" id="fm-cta-box"><StartEmail c={cta.box} intent="leadq" talk={false} /></div>
             ) : (
-              <button type="button" className="btn" onClick={() => setAsked(true)} aria-expanded={false} aria-controls="fm-cta-box" tabIndex={stepNow < TAX_STEPS.length ? -1 : undefined}>{cta.label} <span className="arrow">&rarr;</span></button>
+              <button type="button" className="btn" onClick={() => setAsked(true)} aria-expanded={false} aria-controls="fm-cta-box" tabIndex={asking ? undefined : -1}>{cta.label} <span className="arrow">&rarr;</span></button>
             )}
           </div>
         ) : null}
       </div>
-      {/* the step's readout, out of the side column and across the whole
-          section under the picture, larger (Wilfred, 11 Nov 2026) */}
-      <div className="L-fm-readouts L-fm-in" aria-live="polite" aria-hidden={!people || asking || undefined}>
-        {TAX_STEPS.map((t, j) => {
-          const last = j === TAX_STEPS.length - 1;
-          const w = words.steps?.[j];
-          return (
-            <div className="L-fm-readout" key={t.row} style={{ "--r": readouts[j].toFixed(3), "--at": `${(TINTS[j] * 100).toFixed(1)}%` } as React.CSSProperties} aria-hidden={stepNow !== j + 1 || asking || undefined}>
-              <span className="L-cap">{w?.label} · MHQ {t.window}</span>
-              {last ? (
-                // the residual figures under it went on 17 Nov 2026 (Wilfred)
-                <p className="L-fm-readout-big L-fm-readout-wide">{w?.line}</p>
-              ) : (
-                <>
-                  <p className="L-fm-readout-big"><strong>{fmtDays(t.days)} days</strong> {words.daysLine}</p>
-                  <p className="L-fm-readout-big"><strong>{money(t.perPerson)}</strong> {words.moneyLine}</p>
-                  <p className="L-fm-readout-small">{w?.line}</p>
-                </>
-              )}
-            </div>
-          );
-        })}
+      {/* the figures, across the whole section under the picture (Wilfred,
+          11 Nov 2026), moving with the needle. A screen reader gets the
+          two ends once, said plainly, and not a number on every frame */}
+      <div className="L-fm-readouts L-fm-in" aria-hidden={!people || asking || undefined}>
+        <div className="L-fm-readout" style={{ "--r": 1, "--at": `${(tintAt(sweep) * 100).toFixed(1)}%` } as React.CSSProperties}>
+          <p className="L-fm-readout-big" aria-hidden="true"><strong>{fmtDays(lost)} days</strong> {words.daysLine}</p>
+          <p className="L-fm-readout-big" aria-hidden="true"><strong>{money(teamCost(lost))}</strong> {words.moneyLine}</p>
+          <p className="L-fm-sr">
+            {`${words.dialLow}: ${DIAL.toxic} days ${words.daysLine}, ${money(teamCost(DIAL.toxic))} ${words.moneyLine}. ${words.dialHigh}: ${DIAL.thriving} days, ${money(teamCost(DIAL.thriving))}.`}
+          </p>
+          <p className="L-fm-readout-small">
+            {words.source}
+            {words.reportLine ? <> <a className="inline-link" href={REPORT.page} target="_blank" rel="noopener noreferrer" tabIndex={people && !asking ? undefined : -1}>{words.reportLine}</a></> : null}
+          </p>
+        </div>
       </div>
     </>
   );

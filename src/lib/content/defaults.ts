@@ -42,11 +42,17 @@ export const DEFAULTS = {
     },
     testimonials: {
       items: [
-        // Santosh's email, read out in the client's copy review of 2 Nov 2026
-        // and agreed there as a testimonial. Title and organization to come
-        { quote: "There is some real progress reflected in the findings and honestly it exceeded my expectations. The real value will be in making the behaviors part of how we lead and operate every day. Thank you for your partnership.", who: "Santosh", role: "" /* TODO(content): title, organization */, photo: "" },
-        { quote: "A second sample. Long enough to show how a real quote wraps at this size, short enough to read in one breath.", who: "Name", role: "Role, Organization", photo: "" },
-        { quote: "A third sample, so the arrows and the dots have somewhere to go.", who: "Name", role: "Role, Organization", photo: "" },
+        // the seven SAMUH supplied in the site map, 2 Dec 2026: a title and
+        // a kind of company, no names. The second was said six months on;
+        // its dash became a comma (CLAUDE.md rule 7). Santosh's email of
+        // 2 Nov and the two samples went with this list
+        { quote: "I have always believed that culture beats strategy, and everyone at Samuh brought that principle to life for us. Transforming an organization that had not achieved high performance for several years requires considerable skill, persistence, and commitment. Samuh demonstrated all these qualities, and the results are clearly beginning to show.", who: "President", role: "Fortune 500 Tech Services Company", photo: "" },
+        { quote: "The impact of that work is still very much felt today. At last week’s fiscal year kickoff, we reflected on how we’ve continued to build on that work, strengthening how we give one another feedback and creating a team environment grounded in context and respect. You gave us something that has lasted well beyond the time we spent together.", who: "President", role: "Fortune 10 Healthcare Company, six months later", photo: "" },
+        { quote: "Three months ago we were a group of strong individuals. Now we’ve done the hard training together, and we’re better prepared for whatever comes next.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "" },
+        { quote: "We wanted a concentration on goal alignment, and what Samuh did was clear that headspace for us. Now we’re able to better understand each others’ perspectives, and it ultimately became clearer that we all are working towards the same goal. The pace of Samuh’s work was slow enough to force us to reflect, but fast enough to get us where we need to be.", who: "Leader", role: "Fortune 500 Tech Services Company", photo: "" },
+        { quote: "If you asked us to draw our team today, it would look nothing like the picture we drew at the start, and I mean that in a good way! That’s how far we’ve moved.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "" },
+        { quote: "I’m excited that Samuh is bringing hard science to things that were once considered soft issues. The work the Samuh team did with us broke those large company grooves. It found the balance between looking at people individually and designing performance in a team environment. And I don’t need to give opinions about it. We ran a TeamQ survey when we started and again when we finished three or four months later. The results were remarkable.", who: "Founder", role: "Professional Services Firm", photo: "" },
+        { quote: "Performance is not happening by one person. Performance happens as a team sport. What you are bringing to the world is a category which is unique, and nobody’s really thinking about it. Many things we talked about a year and a half ago are coming to fruition now. Feedback has become a habit that is embedded. You started the journey for us.", who: "Founder", role: "Professional Services Firm", photo: "" },
       ],
     },
   },
@@ -54,9 +60,9 @@ export const DEFAULTS = {
   home: {
     hero: {
       eyebrow: "Organizational and high-performance consulting",
-      // the client's words, copy review of 2 Nov 2026 (docs/decisions.md)
-      title: "Great team environments sustain high performance.",
-      lede: "Samuh uses scientifically validated measures to reveal your team’s hidden performance tax and helps build practices that reduce it.",
+      // the client's words, site map, 2 Dec 2026 (docs/decisions.md)
+      title: "Better teams create better performance.",
+      lede: "A scientifically validated approach to improving the way teams work together.",
       ctaPrimary: "Get started",
       ctaSecondary: "Talk to us",
     },
@@ -69,7 +75,7 @@ export const DEFAULTS = {
       word: "Samuh",
       pronunciation: "/səˈmuː/",
       origin: "noun · Sanskrit समूह, samūha",
-      definition: "A group of people who come together *for a purpose larger than themselves.*",
+      definition: "A group of people who come together *for a purpose.*",
     },
     // the client's words, copy review of 2 Nov 2026. "Enterprise" is theirs
     // for that one line (CLAUDE.md rule 6 otherwise). The four capacities
@@ -78,26 +84,23 @@ export const DEFAULTS = {
       eyebrow: "Overlooked Performance Driver",
       titleOthers: "Where *organizations* focus",
       titleWe: "Where *performance* happens",
-      // the fourth beat (Wilfred, 6 Nov 2026): the team becomes three people,
-      // who fill up as the meter climbs. TODO(content): draft words
-// the call-out between the circles and the people (Wilfred, 16 Nov
-      // 2026): ~words~ take the cyan
-      callout: "We take a ~data-driven~ approach to find where your performance, and your team’s, is being taxed, using ~LeadQ~, ~TeamQ~ and ~OrgQ~: technology created in partnership with ~Sapien Labs~.",
-            titleHow: "How teams reach their *best*",
-      howLabel: "Capacity to perform",
-      howLine: "Measure the team environment, choose one practice, run it for ninety days, measure again. Capacity rises, and performance with it.",
-      // the six steps' words, one for each band, Distressed first (17 Nov 2026); the numbers are in src/lib/performance-tax.ts
-      daysLine: "lost or unproductive, per person, each month",
-      moneyLine: "performance tax, per person, each year",
-      steps: [
-        { label: "A distressed team environment", line: "Close to two thirds of the team's capacity is gone. A business cannot last like this." /* TODO(content): draft; the share is the sheet's 64.33% */ },
-        { label: "A struggling team environment", line: "The environment drains capacity. The team pays for it in days, and the organization in money." },
-        { label: "An enduring team environment", line: "Getting by. The days still go, and the cost with them." /* TODO(content): draft */ },
-        { label: "A managing team environment", line: "Better, and still paying. Most teams live here without knowing." },
-        { label: "A succeeding team environment", line: "Most of the capacity is back. A smaller tax is still a tax." /* TODO(content): draft */ },
-        { label: "A thriving team environment", line: "No performance tax left to carry. The team's capacity goes to the work." },
-      ],
-      source: "Per person, at a $115,000 fully loaded cost." /* TODO(content): the source line for the days */,
+      // the call-out between the circles and the people (Wilfred, 16 Nov
+      // 2026): ~words~ take the cyan. The client's words, site map, 2 Dec 2026
+      callout: "Built in partnership with ~Sapien Labs~, ~TeamQ~ measures your team environment, shows what to build on, and pinpoints where you’ll see the biggest gains.",
+      titleHow: "How teams reach their *best*",
+      // the fourth beat: the team as three people, who fill up as the dial
+      // sweeps from one end to the other. Its two ends alone are tagged,
+      // and it reads the work environment, not capacity (site map, 2 Dec 2026)
+      howLabel: "Work environment",
+      dialLow: "Toxic",
+      dialHigh: "Thriving",
+      // after each live figure; the numbers are in src/lib/performance-tax.ts
+      daysLine: "lost per person, each month",
+      moneyLine: "annual payroll cost, for a team of ten",
+      // the client's note beside the figures, site map, 2 Dec 2026
+      source: "Calculated for a typical Fortune 500 company and a team of 10 people. Based on a Sapien Labs data sample of 32K people.",
+      // the small line to the Work Culture Report; empty for none
+      reportLine: "See the Sapien Labs Work Culture Report",
       // top to bottom, in the order the circles arrive
       levels: [
         { name: "Enterprise", label: "Driving change through enterprise-wide transformations", note: "Often many at a time." },
@@ -107,10 +110,11 @@ export const DEFAULTS = {
     },
     tool: {
       kicker: "TeamQ",
-      title: "Find your team’s hidden performance tax",
+      // the ask at the end of the dial: the client's words, site map, 2 Dec 2026
+      title: "Want to explore your team’s performance?",
       pitch: "",
       callout: "Ready to take your free assessment?",
-      cta: "Start here",
+      cta: "Take LeadQ",
     },
     voices: {
       kicker: "In their words",
@@ -142,6 +146,24 @@ export const DEFAULTS = {
         { q: "How soon will we know if it is working?", a: "At day 90. The team retakes TeamQ, and the comparison with its baseline shows what improved and where the next gains are." },
       ],
     },
+    // home section 3 since 2 Dec 2026 (the site map, and Calina's notes of
+    // that week): the team states a leader recognizes, each in the
+    // leader's own voice, in place of the people and their rings. Calina's
+    // words. Three of her four, the problems (Wilfred); her fourth,
+    // "Sustain what's working", is a row away in the admin. Under them her
+    // line on what is ahead. TODO(content): the eyebrow is a draft, and the
+    // title is the first of her three
+    states: {
+      kicker: "Teams we work with",
+      title: "Sound familiar?",
+      items: [
+        { name: "Performing, but at a cost", quote: "We hit our numbers, but people are running on empty. I’m worried about who we’ll lose next." },
+        { name: "Untapped potential", quote: "Good people, good intentions. Somehow we add up to less than the sum of our parts." },
+        { name: "Stuck in friction", quote: "Tension, silos and the same conversations on repeat. Too much energy goes into each other instead of the work." },
+      ],
+      ahead: "And it matters most when you’re growing, changing, racing a deadline, or doing more with less.",
+    },
+    // the section as it was until then, kept for the "who-morph" variant
     // who we work with, on the home ahead of the circles (Wilfred, 11 Nov
     // 2026; it was Solutions' section 02). Two beats since 16 Nov 2026,
     // Wilfred's words: leaders, on one person, then teams and

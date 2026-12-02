@@ -204,6 +204,7 @@ export const SECTIONS: SectionDef[] = [
     id: "who", n: 15, kicker: "Who we work with", title: "Leaders, then teams and organizations", optIn: true,
     intent: "Leaders, then teams and organizations, ahead of the circles. On the home since the sitemap of 11 November 2026; two beats since 16 November.",
     variants: [
+      { id: "who-cards", name: "Team states", note: "Cards: a team's state in the leader's own voice, and a line on what is ahead. On the home since 2 December 2026." },
       { id: "who-morph", name: "People, then the dot", note: "Pinned: one person, then the whole organization, then they fall into the dot the circles grow from." },
     ],
   },

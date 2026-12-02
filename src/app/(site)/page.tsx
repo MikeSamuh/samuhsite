@@ -9,7 +9,7 @@ export const metadata = pageMeta({
   title: `${SITE_NAME} · ${TAGLINE}`,
   absolute: true,
   description:
-    "Great team environments sustain high performance. In partnership with Sapien Labs, SAMUH uses scientifically validated measures to reveal your team’s hidden performance tax and helps build practices that reduce it.",
+    "Better teams create better performance. In partnership with Sapien Labs, SAMUH brings a scientifically validated approach to improving the way teams work together.",
   path: "/",
 });
 

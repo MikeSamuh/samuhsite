@@ -709,3 +709,34 @@ Solutions the Supported sprint is the first tab and Self-guided the second,
 and the contact form lists them in that order (Rahul); Self-guided is to be
 renamed later. The testimonial carousel changes every 9 seconds, was 5.55.
 — Wilfred
+
+**2026-12-02 — Home: team states in place of Who we work with; the dial is one scroll.**
+From the site map (the Text column, read 2 December) and Calina's notes.
+Section 3 is no longer the people and their rings: it is cards, each a team
+state in the leader's own voice (Calina's words), with her line on what is
+ahead under them. Three of her four are up, the problems: Performing, but at
+a cost; Untapped potential; Stuck in friction. "Sustain what's working" is
+held back and is one row in the admin. The eyebrow ("Teams we work with")
+is a draft; the title is the first of her three ("Sound familiar?"). The
+persona picker the site map asks for on Solutions is not built.
+
+The overlooked performance driver keeps its circles and its call-out, and
+the meter after them is one sweep: the needle goes from the foot of the dial
+on the left to the foot on the right without stopping, and the figures
+change with the scroll. The dial reads "Work environment" and only its ends
+are tagged, Toxic and Thriving. The figures are the site map's table: 12.5
+and 3 days lost per person per month, $653,409 and $156,818 a year for a
+team of ten (22 working days, $115,000 fully loaded). The same cell carries
+an earlier pair (12 and 2 days, $632,500 and $104,545); the table is used
+because it agrees with itself. To confirm with Jake. The six steps and
+their per-person figures are gone. The call-out is the site map's TeamQ
+line, the ask is "Want to explore your team's performance?" with Take
+LeadQ, and a line links the Work Culture Report.
+
+Copy from the same column: the hero ("Better teams create better
+performance."), the dictionary line ("for a purpose"), and the seven
+testimonials, by title and kind of company, which replace Santosh's and the
+two samples. The Work Culture Report card is out of the case study section.
+Not done, waiting on SAMUH: the FAQ (the site map has several answers to
+choose from and questions with none) and the Cencora, DXC and FulcrumQ case
+studies (PDFs to come; whether the client names can be public). — Wilfred
