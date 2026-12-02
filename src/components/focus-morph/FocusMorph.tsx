@@ -108,10 +108,15 @@ const SAID = span(0.3825, 0.4125);
  *  scroll, the water, the needle and the figures moving with it; the CTA
  *  last. The Venn never comes */
 const PEOPLE = span(0.39, 0.465);
-const SWEEP = span(0.49, 0.79);
+/** the worst case holds first, about a third of a screen, so it is read
+ *  before it moves (Wilfred, 2 Dec 2026) */
+const SWEEP = span(0.53, 0.83);
+/** the needle, the water and the figures follow the scroll on a short
+ *  lag, in milliseconds, so a mouse wheel's steps come out as one glide */
+const GLIDE = 220;
 /** the ask comes in, then holds the stage alone for a screen of scroll,
  *  a section of its own (Wilfred, 17 Nov 2026) */
-const CTA = span(0.81, 0.86);
+const CTA = span(0.85, 0.9);
 
 /** the three people, hollow, in a row where the team circle was. One
  *  water level fills all three, held to their insides; the level is how far
@@ -217,6 +222,9 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   const starRef = useRef<SVGGElement>(null);
   const [p, setP] = useState(0);
   const [g, setG] = useState(0);
+  // how far the dial has swept, as drawn: it glides after the scroll
+  const [sweep, setSweep] = useState(0);
+  const glide = useRef({ to: 0, at: 0, raf: 0, last: 0 });
   const [hot, setHot] = useState<Key[]>([]);
   // the ask: the button opens the email box in place, as on Solutions (6 Nov 2026)
   const [asked, setAsked] = useState(false);
@@ -250,6 +258,8 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
     const stage = el.closest<HTMLElement>(".L-wrap");
     if (!track || !stage) return;
     let raf = 0;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gl = glide.current;
     const read = () => {
       raf = 0;
       const rect = track.getBoundingClientRect();
@@ -266,7 +276,22 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       m.current.q = over(next, ARRIVE);
       m.current.e = over(next, PEOPLE);
       m.current.away = over(next, AWAY);
-      m.current.level = levelAt(along(next, SWEEP));
+      // the sweep is not drawn from the scroll directly: it is where the
+      // glide is headed. Reduced motion takes it there at once
+      gl.to = along(next, SWEEP);
+      const step = (now: number) => {
+        const dt = gl.last ? Math.min(64, now - gl.last) : 16;
+        gl.last = now;
+        gl.at += (gl.to - gl.at) * (1 - Math.exp(-dt / GLIDE));
+        const done = Math.abs(gl.to - gl.at) < 0.0005;
+        if (done) gl.at = gl.to;
+        m.current.level = levelAt(gl.at);
+        setSweep(gl.at);
+        gl.raf = done ? 0 : requestAnimationFrame(step);
+        if (done) gl.last = 0;
+      };
+      if (still) { gl.at = gl.to; m.current.level = levelAt(gl.at); setSweep(gl.at); }
+      else if (!gl.raf && gl.at !== gl.to) gl.raf = requestAnimationFrame(step);
       stage.style.setProperty("--h", over(enter, HEAD).toFixed(4));
       stage.style.setProperty("--c", over(next, CTA).toFixed(4));
       // the ask takes the whole stage (Wilfred, 17 Nov 2026): how far the
@@ -291,6 +316,8 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(gl.raf);
+      gl.raf = 0;
       stage.style.removeProperty("--h");
       stage.style.removeProperty("--g");
       stage.style.removeProperty("--i");
@@ -307,7 +334,6 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   const i = over(p, INDIVIDUAL);
   const q = over(p, ARRIVE);
   const e = over(p, PEOPLE);
-  const sweep = along(p, SWEEP);
   const joined = i > 0.5;
   const arrived = q > 0.5;
   const people = e > 0.5;
