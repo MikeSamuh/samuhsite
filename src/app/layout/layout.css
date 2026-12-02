@@ -541,7 +541,10 @@
 /* the eyebrow on one line in the side column */
 .L-fm-head .L-eyebrow { white-space: nowrap; font-size: 14px; letter-spacing: 0.12em; }
 .L-fm-gauge-word { font-family: var(--font-display); font-size: 15px; font-weight: 600; text-anchor: middle; letter-spacing: 0.02em; fill: var(--text); }
-.L-fm-needle { transition: none; }
+/* the needle is drawn from the same value as the figures, so it must not
+   ease by itself: the teaser's own transition on .gauge-needle loads later
+   and won at equal weight, leaving the needle behind the numbers */
+.L-fm-gauge .gauge-needle.L-fm-needle { transition: none; }
 .L-fm-gauge-end { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--muted); }
 .L-fm-readout-big strong { font-variant-numeric: tabular-nums; }
 .L-fm-readout-small a { pointer-events: auto; }
