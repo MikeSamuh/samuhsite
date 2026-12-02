@@ -62,7 +62,7 @@ export const SITE: Site = {
     ],
     revealIntro: true,
     // every section after the pinned ones fades up the same way (16 Nov 2026)
-    revealSections: ["who", "tool", "voices", "case", "faq"],
+    revealSections: ["tool", "voices", "case", "faq"],
     startSub: null,
     // TODO(content): the tool asks for the assessment, draft words
     tool: {

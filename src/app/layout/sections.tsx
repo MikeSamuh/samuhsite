@@ -13,6 +13,7 @@ import { CAREERS_LIVE, CAREERS_PATH, NAV_MENUS, navHref, ROUTES, TEAMQ_PATH } fr
 import { CONTACT_PHONE, CONTACT_PHONE_VANITY } from "@/lib/contact-details";
 import { FocusMorph } from "@/components/focus-morph/FocusMorph";
 import { Who } from "@/components/focus-morph/Who";
+import { States } from "@/components/focus-morph/States";
 import { DEFAULTS, type GlobalContent, type StartContent, type HomeContent } from "@/lib/content/defaults";
 import { lines, mark } from "@/lib/content/shared";
 
@@ -1123,22 +1124,11 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
         {/* who we work with carries its own head, beside the picture */}
         {def.id === "who" && v === "morph" && <Who c={h.who} />}
 
-        {/* the team states (2 Dec 2026): each a state a leader knows, as a headline in a floating circle, their own words under it */}
+        {/* the team states (2 Dec 2026): each a state a leader knows, as a headline in a floating circle, their own words under it; pinned, and the circles become the next section's */}
         {def.id === "who" && v === "cards" && (
           <>
             <Head def={headOf(h.states)} />
-            <div className="L-states-wrap">
-              <ul className="L-states">
-                {h.states.items.map((it) => (
-                  <li className="L-state" key={it.name}>
-                    {/* the headline in a circle that drifts on its own slow cycle; the quote under it */}
-                    <div className="L-state-orb"><h3>{it.name}</h3></div>
-                    <p>&ldquo;{it.quote}&rdquo;</p>
-                  </li>
-                ))}
-              </ul>
-              {h.states.ahead ? <p className="L-states-ahead">{h.states.ahead}</p> : null}
-            </div>
+            <States c={h.states} />
           </>
         )}
 

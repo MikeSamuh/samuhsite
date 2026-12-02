@@ -151,8 +151,8 @@ export const DEFAULTS = {
     // leader's own voice, in place of the people and their rings. Calina's
     // words for the quotes; the headlines are Wilfred's, 2 Dec 2026, and
     // sit in three floating circles. Three of her four, the problems; her fourth,
-    // "Sustain what's working", is a row away in the admin. Under them her
-    // line on what is ahead. TODO(content): the eyebrow is a draft, and the
+    // "Sustain what's working", is a row away in the admin. Her line on what
+    // is ahead came off the same day (Wilfred). TODO(content): the eyebrow is a draft, and the
     // title is the first of her three
     states: {
       kicker: "Teams we work with",
@@ -162,7 +162,6 @@ export const DEFAULTS = {
         { name: "We have untapped potential and have plateaued.", quote: "Good people, good intentions. Somehow we add up to less than the sum of our parts." },
         { name: "We’re stuck in team friction.", quote: "Tension, silos and the same conversations on repeat. Too much energy goes into each other instead of the work." },
       ],
-      ahead: "And it matters most when you’re growing, changing, racing a deadline, or doing more with less.",
     },
     // the section as it was until then, kept for the "who-morph" variant
     // who we work with, on the home ahead of the circles (Wilfred, 11 Nov

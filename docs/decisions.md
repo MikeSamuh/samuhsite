@@ -740,3 +740,15 @@ two samples. The Work Culture Report card is out of the case study section.
 Not done, waiting on SAMUH: the FAQ (the site map has several answers to
 choose from and questions with none) and the Cencora, DXC and FulcrumQ case
 studies (PDFs to come; whether the client names can be public). — Wilfred
+
+**2026-12-02 — The team states are three floating circles that become the next section's.**
+Later the same day. The cards read flat: each state is a headline in a
+circle that drifts ("We're performing, but at a cost." "We have untapped
+potential and have plateaued." "We're stuck in team friction.", Wilfred's
+words), the leader's quote under it, lit with its circle on hover. The
+section is pinned. At desktop width the three circles come together as the
+first circle of the overlooked performance driver; on a phone they take
+turns under the head, one circle and its quote at a time, then the last
+quote goes and its circle makes the same move. Calina's line on what is
+ahead is off the page. On the dial, the worst case holds first, then the
+needle, the water and the figures glide to thriving together. — Wilfred
