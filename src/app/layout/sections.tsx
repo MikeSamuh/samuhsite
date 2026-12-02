@@ -1123,15 +1123,16 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
         {/* who we work with carries its own head, beside the picture */}
         {def.id === "who" && v === "morph" && <Who c={h.who} />}
 
-        {/* the team states (2 Dec 2026): each card a state a leader knows, in their own words */}
+        {/* the team states (2 Dec 2026): each a state a leader knows, as a headline in a floating circle, their own words under it */}
         {def.id === "who" && v === "cards" && (
           <>
             <Head def={headOf(h.states)} />
             <div className="L-states-wrap">
               <ul className="L-states">
                 {h.states.items.map((it) => (
-                  <li className="card L-state" key={it.name}>
-                    <h3>{it.name}</h3>
+                  <li className="L-state" key={it.name}>
+                    {/* the headline in a circle that drifts on its own slow cycle; the quote under it */}
+                    <div className="L-state-orb"><h3>{it.name}</h3></div>
                     <p>&ldquo;{it.quote}&rdquo;</p>
                   </li>
                 ))}

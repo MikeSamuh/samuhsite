@@ -149,7 +149,8 @@ export const DEFAULTS = {
     // home section 3 since 2 Dec 2026 (the site map, and Calina's notes of
     // that week): the team states a leader recognizes, each in the
     // leader's own voice, in place of the people and their rings. Calina's
-    // words. Three of her four, the problems (Wilfred); her fourth,
+    // words for the quotes; the headlines are Wilfred's, 2 Dec 2026, and
+    // sit in three floating circles. Three of her four, the problems; her fourth,
     // "Sustain what's working", is a row away in the admin. Under them her
     // line on what is ahead. TODO(content): the eyebrow is a draft, and the
     // title is the first of her three
@@ -157,9 +158,9 @@ export const DEFAULTS = {
       kicker: "Teams we work with",
       title: "Sound familiar?",
       items: [
-        { name: "Performing, but at a cost", quote: "We hit our numbers, but people are running on empty. I’m worried about who we’ll lose next." },
-        { name: "Untapped potential", quote: "Good people, good intentions. Somehow we add up to less than the sum of our parts." },
-        { name: "Stuck in friction", quote: "Tension, silos and the same conversations on repeat. Too much energy goes into each other instead of the work." },
+        { name: "We’re performing, but at a cost.", quote: "We hit our numbers, but people are running on empty. I’m worried about who we’ll lose next." },
+        { name: "We have untapped potential and have plateaued.", quote: "Good people, good intentions. Somehow we add up to less than the sum of our parts." },
+        { name: "We’re stuck in team friction.", quote: "Tension, silos and the same conversations on repeat. Too much energy goes into each other instead of the work." },
       ],
       ahead: "And it matters most when you’re growing, changing, racing a deadline, or doing more with less.",
     },
