@@ -1,7 +1,8 @@
 "use client";
 
 import { mhqBand } from "@/lib/tokens";
-import { StartEmail } from "@/components/start/StartEmail";
+import Link from "next/link";
+import { ROUTES } from "@/lib/site";
 import { TEAM_SIZE } from "./model";
 import { EMPTY_VALUES, TeamQTeaser, type Answer, type TeaserResult } from "./TeamQTeaser";
 import { TeaserValues } from "./TeaserValues";
@@ -44,7 +45,8 @@ export function HomeTeamQ({ baseline, answer, tool = DEFAULTS.home.tool, box = D
       <section className="L-sec teaser-callout" id="assess" data-n="05" aria-labelledby="home-callout-title">
         <div className="L-wrap teaser-callout-in">
           <h2 className="sec" id="home-callout-title">{tool.callout}</h2>
-          <StartEmail c={box} talk={false} />
+          {/* every ask lands on Let's talk for now (the client, 3 Dec 2026): no email box here */}
+          <Link className="btn" href={ROUTES.contact}>{box.talkLink} <span className="arrow">&rarr;</span></Link>
         </div>
       </section>
     </TeaserValues>

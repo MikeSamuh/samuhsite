@@ -752,3 +752,40 @@ turns under the head, one circle and its quote at a time, then the last
 quote goes and its circle makes the same move. Calina's line on what is
 ahead is off the page. On the dial, the worst case holds first, then the
 needle, the water and the figures glide to thriving together. — Wilfred
+
+**2026-12-03 — The client's notes after the first look: one idea to a scroll, the dial in two anchors, recoverable days.**
+Home section 3: three still circles read flat. The three shapes are a
+squiggle, an octagon and a circle in one field; one holds the middle with
+its headline and its quote, the other two wait small at the corners, and
+they change places and size at every turn before they round out and come
+together as the next section's circle. The same on a phone.
+
+The dial has two anchors, the start and the end. Scrolling past the start
+plays it to the end by itself (about three seconds); scrolling back plays it
+home. It shows recoverable days, against a fully thriving team, which still
+loses 3: 9.5 down to 0, and $496,591 a year for a team of ten down with it
+($653,409 less $156,818; one day is about $52,273). "Recoverable days" is
+the client's working label. At the end the cost gives way to
+"Congratulations! Your team is fully Thriving!". The source line is the
+55,000 people in 64 countries, set as a citation, the 32,000 sample gone;
+the full citation is to come from SAMUH. "Work environment" sits inside the
+arc in the display face. Not built: native scroll snapping on the page. The
+two anchors are held by the run playing itself; snapping the page's own
+scroll inside a pinned section is fragile across browsers.
+
+Testimonials: no marks in the margin, the neighbours' edges faded at either
+side, each quote held for its length (1.2s and a fifth of a second a word,
+5 to 20s), and the Fortune 10 Healthcare president's quote first.
+
+Copy: the hero's subtext larger and across the page. The Science: "senior"
+cut from the employee line, "Even leadership teams in successful companies
+lose up to 20% each month.", and the third figure is about 9.5 recoverable
+performance days. FAQ: three home answers reworded, and What is the MHQ and
+What does TeamQ measure rewritten on The Science, where those questions
+live (the old "applies the MHQ to the team" was wrong). The MHQ is the Mind
+Health Quotient everywhere, as the client's answer has it.
+
+Every ask lands on Let's talk for now: the home's ask after the dial, the
+LeadQ and TeamQ buttons on Solutions, the Get started buttons and the ask
+on /teamq go to /contact, and no email box opens in place. The assessment
+box on /contact itself stays. — Wilfred

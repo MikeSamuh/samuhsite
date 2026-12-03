@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DEFAULTS, type HomeContent, type StartContent } from "@/lib/content/defaults";
-import { StartEmail } from "@/components/start/StartEmail";
+import { DEFAULTS, type HomeContent } from "@/lib/content/defaults";
 import { mark } from "@/lib/content/shared";
-import { DIAL, days as fmtDays, money, teamCost } from "@/lib/performance-tax";
+import { RECOVERABLE, days as fmtDays, money, teamCost } from "@/lib/performance-tax";
+import Link from "next/link";
+import { ROUTES } from "@/lib/site";
 import { REPORT } from "@/lib/report";
 
 // Where others focus, where we focus, then what we aspire to, in one
@@ -24,13 +25,15 @@ import { REPORT } from "@/lib/report";
 // In its place (Wilfred, 6 Nov 2026) a fourth beat: the circles give way
 // to three hollow people, the team, and water rises through all three as
 // one level. Beside them a dial of the work environment, tagged at its
-// two ends alone, toxic and thriving. One scroll since 2 Dec 2026 (the
-// client's site map; it was six steps, a hold on each): the needle sweeps
-// from the foot of the dial on the left to the foot on the right and never
-// stops between, and under the picture the days lost per person and the
-// annual cost for a team of ten change with it, in proportion, between the
-// client's two ends (src/lib/performance-tax.ts). The CTA follows under
-// the people. Scrolling back reverses it. No animation library: the scroll position is the clock,
+// two ends alone, toxic and thriving. Two anchors since 3 Dec 2026 (the
+// client's notes): the start, the worst case, and the end, thriving. The
+// reader scrolls past the start and the dial plays to the end by itself,
+// the needle, the water and the figures together; scrolling back above it
+// plays it home again. What is between does not matter, the two ends do.
+// The figures are recoverable days, against a fully thriving team, and
+// their annual cost for a team of ten (src/lib/performance-tax.ts); at
+// the end they read nought and the line congratulates. The CTA follows
+// under the people. No animation library: the scroll position is the clock,
 // and the geometry is interpolated; only the water's surface runs on its
 // own time.
 //
@@ -104,19 +107,19 @@ const AWAY = span(0.27, 0.3075);
 const SAY = span(0.2925, 0.33);
 const SAID = span(0.3825, 0.4125);
 /** the fourth beat (6 Nov 2026): the circles cross to three people
- *  (PEOPLE), then one sweep of the dial, a little over two screens of
- *  scroll, the water, the needle and the figures moving with it; the CTA
- *  last. The Venn never comes */
+ *  (PEOPLE), the worst case holds, and past PLAY_AT the dial plays to
+ *  thriving by itself; the CTA last. The Venn never comes */
 const PEOPLE = span(0.39, 0.465);
-/** the worst case holds first, about a third of a screen, so it is read
- *  before it moves (Wilfred, 2 Dec 2026) */
-const SWEEP = span(0.53, 0.83);
-/** the needle, the water and the figures follow the scroll on a short
- *  lag, in milliseconds, so a mouse wheel's steps come out as one glide */
-const GLIDE = 220;
+/** the two anchors (3 Dec 2026): under this share of the scroll the dial
+ *  rests at the start, over it at the end. The start has most of a screen
+ *  before it, the end a screen and a half after, so each is read */
+const PLAY_AT = 0.56;
+/** how long the whole run takes by itself, in milliseconds; a part of the
+ *  run takes its share */
+const PLAY = 3200;
 /** the ask comes in, then holds the stage alone for a screen of scroll,
  *  a section of its own (Wilfred, 17 Nov 2026) */
-const CTA = span(0.85, 0.9);
+const CTA = span(0.8, 0.85);
 
 /** the three people, hollow, in a row where the team circle was. One
  *  water level fills all three, held to their insides; the level is how far
@@ -188,9 +191,6 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 /** where a stretch of the track has got to, eased, 0 before it and 1 after */
 const over = (p: number, span: { from: number; to: number }) => ease(clamp((p - span.from) / (span.to - span.from)));
-/** the same, uneased: the sweep follows the scroll as it is, so the
- *  figures move the moment the page does */
-const along = (p: number, span: { from: number; to: number }) => clamp((p - span.from) / (span.to - span.from));
 
 /** the circles at this point of the travel: g is the growth from the dot,
  *  i the individual's arrival, q the team's arrival (the individual rises
@@ -212,7 +212,7 @@ const shapesAt = (e: number, q: number, g: number, i: number): Record<Key, Shape
 
 const same = (a: Key[], b: Key[]) => a.length === b.length && a.every((k, i) => k === b[i]);
 
-export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads and the key, from the admin */ words?: HomeContent["focus"]; /** the ask at the end of the beat: the tool's title and button */ cta?: { title: string; label: string; /** the email box's words: the button opens it in place */ box: StartContent["form"] } }) {
+export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads and the key, from the admin */ words?: HomeContent["focus"]; /** the ask at the end of the beat: the tool's title and button */ cta?: { title: string; label: string } }) {
   // the words sit on the geometry: levels in the order enterprise,
   // individual, team
   const FOCUS = FOCUS_GEOMETRY.map((f, i) => ({ ...f, name: words.levels[i]?.name ?? "", label: words.levels[i]?.label ?? "", note: words.levels[i]?.note ?? "" }));
@@ -222,12 +222,11 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   const starRef = useRef<SVGGElement>(null);
   const [p, setP] = useState(0);
   const [g, setG] = useState(0);
-  // how far the dial has swept, as drawn: it glides after the scroll
+  // how far the dial has swept, as drawn: it plays by itself between its
+  // two anchors, and the scroll only says which one it is headed for
   const [sweep, setSweep] = useState(0);
-  const glide = useRef({ to: 0, at: 0, raf: 0, last: 0 });
+  const glide = useRef({ to: 0, at: 0, from: 0, t0: 0, span: 0, raf: 0 });
   const [hot, setHot] = useState<Key[]>([]);
-  // the ask: the button opens the email box in place, as on Solutions (6 Nov 2026)
-  const [asked, setAsked] = useState(false);
   // everything the motion loop touches lives outside React state
   const m = useRef({
     pointer: null as Pt | null, // frame units, from the centre
@@ -276,22 +275,27 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       m.current.q = over(next, ARRIVE);
       m.current.e = over(next, PEOPLE);
       m.current.away = over(next, AWAY);
-      // the sweep is not drawn from the scroll directly: it is where the
-      // glide is headed. Reduced motion takes it there at once
-      gl.to = along(next, SWEEP);
+      // the dial has two rests and plays between them by itself: the
+      // scroll picks the rest, the clock does the run, eased at both ends.
+      // A turn back mid-run starts from where it is. Reduced motion goes
+      // straight to the rest
+      const to = next >= PLAY_AT ? 1 : 0;
       const step = (now: number) => {
-        const dt = gl.last ? Math.min(64, now - gl.last) : 16;
-        gl.last = now;
-        gl.at += (gl.to - gl.at) * (1 - Math.exp(-dt / GLIDE));
-        const done = Math.abs(gl.to - gl.at) < 0.0005;
-        if (done) gl.at = gl.to;
+        if (!gl.t0) gl.t0 = now;
+        const u = gl.span > 0 ? clamp((now - gl.t0) / gl.span) : 1;
+        gl.at = lerp(gl.from, gl.to, ease(u));
         m.current.level = levelAt(gl.at);
         setSweep(gl.at);
-        gl.raf = done ? 0 : requestAnimationFrame(step);
-        if (done) gl.last = 0;
+        gl.raf = u < 1 ? requestAnimationFrame(step) : 0;
       };
-      if (still) { gl.at = gl.to; m.current.level = levelAt(gl.at); setSweep(gl.at); }
-      else if (!gl.raf && gl.at !== gl.to) gl.raf = requestAnimationFrame(step);
+      if (to !== gl.to) {
+        gl.to = to;
+        gl.from = gl.at;
+        gl.t0 = 0;
+        gl.span = PLAY * Math.abs(gl.to - gl.at);
+        if (still) { gl.at = to; m.current.level = levelAt(to); setSweep(to); }
+        else if (!gl.raf) gl.raf = requestAnimationFrame(step);
+      }
       stage.style.setProperty("--h", over(enter, HEAD).toFixed(4));
       stage.style.setProperty("--c", over(next, CTA).toFixed(4));
       // the ask takes the whole stage (Wilfred, 17 Nov 2026): how far the
@@ -346,8 +350,11 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   // the needle: flat to the left at toxic, flat to the right at thriving,
   // and the scroll between them is its whole travel
   const meterTurn = 180 * sweep;
-  // the figures under the picture, moving in proportion between the two ends
-  const lost = lerp(DIAL.toxic, DIAL.thriving, sweep);
+  // the figures under the picture: the days a team could have back, from
+  // the toxic end's to none, and their cost with them
+  const lost = lerp(RECOVERABLE, 0, sweep);
+  // the dial is at rest on thriving: the cost gives way to the line
+  const there = sweep > 0.985;
   // the ask has the stage: the head, the meter and the readout are gone
   const asking = over(p, CTA) > 0.5;
 
@@ -489,7 +496,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
               and nothing between (the site map, 2 Dec 2026). The figures
               are under the picture, across the section */}
           <div className="L-fm-legend L-fm-meter L-fm-in" aria-hidden={!people || asking || undefined}>
-            <span className="L-cap">{words.howLabel}</span>
+            <span className="L-cap L-fm-dial-name">{words.howLabel.split(" ").map((w, k) => <span key={k}>{w} </span>)}</span>
             <svg className="capacity-gauge L-fm-gauge" viewBox="0 0 200 116" role="img" aria-label={`A dial of the ${words.howLabel.toLowerCase()}, from ${words.dialLow} to ${words.dialHigh}`}>
               {/* the brand's two colours along the arc (Wilfred, 6 Nov 2026): pink
                   at the left end, cyan at the right, blended between */}
@@ -565,11 +572,8 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
         {cta ? (
           <div className="L-fm-cta" aria-hidden={!asking || undefined}>
             <p className="L-fm-cta-title">{mark(cta.title, "L-hl")}</p>
-            {asked ? (
-              <div className="L-fm-cta-box" id="fm-cta-box"><StartEmail c={cta.box} intent="leadq" talk={false} /></div>
-            ) : (
-              <button type="button" className="btn" onClick={() => setAsked(true)} aria-expanded={false} aria-controls="fm-cta-box" tabIndex={asking ? undefined : -1}>{cta.label} <span className="arrow">&rarr;</span></button>
-            )}
+            {/* every ask lands on Let's talk for now (the client, 3 Dec 2026): no email box opens here */}
+            <Link className="btn" href={ROUTES.contact} tabIndex={asking ? undefined : -1}>{cta.label} <span className="arrow">&rarr;</span></Link>
           </div>
         ) : null}
       </div>
@@ -577,15 +581,19 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
           11 Nov 2026), moving with the needle. A screen reader gets the
           two ends once, said plainly, and not a number on every frame */}
       <div className="L-fm-readouts L-fm-in" aria-hidden={!people || asking || undefined}>
-        <div className="L-fm-readout" style={{ "--r": 1, "--at": `${(tintAt(sweep) * 100).toFixed(1)}%` } as React.CSSProperties}>
-          <p className="L-fm-readout-big" aria-hidden="true"><strong>{fmtDays(lost)} days</strong> {words.daysLine}</p>
-          <p className="L-fm-readout-big" aria-hidden="true"><strong>{money(teamCost(lost))}</strong> {words.moneyLine}</p>
+        <div className="L-fm-readout" data-there={there || undefined} style={{ "--r": 1, "--at": `${(tintAt(sweep) * 100).toFixed(1)}%` } as React.CSSProperties}>
+          <p className="L-fm-readout-big" aria-hidden="true"><strong>{there ? "0" : fmtDays(lost)} {words.daysUnit}</strong> {words.daysLine}</p>
+          <div className="L-fm-readout-cost" aria-hidden="true">
+            <p className="L-fm-readout-big L-fm-readout-money"><strong>{money(teamCost(lost))}</strong> {words.moneyLine} <span className="L-fm-readout-note">{words.moneyNote}</span></p>
+            <p className="L-fm-readout-big L-fm-readout-wide L-fm-readout-done">{words.doneLine}</p>
+          </div>
           <p className="L-fm-sr">
-            {`${words.dialLow}: ${DIAL.toxic} days ${words.daysLine}, ${money(teamCost(DIAL.toxic))} ${words.moneyLine}. ${words.dialHigh}: ${DIAL.thriving} days, ${money(teamCost(DIAL.thriving))}.`}
+            {`${words.dialLow}: ${RECOVERABLE} ${words.daysUnit} ${words.daysLine}, ${money(teamCost(RECOVERABLE))} ${words.moneyLine}. ${words.moneyNote} ${words.dialHigh}: 0 ${words.daysUnit}. ${words.doneLine}`}
           </p>
-          <p className="L-fm-readout-small">
+          {/* the source, set as a citation; TODO(content): the full details, from SAMUH */}
+          <p className="L-fm-readout-small L-fm-cite">
             {words.source}
-            {words.reportLine ? <> <a className="inline-link" href={REPORT.page} target="_blank" rel="noopener noreferrer" tabIndex={people && !asking ? undefined : -1}>{words.reportLine}</a></> : null}
+            {words.reportLine ? <> <a className="inline-link" href={REPORT.page} target="_blank" rel="noopener noreferrer" tabIndex={people && !asking ? undefined : -1}><cite>{words.reportLine}</cite></a></> : null}
           </p>
         </div>
       </div>

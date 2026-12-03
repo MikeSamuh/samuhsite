@@ -908,25 +908,18 @@ export const QUOTES = DEFAULTS.global.testimonials.items.map((i) => ({ q: i.quot
 /** the admin's testimonials in the carousel's shape */
 export const quotesOf = (g: GlobalContent) => g.testimonials.items.map((i) => ({ q: i.quote, who: i.who, role: i.role, photo: i.photo ?? "" }));
 
-/** Temporary marks standing in for client logos, one shape per testimonial. */
-function TempMark({ i }: { i: number }) {
-  const shapes = [
-    <circle key="c" cx={32} cy={32} r={22} />,
-    <polygon key="t" points="32,9 56,53 8,53" />,
-    <polygon key="h" points="32,8 53,20 53,44 32,56 11,44 11,20" />,
-    <rect key="r" x={12} y={12} width={40} height={40} />,
-  ];
-  return (
-    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden className="L-car2-mark">
-      {shapes[i % shapes.length]}
-    </svg>
-  );
-}
+/** how long a quote holds before the next: a beat to land, then its
+ *  words at a reading pace, so a short one moves on and a long one can be
+ *  finished (the client, 3 Dec 2026). Milliseconds */
+const HOLD = { base: 1200, word: 200, min: 5000, max: 20000 };
+const holdFor = (q: string) => Math.max(HOLD.min, Math.min(HOLD.max, HOLD.base + q.trim().split(/\s+/).length * HOLD.word));
 
 /**
- * One bold italic quote at a time, the client's mark in the margin column
- * where the section head would sit, changing every 9 seconds (slower, call of 20 Nov 2026). The
- * quote block keeps one height from slide to slide.
+ * One bold italic quote at a time in the middle, and the edge of the one
+ * before and the one after faded at either side, so it is plain there are
+ * more (the client, 3 Dec 2026; the marks in the margin went the same
+ * day). Each holds for as long as it takes to read. The quote block keeps
+ * one height from slide to slide.
  */
 export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
   const [i, setI] = useState(0);
@@ -943,23 +936,24 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
     touch.current = null;
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
   };
+  const words = cur?.q ?? "";
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setI((x) => (x + 1) % n), 9000);
-    return () => window.clearInterval(t);
-  }, [paused, n]);
+    if (paused || n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setI((x) => (x + 1) % n), holdFor(words));
+    return () => window.clearTimeout(t);
+  }, [paused, n, i, words]);
   if (!cur) return null;
+  const side = (d: number) => {
+    const q = quotes[(i + d + n) % n];
+    return n > 2 ? (
+      <div className={`L-car2-side L-car2-side-${d < 0 ? "prev" : "next"}`} key={`s${d}-${i}`} aria-hidden="true" onClick={() => go(d)}>
+        <p>&ldquo;{q.q}&rdquo;</p>
+      </div>
+    ) : <span aria-hidden="true" />;
+  };
   return (
     <div className="L-car2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      {cur.photo ? (
-        <div className="L-car2-logo" key={`m${i}`}>
-          <Image className="L-car2-photo" src={cur.photo} alt={cur.who} width={112} height={112} />
-        </div>
-      ) : (
-        <div className="L-car2-logo" key={`m${i}`} role="img" aria-label="Client mark, temporary">
-          <TempMark i={i} />
-        </div>
-      )}
+      {side(-1)}
       <figure className="L-car2-slide" key={i}>
         <blockquote>&ldquo;{cur.q}&rdquo;</blockquote>
         <figcaption>
@@ -975,6 +969,7 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
           </button>
         </div>
       </figure>
+      {side(1)}
     </div>
   );
 }
@@ -1141,7 +1136,7 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
 
         {/* the morph carries its own head: it changes as the picture does */}
         {/* the ask at the end of the beat is the tool section's title and button (6 Nov 2026) */}
-        {def.id === "circles" && v === "morph" && <FocusMorph words={h.focus} cta={{ title: toolTitle, label: toolCta, box: (content?.start ?? DEFAULTS.start).form }} />}
+        {def.id === "circles" && v === "morph" && <FocusMorph words={h.focus} cta={{ title: toolTitle, label: toolCta }} />}
 
         {def.id === "circles" && v !== "nested" && v !== "morph" && (
           <>

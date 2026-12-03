@@ -69,7 +69,7 @@ export const SITE: Site = {
       kicker: "TeamQ",
       title: "Want to explore your team’s performance?",
       pitch: null,
-      cta: "Take LeadQ",
+      cta: "Let’s talk",
       ctaHref: "/#assess",
     },
     // the client's network background, until the real film arrives. Not
@@ -95,8 +95,10 @@ export const ROUTES: Record<PageId, string> = {
   contact: "/contact",
   // the way in: the free assessment's email box on /contact (6 Nov 2026,
   // the home's tool section and its close are off the page). /start the
-  // page is gone; Get started buttons on other pages land here
-  start: "/contact#assess",
+  // page is gone; Get started buttons on other pages land here. Since
+  // 3 Dec 2026 every ask lands on Let's talk itself, the top of /contact,
+  // for now (the client)
+  start: "/contact",
 };
 
 /** Careers (call of 6 Nov 2026): /careers and /careers/<slug>, under About

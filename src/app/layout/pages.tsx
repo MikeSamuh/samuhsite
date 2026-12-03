@@ -280,20 +280,14 @@ function Tabs({ base, label, items, active, onPick }: { base: string; label: str
  *  workshops. The tiers and the assessments are tabs, one panel at a time,
  *  under the same head beside as every other section (Wilfred, 16 Nov
  *  2026). All of it is in the HTML from the start. */
-function Solutions({ figures, c = DEFAULTS.solutions, s = DEFAULTS.start }: { figures?: boolean; c?: SolutionsContent; /** the email box's words */ s?: StartContent }) {
+function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?: SolutionsContent; /** the email box's words */ s?: StartContent }) {
   const TIERS = c.tiers.items;
   const ASSESS = c.assess.items;
   const [tier, setTier] = useState(0);
   const [measure, setMeasure] = useState(0);
-  // the email box under an assessment: LeadQ or TeamQ, opened by its button (3 Nov 2026)
-  const [box, setBox] = useState<"leadq" | "teamq" | null>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
   const stagesRef = useRef<HTMLDivElement>(null);
   const figRef = useRef<HTMLSpanElement>(null);
   const stage = useStages(stagesRef, figRef);
-  useEffect(() => {
-    if (box) boxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [box]);
   // a link to #leadq, #teamq or #orgq opens that assessment's tab
   useEffect(() => {
     const pick = (hash: string) => {
@@ -310,7 +304,7 @@ function Solutions({ figures, c = DEFAULTS.solutions, s = DEFAULTS.start }: { fi
     document.addEventListener("click", onClick);
     return () => { window.removeEventListener("hashchange", onHash); document.removeEventListener("click", onClick); };
   }, [ASSESS]);
-  const pickMeasure = (i: number) => { setMeasure(i); setBox(null); };
+  const pickMeasure = (i: number) => setMeasure(i);
   return (
     <>
       <PageHead n="01" kicker={c.head.kicker} title={c.head.title} lede={c.head.lede} art="/solutions-hero-sketch.png" />
@@ -380,7 +374,8 @@ function Solutions({ figures, c = DEFAULTS.solutions, s = DEFAULTS.start }: { fi
         {ASSESS[measure] ? (ASSESS[measure].door === "orgq" ? (
           <Link className="btn L-tier-cta-head" href={talkAbout("orgq")}>{ASSESS[measure].button}</Link>
         ) : (
-          <button type="button" className="btn L-tier-cta-head" onClick={() => setBox(ASSESS[measure].door === "teamq" ? "teamq" : "leadq")} aria-pressed={box === ASSESS[measure].door} aria-controls="assess-box">{ASSESS[measure].button}</button>
+          // every ask lands on Let's talk for now (the client, 3 Dec 2026): no email box opens here
+          <Link className="btn L-tier-cta-head" href={ROUTES.contact}>{ASSESS[measure].button}</Link>
         )) : null}
       </>}>
         <div className="L-tabbed">
@@ -398,16 +393,10 @@ function Solutions({ figures, c = DEFAULTS.solutions, s = DEFAULTS.start }: { fi
             {it.door === "orgq" ? (
               <Link className="btn L-tier-cta" href={talkAbout("orgq")}>{it.button}</Link>
             ) : (
-              <button type="button" className="btn L-tier-cta" onClick={() => setBox(it.door === "teamq" ? "teamq" : "leadq")} aria-pressed={box === it.door} aria-controls="assess-box">{it.button}</button>
+              <Link className="btn L-tier-cta" href={ROUTES.contact}>{it.button}</Link>
             )}
           </div>
         ))}
-        {box ? (
-          <div className="L-assess-box" id="assess-box" ref={boxRef}>
-            <p className="eyebrow L-eyebrow">{box === "teamq" ? "TeamQ" : "LeadQ"}</p>
-            <StartEmail c={s.form} intent={box} talk={false} key={box} />
-          </div>
-        ) : null}
         </div>
       </Sec>
       <Sec n="04" kicker={c.workshops.kicker} title={c.workshops.title} id="workshops">

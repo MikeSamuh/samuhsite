@@ -46,8 +46,9 @@ export const DEFAULTS = {
         // a kind of company, no names. The second was said six months on;
         // its dash became a comma (CLAUDE.md rule 7). Santosh's email of
         // 2 Nov and the two samples went with this list
-        { quote: "I have always believed that culture beats strategy, and everyone at Samuh brought that principle to life for us. Transforming an organization that had not achieved high performance for several years requires considerable skill, persistence, and commitment. Samuh demonstrated all these qualities, and the results are clearly beginning to show.", who: "President", role: "Fortune 500 Tech Services Company", photo: "" },
+        // the first is the one the client wants up first (3 Dec 2026)
         { quote: "The impact of that work is still very much felt today. At last week’s fiscal year kickoff, we reflected on how we’ve continued to build on that work, strengthening how we give one another feedback and creating a team environment grounded in context and respect. You gave us something that has lasted well beyond the time we spent together.", who: "President", role: "Fortune 10 Healthcare Company, six months later", photo: "" },
+        { quote: "I have always believed that culture beats strategy, and everyone at Samuh brought that principle to life for us. Transforming an organization that had not achieved high performance for several years requires considerable skill, persistence, and commitment. Samuh demonstrated all these qualities, and the results are clearly beginning to show.", who: "President", role: "Fortune 500 Tech Services Company", photo: "" },
         { quote: "Three months ago we were a group of strong individuals. Now we’ve done the hard training together, and we’re better prepared for whatever comes next.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "" },
         { quote: "We wanted a concentration on goal alignment, and what Samuh did was clear that headspace for us. Now we’re able to better understand each others’ perspectives, and it ultimately became clearer that we all are working towards the same goal. The pace of Samuh’s work was slow enough to force us to reflect, but fast enough to get us where we need to be.", who: "Leader", role: "Fortune 500 Tech Services Company", photo: "" },
         { quote: "If you asked us to draw our team today, it would look nothing like the picture we drew at the start, and I mean that in a good way! That’s how far we’ve moved.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "" },
@@ -94,13 +95,19 @@ export const DEFAULTS = {
       howLabel: "Work environment",
       dialLow: "Toxic",
       dialHigh: "Thriving",
-      // after each live figure; the numbers are in src/lib/performance-tax.ts
-      daysLine: "lost per person, each month",
+      // around each live figure; the numbers are in src/lib/performance-tax.ts.
+      // The client's words, notes of 3 Dec 2026; "recoverable days" is
+      // their working label
+      daysUnit: "recoverable days",
+      daysLine: "per person, each month, compared to a fully Thriving team",
       moneyLine: "annual payroll cost, for a team of ten",
-      // the client's note beside the figures, site map, 2 Dec 2026
-      source: "Calculated for a typical Fortune 500 company and a team of 10 people. Based on a Sapien Labs data sample of 32K people.",
-      // the small line to the Work Culture Report; empty for none
-      reportLine: "See the Sapien Labs Work Culture Report",
+      moneyNote: "Calculated for a team of 10 in a typical Fortune 500 company in the USA.",
+      // in the cost's place when the dial rests on thriving
+      doneLine: "Congratulations! Your team is fully Thriving!",
+      source: "Based on Sapien Labs research of 55,000 people in 64 countries.",
+      // the link to the Work Culture Report, set as a citation; empty for
+      // none. TODO(content): the full citation details, from SAMUH
+      reportLine: "See the Sapien Labs Work Culture Report.",
       // top to bottom, in the order the circles arrive
       levels: [
         { name: "Enterprise", label: "Driving change through enterprise-wide transformations", note: "Often many at a time." },
@@ -114,7 +121,8 @@ export const DEFAULTS = {
       title: "Want to explore your team’s performance?",
       pitch: "",
       callout: "Ready to take your free assessment?",
-      cta: "Take LeadQ",
+      // every ask lands on Let's talk for now (the client, 3 Dec 2026)
+      cta: "Let’s talk",
     },
     voices: {
       kicker: "In their words",
@@ -141,9 +149,9 @@ export const DEFAULTS = {
       title: "Questions we get asked",
       items: [
         { q: "Does Samuh tell us what to change?", a: "Samuh shows you what the data says. Your team decides what to change, because practices a team designs for itself are the ones most likely to last." },
-        { q: "Where do we start with Samuh?", a: "Start with an assessment. TeamQ or OrgQ on its own gives you the data and the ranked priorities. If you go on to a Self-guided, Supported or Executive Team Sprint, that baseline becomes your starting point." },
-        { q: "What do we get from TeamQ?", a: "TeamQ compares your team with Sapien Labs benchmarks, estimates productive days gained or lost each month, and ranks the possible changes by expected gain." },
-        { q: "How soon will we know if it is working?", a: "At day 90. The team retakes TeamQ, and the comparison with its baseline shows what improved and where the next gains are." },
+        { q: "Where do we start with Samuh?", a: "Start with an assessment. TeamQ or OrgQ on its own gives you the data and the ranked levers for performance gains. If you go on to a 90 day team sprint, that baseline becomes your starting point." },
+        { q: "What do we get from TeamQ?", a: "TeamQ compares your team with Sapien Labs benchmarks, calculates recoverable performance days, and ranks the change levers by expected gain." },
+        { q: "How soon will we know if it is working?", a: "As early as day 90! The team retakes TeamQ, and the comparison with its baseline shows what improved and where the next gains are." },
       ],
     },
     // home section 3 since 2 Dec 2026 (the site map, and Calina's notes of
@@ -266,12 +274,13 @@ export const DEFAULTS = {
     science: {
       kicker: "In partnership with Sapien Labs",
       title: "The science",
-      p1: "TeamQ was developed with Sapien Labs and builds on their MHQ, a scientifically validated measure of human capacity. It takes about five minutes and covers 13 team environment factors and 13 team practices. A team’s results are placed within Sapien Labs’ data on tens of thousands of senior employees, which estimates the team’s collective capacity as productive days gained or lost each month.",
-      p2: "Most leadership teams lose 15 to 20% each month. Leadership teams Samuh has measured lose about 3 to 3.5 days a month on average.",
+      p1: "TeamQ was developed with Sapien Labs and builds on their MHQ, a scientifically validated measure of human capacity. It takes about five minutes and covers 13 team environment factors and 13 team practices. A team’s results are placed within Sapien Labs’ data on tens of thousands of employees, which estimates the team’s collective capacity as productive days gained or lost each month.",
+      // the client's words, notes of 3 Dec 2026
+      p2: "Even leadership teams in successful companies lose up to 20% each month.",
       stats: [
         { n: "3 million+", label: "people in the Global Mind Project, in 130+ countries, about 2,000 more every day" },
         { n: "55,000", label: "employed people in 64 countries, in the work culture research" },
-        { n: "About 8", label: "fewer productive days a month, reported by people in a Distressed team" },
+        { n: "About 9.5", label: "recoverable performance days a month in a Toxic team, compared to a fully Thriving team" },
       ],
       ctaPrimary: "Get started",
       ctaSecondary: "Ways to engage",
@@ -312,10 +321,10 @@ export const DEFAULTS = {
       kicker: "FAQ",
       title: "Questions about the science",
       items: [
-        { q: "Is TeamQ validated?", a: "Yes. TeamQ was developed with Sapien Labs and is built on the Mental Health Quotient (MHQ), their validated measure of human capacity." },
-        { q: "What is the MHQ?", a: "The Mental Health Quotient (MHQ) is Sapien Labs’ validated measure of human capacity, drawn from more than 3 million people in 130+ countries." },
-        { q: "What does TeamQ measure?", a: "TeamQ looks at one intact team: the environment it works in and the practices it uses. It applies the MHQ to the team, alongside 13 team environment factors and 13 team practices, and takes about five minutes per person." },
-        { q: "What is our team compared with?", a: "Sapien Labs benchmarks. A team’s TeamQ results are placed within Sapien Labs’ data on tens of thousands of senior employees, which is how TeamQ estimates productive days gained or lost each month." },
+        { q: "Is TeamQ validated?", a: "Yes. TeamQ was developed with Sapien Labs and is built on the Mind Health Quotient (MHQ), their validated measure of human capacity." },
+        { q: "What is the MHQ?", a: "MHQ is the Mind Health Quotient which measures the emotional, social, cognitive and physical capacities and challenges that together constitute our capacity to perform." },
+        { q: "What does TeamQ measure?", a: "TeamQ looks at one intact team: the environment it works in and the practices it uses. It measures 13 team environment factors to infer the team’s capacity to perform, and 13 team practices which shape the environment. It takes about five minutes to complete." },
+        { q: "What is our team compared with?", a: "Sapien Labs benchmarks. A team’s TeamQ results are placed within Sapien Labs’ data on tens of thousands of employees, which is how TeamQ estimates productive days gained or lost each month." },
         { q: "How are productive days calculated?", a: "Productive days gained or lost each month are estimated using the LeadQ, TeamQ and OrgQ assessments. All three are built on the same technology, developed with Sapien Labs on the MHQ, their validated measure of human capacity." },
       ],
     },
@@ -521,13 +530,13 @@ export const DEFAULTS = {
       kicker: "What is TeamQ",
       title: "A read on how a team works, and how its people live.",
       p1: "TeamQ is how SAMUH reads a team: what the work is like for the people doing it, and what that does to their capacity to perform. It looks at the work environment, and at how people live outside it.",
-      p2: "With a real team, this is where the work starts. The team answers for itself, we read the result together, and the team chooses what to work on. Then we measure again. Capacity to perform is measured with the Mental Health Quotient (MHQ), from our partner Sapien Labs.",
+      p2: "With a real team, this is where the work starts. The team answers for itself, we read the result together, and the team chooses what to work on. Then we measure again. Capacity to perform is measured with the Mind Health Quotient (MHQ), from our partner Sapien Labs.",
       p3: "Below, you can see how different factors could positively or negatively affect a team, using example test case data: a demonstration team of {teamSize}, and eleven factors, nine in the work environment and two in how people live. First, what you are looking at.",
     },
     tour: {
       items: [
         { kicker: "Productive days per month", title: "The headline number.", text: "Of 22 working days in a month, how many this team gets full value from, as the team reported it. It is the number a leader feels first, so it is the one in colour, and it moves as the factors change." },
-        { kicker: "Capacity to perform", title: "How far the team is from Thriving.", text: "The team’s average Mental Health Quotient, the measure from our partner Sapien Labs that TeamQ is built on, read on its scale from Distressed to Thriving. The meter runs from -100 to 200 and the needle moves as the factors change. The number says how many points separate this team from Thriving." },
+        { kicker: "Capacity to perform", title: "How far the team is from Thriving.", text: "The team’s average Mind Health Quotient, the measure from our partner Sapien Labs that TeamQ is built on, read on its scale from Distressed to Thriving. The meter runs from -100 to 200 and the needle moves as the factors change. The number says how many points separate this team from Thriving." },
         { kicker: "Work environment", title: "Nine factors, rated 1 to 9.", text: "What the work is like for the people doing it: flexibility, workload, purpose, learning, colleagues, manager, information and recognition. Each slider starts where this team’s average sits today. Drag it to see what happens when the whole team’s experience of that factor improves, or slips." },
         { kicker: "Lifestyle factors", title: "Beyond the team, to the individual.", text: "Two factors from outside work, on the same 1 to 9 scale: exercise, and healthy diet, which is how rarely people eat ultra-processed food. This is what sets SAMUH apart. We do not stop at the team inside the organization. We go to individual habits and rituals, because a team performs with the whole person." },
       ],
