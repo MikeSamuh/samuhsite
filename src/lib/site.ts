@@ -72,10 +72,10 @@ export const SITE: Site = {
       cta: "Let’s talk",
       ctaHref: "/#assess",
     },
-    // the client's network background, until the real film arrives. Not
-    // in git (video never is): public/hero-bg.mp4 on the machine that
-    // builds, see docs/assets.md
-    heroVideo: "/hero-bg.mp4",
+    // no film: the hero is the page's black (Wilfred, 3 Dec 2026). The
+    // client's network loop was here until then, "/hero-bg.mp4"; put the
+    // path back to have a film again, see docs/assets.md
+    heroVideo: null,
     heroBackground: true,
     caseWithResearch: true,
   },

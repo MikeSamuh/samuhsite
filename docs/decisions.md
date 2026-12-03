@@ -791,12 +791,23 @@ on /teamq go to /contact, and no email box opens in place. The assessment
 box on /contact itself stays. — Wilfred
 
 **2026-12-03 — Cookie consent: nothing is set until the visitor accepts.**
-A bar at the foot of the page asks once, Accept and Decline the same size.
-GA4 and the Meta Pixel load only after Accept; Decline is remembered too.
-The choice lives in the visitor's own browser. Everyone is asked, wherever
-they are, because the static site does not know a visitor's country; asking
-only in Europe would need the country from Vercel's edge and is a later
-call. A link to `#cookies` anywhere on the site brings the question back;
-the footer does not carry one yet. The pixel's no-script image is gone,
-since it could not wait for an answer. Vercel Analytics sets no cookie and
-is not behind the bar. — Wilfred
+A bar at the foot of the page asks once: Decline and Accept all the same
+size, and Cookie settings beside them. The settings list the purposes
+separately, analytics (GA4) and marketing (the Meta Pixel), each a switch
+that starts off, with Decline all, Save choices and Accept all. A tag loads
+only after its own yes. "Cookies" in the footer opens the settings at any
+time, so a choice is changed as easily as it was made; withdrawing deletes
+that tag's cookies and reloads the page without it. The answer is asked
+again after twelve months, and GA4 is told it through Consent Mode. The
+choice lives in the visitor's own browser. Everyone is asked, wherever they
+are, because the static site does not know a visitor's country; asking only
+in Europe would need the country from Vercel's edge and is a later call.
+The bar shows on every deployment so it can be tested; the pixel itself
+still loads in production only. The pixel's no-script image is gone, since
+it could not wait for an answer. Vercel Analytics sets no cookie and is not
+behind the bar. Still to come from SAMUH's counsel: the privacy and cookie
+policy pages the bar should link to. — Wilfred
+
+**2026-12-03 — The hero has no film.**
+The network loop is off the hero and it is the page's black, until SAMUH's
+own film arrives (`heroVideo` in `src/lib/site.ts`). — Wilfred
