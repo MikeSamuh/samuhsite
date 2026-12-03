@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useFormWords } from "@/components/site/GlobalWords";
 import type {
   InputHTMLAttributes,
   SelectHTMLAttributes,
@@ -41,6 +42,7 @@ function native<T extends { as?: string; label: string; error?: string }>(props:
 
 /** One labelled form control with its inline error. */
 export function Field(props: FieldProps) {
+  const f = useFormWords();
   const id = useId();
   const errorId = `${id}-error`;
   const described = {
@@ -71,7 +73,7 @@ export function Field(props: FieldProps) {
     <div className="lead-field">
       <label htmlFor={id}>
         {props.label}
-        {props.required ? null : <span className="lead-optional"> (optional)</span>}
+        {props.required ? null : <span className="lead-optional"> {f.optional}</span>}
       </label>
       {control}
       {props.error ? (

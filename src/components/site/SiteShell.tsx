@@ -6,6 +6,7 @@ import { layoutVars, lockedCombo } from "@/lib/layout";
 import { SITE, pageFromPath } from "@/lib/site";
 import { Nav, Footer } from "@/app/layout/sections";
 import type { GlobalContent } from "@/lib/content/defaults";
+import { GlobalWordsProvider } from "./GlobalWords";
 import "@/app/layout/design.css";
 import "@/app/layout/backdrops.css";
 import "@/app/layout/layout.css";
@@ -19,6 +20,7 @@ export function SiteShell({ children, content }: { children: React.ReactNode; /*
   const page = pageFromPath(usePathname());
   const combo = lockedCombo(SITE.layout.bg);
   return (
+    <GlobalWordsProvider value={content}>
     <div
       className="stage D-stage"
       style={{ ...cssVars(combo), ...layoutVars(SITE.layout) }}
@@ -44,5 +46,6 @@ export function SiteShell({ children, content }: { children: React.ReactNode; /*
         </div>
       </div>
     </div>
+    </GlobalWordsProvider>
   );
 }

@@ -1,17 +1,16 @@
+import type { Metadata } from "next";
 import { BASELINE, OPTIMIZER_MOVES } from "@/components/teamq-teaser/model";
 import { bestForProductiveDays, score } from "@/lib/teaser/score";
-import { getContent } from "@/lib/content/content";
+import { getContent, getPageContent } from "@/lib/content/content";
 import { SiteHome } from "@/components/site/Site";
 import { JsonLd } from "@/components/site/JsonLd";
-import { faqLd, pageMeta, SITE_NAME, TAGLINE } from "@/lib/seo";
+import { faqLd, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
-  title: `${SITE_NAME} · ${TAGLINE}`,
-  absolute: true,
-  description:
-    "Better teams create better performance. In partnership with Sapien Labs, SAMUH brings a scientifically validated approach to improving the way teams work together.",
-  path: "/",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  // the title and description are the admin's (home, Search and sharing)
+  const { meta } = await getPageContent("home");
+  return pageMeta({ title: meta.title, absolute: true, description: meta.description, path: "/" });
+}
 
 export default async function Home() {
   // the TeamQ section is the whole /teamq experience, the tool live on the

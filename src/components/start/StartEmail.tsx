@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormWords } from "@/components/site/GlobalWords";
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -63,6 +64,7 @@ function WithParams({ c, talk, intent }: { c: StartContent["form"]; talk: boolea
 }
 
 function EmailBox({ c, intent, talk, utm = [] }: { c: StartContent["form"]; intent: Intent; talk: boolean; utm?: [string, string][] }) {
+  const f = useFormWords();
   const { submit, state, attempt } = useLeadSubmit("start");
   const [error, setError] = useState<string>();
   const [token, setToken] = useState<string>();
@@ -78,7 +80,7 @@ function EmailBox({ c, intent, talk, utm = [] }: { c: StartContent["form"]; inte
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const email = String(data.get("email") ?? "").trim();
-    const found = !email ? "Enter your work email." : !EMAIL_SHAPE.test(email) ? "Enter an email address like name@company.com." : undefined;
+    const found = !email ? f.workEmailRequired : !EMAIL_SHAPE.test(email) ? f.emailShape : undefined;
     setError(found);
     if (found) {
       form.current?.querySelector<HTMLElement>("input[name=email]")?.focus();
@@ -114,16 +116,16 @@ function EmailBox({ c, intent, talk, utm = [] }: { c: StartContent["form"]; inte
       <div className="field start-field">
         <input id="start-email" name="email" type="email" autoComplete="email" inputMode="email" placeholder={c.placeholder} required aria-invalid={error ? true : undefined} aria-describedby={error ? "start-email-error" : undefined} />
         <button className="btn" type="submit" disabled={pending}>
-          {pending ? "Sending" : c.button} <span className="arrow">&rarr;</span>
+          {pending ? f.sending : c.button} <span className="arrow">&rarr;</span>
         </button>
       </div>
       {error ? <p className="lead-error" id="start-email-error" role="alert">{error}</p> : null}
       {state === "error" ? (
         <p className="lead-error" role="alert">
-          That did not go through. Please try again
+          {f.failed}
           {CONTACT_EMAIL ? (
             <>
-              , or email us at <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              , {f.orEmail} <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </>
           ) : null}
           .

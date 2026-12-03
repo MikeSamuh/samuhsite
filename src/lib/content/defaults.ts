@@ -18,6 +18,81 @@ export const DEFAULTS = {
       partnerLine: "In partnership with\nSapien Labs",
       navCta: "Let’s talk",
     },
+    forms: {
+      nameRequired: "Enter your name.",
+      emailRequired: "Enter your email address.",
+      workEmailRequired: "Enter your work email.",
+      emailShape: "Enter an email address like name@company.com.",
+      interestRequired: "Choose what you are interested in.",
+      phoneShape: "Enter a phone number with the country code.",
+      consentRequired: "Tick the box so we can contact you.",
+      messageRequired: "Write a few lines.",
+      companyRequired: "Enter your company.",
+      teamSizeRequired: "Pick a team size.",
+      optional: "(optional)",
+      sending: "Sending",
+      failed: "That did not go through. Please try again",
+      failedMessage: "Your message was not sent. Please try again",
+      failedDetails: "Your details were not sent. Please try again",
+      orEmail: "or email us at",
+      change: "Change",
+      cont: "Continue",
+      send: "Send",
+      step: "Step {n} of 3",
+      workEmail: "Work email",
+      name: "Name",
+      role: "Role",
+      rolePlaceholder: "Head of People, Team Lead, CEO",
+      phone: "Phone",
+      company: "Company",
+      teamSize: "Team size",
+      teamSizeChoose: "Choose",
+      teamSizeMax: "More than 200",
+      hoping: "What are you hoping to change?",
+      bookInstead: "Or book a time",
+    },
+    notFound: {
+      kicker: "Not found",
+      title: "That page is not here.",
+      lede: "The address may have changed. Everything on the site is one of these.",
+      home: "Home",
+      insights: "Insights",
+      contact: "Contact",
+    },
+    deck: {
+      shuffle: "Shuffle",
+      pick: "Pick a card",
+      question: "How does this relate to your team?",
+      thanks: "Shared, thank you. A person reads these. If this one hit home, *talk to us*.",
+      failed: "That did not send. Try again in a moment.",
+      share: "Share anonymously",
+      view: "View responses",
+      back: "Back to the card",
+      next: "View another card",
+      loading: "Fetching what others said.",
+      empty: "Nothing shared on this card yet. Yours could be the first.",
+    },
+    people: {
+      more: "Read more",
+      less: "Read less",
+    },
+    figures: {
+      one: "Figure 1",
+      two: "Figure 2",
+    },
+    nav: {
+      home: "Home",
+      solutions: "Solutions",
+      process: "The Science",
+      insights: "Insights",
+      about: "About",
+      contact: "Contact",
+      sprints: "Team Sprints",
+      assess: "Assessments",
+      workshops: "Workshops & Keynotes",
+      explore: "Explore",
+      menu: "Menu",
+    },
     footer: {
       line: "High performance *without* the cost to people.",
       about: "Organizational and high-performance consulting. We work with teams on the conditions they work in.",
@@ -26,6 +101,16 @@ export const DEFAULTS = {
       reportLabel: "Work Culture Report",
       youtubeLabel: "Human Expansion on YouTube",
       youtubeUrl: "https://www.youtube.com/@HumanExpansion-ACorePurpose",
+      partnerCap: "In partnership with",
+      companyHeading: "Company",
+      resourcesHeading: "Resources",
+      careersLabel: "Careers",
+      teamqLabel: "TeamQ",
+      rights: "All rights reserved.",
+      privacy: "Privacy",
+      terms: "Terms",
+      cookies: "Cookies",
+      backToTop: "Back to top",
     },
     contact: {
       email: CONTACT_EMAIL ?? "",
@@ -59,6 +144,10 @@ export const DEFAULTS = {
   },
 
   home: {
+    meta: {
+      title: "SAMUH · High performance without the cost to people.",
+      description: "Better teams create better performance. In partnership with Sapien Labs, SAMUH brings a scientifically validated approach to improving the way teams work together.",
+    },
     hero: {
       eyebrow: "Organizational and high-performance consulting",
       // the client's words, site map, 2 Dec 2026 (docs/decisions.md)
@@ -211,6 +300,10 @@ export const DEFAULTS = {
   },
 
   about: {
+    meta: {
+      title: "About",
+      description: "A group of people who come together for a purpose larger than themselves. That is what Samuh means in Sanskrit, and it is the standard the work is held to. The team, what we believe, and the Sapien Labs research behind the work.",
+    },
     head: {
       kicker: "About",
       title: "A group of people who come together for a purpose larger than themselves.",
@@ -264,6 +357,10 @@ export const DEFAULTS = {
   // Theory U credited to Otto Scharmer, "systemic coaching" as he wrote it
   // until she says which term she wants
   process: {
+    meta: {
+      title: "The Science",
+      description: "The science behind SAMUH, in partnership with Sapien Labs: TeamQ, built on the MHQ, and the research on team environment and human capacity.",
+    },
     head: {
       kicker: "The Science",
       title: "The evidence guides where to focus. The team decides what to change.",
@@ -334,6 +431,10 @@ export const DEFAULTS = {
   // 2 November 2026, on Wilfred's call. Swap them the moment a figure is
   // confirmed in writing. docs/decisions.md, 2 Nov 2026
   solutions: {
+    meta: {
+      title: "Solutions: assessments, sprints and workshops",
+      description: "Who SAMUH works with, and how: LeadQ, TeamQ and OrgQ for a leader, a team and an organization, the 90-day sprint on the platform, Executive Team Sprints, keynotes and workshops.",
+    },
     head: {
       kicker: "Start by measuring",
       title: "Assess yourself, your team, or your organization.",
@@ -471,6 +572,10 @@ export const DEFAULTS = {
   // and [what]. My email is [ ], and phone is [ ]." then the message box
   // and the button, the whole thing inside one screen
   contact: {
+    meta: {
+      title: "Let’s talk",
+      description: "Take the free LeadQ assessment, or book a time with Jake at SAMUH. Or reach us directly by email or phone.",
+    },
     head: {
       kicker: "Let’s talk",
       // TODO(content): Wilfred's stand-in, 11 Nov 2026. The client's words to come
@@ -520,6 +625,10 @@ export const DEFAULTS = {
   },
 
   teamq: {
+    meta: {
+      title: "Explore TeamQ",
+      description: "Optimize your team, with science. Change what work is like for a demonstration team and watch their productive days move.",
+    },
     head: {
       eyebrow: "Explore TeamQ",
       title: "Optimize your team, with science",
@@ -564,9 +673,74 @@ export const DEFAULTS = {
     feed: {
       eyebrow: "The feed",
       title: "Video and articles.",
+      all: "Everything",
+      video: "Video",
+      articles: "Articles",
+      topic: "Topic",
+      empty: "Nothing here yet for that mix. Try another topic.",
+    },
+    post: {
+      video: "Video",
+      article: "Article",
+      research: "Research",
+      episode: "Episode",
+      by: "By",
+      date: "Date",
+      time: "Time",
+      topics: "Topics",
+      transcript: "Transcript",
+      transcriptNote: "As spoken, lightly cleaned for filler words. Meaning unchanged.",
+      youtube: "Watch on YouTube",
+      previous: "Previous",
+      next: "Next",
+      relatedKicker: "Related",
+      relatedTitle: "Keep going.",
+      all: "All insights",
     },
     meta: {
+      title: "Insights",
       description: "Perspectives based on cutting-edge research, and guided by timeless wisdom. Video, articles and research from SAMUH, in partnership with Sapien Labs.",
+    },
+  },
+
+  careers: {
+    meta: {
+      title: "Careers",
+      description: "Open roles at SAMUH, and how to get in touch if you would like to work with us.",
+    },
+    head: {
+      kicker: "Careers",
+      title: "Work with Samuh.",
+      ledeOpen: "The roles open now.",
+      ledeNone: "There are no open roles right now.",
+    },
+    roles: {
+      kicker: "Open roles",
+      one: "One role",
+      many: "{n} roles",
+      remote: "Remote",
+      posted: "Posted",
+    },
+    note: {
+      kicker: "Collaborate",
+      title: "Write to us",
+      text: "If you would like to collaborate with Samuh, send a note. A person reads it.",
+      nameLabel: "Your name",
+      emailLabel: "Your email",
+      messageLabel: "A few lines on how you would like to work with us",
+      button: "Send the note",
+      thanks: "Thank you. Your note is with the team.",
+    },
+    job: {
+      where: "Where",
+      type: "Type",
+      posted: "Posted",
+      closes: "Closes",
+      tbd: "To be agreed",
+      howToApply: "How to apply",
+      writeTo: "Write to",
+      apply: "Apply for this role",
+      all: "All open roles",
     },
   },
 };
@@ -582,3 +756,4 @@ export type StartContent = SiteContent["start"];
 export type ContactContent = SiteContent["contact"];
 export type TeamQContent = SiteContent["teamq"];
 export type InsightsContent = SiteContent["insights"];
+export type CareersContent = SiteContent["careers"];

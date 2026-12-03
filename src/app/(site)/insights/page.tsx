@@ -9,7 +9,7 @@ import "@/components/insights/insights.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { insights } = await getContent();
-  return pageMeta({ title: "Insights", description: insights.meta.description, path: "/insights" });
+  return pageMeta({ title: insights.meta.title, description: insights.meta.description, path: "/insights" });
 }
 
 // Posts come from content/insights and the admin's Blog tab; the page is
@@ -54,7 +54,7 @@ export default async function InsightsPage() {
               <h2 className="sec" id="feed-title">{insights.feed.title}</h2>
             </div>
           </div>
-          <InsightsFeed posts={feed} />
+          <InsightsFeed posts={feed} feed={insights.feed} post={insights.post} />
         </div>
       </section>
     </>

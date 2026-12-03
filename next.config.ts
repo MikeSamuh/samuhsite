@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],
   },
+  // the admin and its API are never indexed: the header backs up the
+  // noindex tag on the pages, and covers the API, which has no tags
+  async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/hq-7h3k/:path*", headers: noindex },
+      { source: "/hq-7h3k", headers: noindex },
+      { source: "/api/:path*", headers: noindex },
+    ];
+  },
   async redirects() {
     return [
       // The working draft became the site on 21 October 2026. Every draft

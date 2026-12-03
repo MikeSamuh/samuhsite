@@ -76,6 +76,17 @@ shows at 112 px beside the quote; empty shows the placeholder mark. The
 quote reads best at 120 to 220 characters, and the editor counts against
 220 without blocking a longer one.
 
+Since 3 December 2026 every page has a **Search and sharing** section
+(the title and description Google, AI answers and link previews show),
+there is a **Careers** page for the words around the roles, and Site-wide
+carries the menu names, the footer labels, the 404 page, the form
+messages, the metaphor deck's words, the bio buttons and the chart
+numbers. Client components read Site-wide through `useGlobalWords()` in
+`src/components/site/GlobalWords.tsx`, which SiteShell provides. What
+stays in code on purpose: the TeamQ tool's factor names and readout, and
+the Science charts' rows and axes, because they are the research model
+and its data (CLAUDE.md rule 1).
+
 Adding a field: add it to `defaults.ts` and to `schema.ts` (a check at load
 throws if they drift), then read it in the component. The site reads the
 merged content through `getContent()` in a server page and passes it down;

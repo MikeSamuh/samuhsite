@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormWords } from "@/components/site/GlobalWords";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Field } from "@/components/lead/Field";
@@ -394,12 +395,12 @@ function nameFromEmail(email: string): string {
   return words.map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
 }
 
-const TEAM_SIZES = [
-  { value: "", label: "Choose" },
+const teamSizes = (f: { teamSizeChoose: string; teamSizeMax: string }) => [
+  { value: "", label: f.teamSizeChoose },
   { value: "1-10", label: "1 to 10" },
   { value: "11-50", label: "11 to 50" },
   { value: "51-200", label: "51 to 200" },
-  { value: "200+", label: "More than 200" },
+  { value: "200+", label: f.teamSizeMax },
 ];
 
 type TeamSize = "1-10" | "11-50" | "51-200" | "200+";
@@ -425,6 +426,7 @@ const EMPTY: Intake = { email: "", name: "", role: "", phone: "", organization: 
  *  size and what they hope to change, the company offered from the
  *  domain. Everything posts together at the end, with the slider state. */
 export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the admin */ words?: AskWords }) {
+  const f = useFormWords();
   const [values] = useTeaserValues();
   const { submit, send, state, attempt } = useLeadSubmit("teaser");
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -448,7 +450,7 @@ export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the 
         <h2 className="teaser-ask-title">{words.thanksTitle}</h2>
         <p>{words.thanksText}</p>
         <Link className="btn btn-secondary" href={ROUTES.contact}>
-          Or book a time <span className="arrow">&rarr;</span>
+          {f.bookInstead} <span className="arrow">&rarr;</span>
         </Link>
       </div>
     );
@@ -462,9 +464,9 @@ export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the 
   const onStep1 = () => {
     const email = intake.email.trim();
     const found = !email
-      ? "Enter your email address."
+      ? f.emailRequired
       : !EMAIL_SHAPE.test(email)
-        ? "Enter an email address like name@company.com."
+        ? f.emailShape
         : undefined;
     setError(found);
     if (found) return focusField("email");
@@ -480,14 +482,14 @@ export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the 
   };
 
   const onStep2 = () => {
-    const found = !intake.name.trim() ? "Enter your name." : undefined;
+    const found = !intake.name.trim() ? f.nameRequired : undefined;
     setError(found);
     if (found) return focusField("name");
     setStep(3);
   };
 
   const onStep3 = () => {
-    const found = !intake.organization.trim() ? "Enter your company." : !intake.teamSize ? "Pick a team size." : undefined;
+    const found = !intake.organization.trim() ? f.companyRequired : !intake.teamSize ? f.teamSizeRequired : undefined;
     setError(found);
     if (found) return focusField(!intake.organization.trim() ? "organization" : "teamSize");
     void submit({
@@ -524,21 +526,21 @@ export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the 
         </h2>
       </div>
       <form className="lead-form" ref={form} onSubmit={onSubmit} noValidate>
-        <p className="lead-step L-cap" aria-live="polite">Step {step} of 3</p>
+        <p className="lead-step L-cap" aria-live="polite">{f.step.replace("{n}", String(step))}</p>
         {step === 1 ? (
-          <Field label="Work email" name="email" type="email" autoComplete="email" required value={intake.email} onChange={set("email")} error={error} />
+          <Field label={f.workEmail} name="email" type="email" autoComplete="email" required value={intake.email} onChange={set("email")} error={error} />
         ) : null}
         {step === 2 ? (
           <div className="lead-steps">
             <p className="lead-step-lead">
               {intake.email}{" "}
               <button type="button" className="inline-link lead-back" onClick={back(1)}>
-                Change
+                {f.change}
               </button>
             </p>
-            <Field label="Name" name="name" autoComplete="name" required value={intake.name} onChange={set("name")} error={errorFor("Enter your name.")} />
-            <Field label="Role" name="role" autoComplete="organization-title" placeholder="Head of People, Team Lead, CEO" value={intake.role} onChange={set("role")} />
-            <Field label="Phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" value={intake.phone} onChange={set("phone")} />
+            <Field label={f.name} name="name" autoComplete="name" required value={intake.name} onChange={set("name")} error={errorFor(f.nameRequired)} />
+            <Field label={f.role} name="role" autoComplete="organization-title" placeholder={f.rolePlaceholder} value={intake.role} onChange={set("role")} />
+            <Field label={f.phone} name="phone" type="tel" autoComplete="tel" inputMode="tel" value={intake.phone} onChange={set("phone")} />
           </div>
         ) : null}
         {step === 3 ? (
@@ -546,29 +548,29 @@ export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the 
             <p className="lead-step-lead">
               {intake.name}, {intake.email}{" "}
               <button type="button" className="inline-link lead-back" onClick={back(2)}>
-                Change
+                {f.change}
               </button>
             </p>
-            <Field label="Company" name="organization" autoComplete="organization" required value={intake.organization} onChange={set("organization")} error={errorFor("Enter your company.")} />
-            <Field as="select" label="Team size" name="teamSize" options={TEAM_SIZES} required value={intake.teamSize} onChange={set("teamSize")} error={errorFor("Pick a team size.")} />
-            <Field as="textarea" label="What are you hoping to change?" name="change" rows={3} value={intake.change} onChange={set("change")} />
+            <Field label={f.company} name="organization" autoComplete="organization" required value={intake.organization} onChange={set("organization")} error={errorFor(f.companyRequired)} />
+            <Field as="select" label={f.teamSize} name="teamSize" options={teamSizes(f)} required value={intake.teamSize} onChange={set("teamSize")} error={errorFor(f.teamSizeRequired)} />
+            <Field as="textarea" label={f.hoping} name="change" rows={3} value={intake.change} onChange={set("change")} />
           </div>
         ) : null}
         <Honeypot />
         <Turnstile onToken={setToken} resetKey={attempt} />
         {state === "error" ? (
           <p className="lead-error" role="alert">
-            Your details were not sent. Please try again
+            {f.failedDetails}
             {CONTACT_EMAIL ? (
               <>
-                , or email us at <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                , {f.orEmail} <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               </>
             ) : null}
             .
           </p>
         ) : null}
         <button className="btn" type="submit" disabled={pending}>
-          {step < 3 ? "Continue" : pending ? "Sending" : "Send"} <span className="arrow">&rarr;</span>
+          {step < 3 ? f.cont : pending ? f.sending : f.send} <span className="arrow">&rarr;</span>
         </button>
       </form>
     </section>

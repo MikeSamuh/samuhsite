@@ -1,5 +1,6 @@
 "use client";
 
+import { useGlobalWords } from "@/components/site/GlobalWords";
 import { useEffect, useRef, useState } from "react";
 
 import Image from "next/image";
@@ -421,6 +422,7 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
  *  the ask. The path of three sprints is off the page. The four stages of
  *  a sprint are on Solutions (Stages). */
 function Process({ c = DEFAULTS.process, g = DEFAULTS.global }: { c?: ProcessContent; g?: GlobalContent }) {
+  const { figures } = g;
   return (
     <>
       <PageHead n="01" kicker={c.head.kicker} title={c.head.title} lede={c.head.lede} art="/science-hero-sketch.png" />
@@ -452,8 +454,8 @@ function Process({ c = DEFAULTS.process, g = DEFAULTS.global }: { c?: ProcessCon
         <p className="L-mid">{c.env.p1}</p>
         {c.env.p2 ? <p className="L-mid">{c.env.p2}</p> : null}
         <div className="L-charts">
-          <BarChart n="Figure 1" title={c.env.chart1Title} note={c.env.chart1Note} chart={CHART_FACTORS} />
-          <BarChart n="Figure 2" title={c.env.chart2Title} note={c.env.chart2Note} chart={CHART_RELATIONSHIPS} />
+          <BarChart n={figures.one} title={c.env.chart1Title} note={c.env.chart1Note} chart={CHART_FACTORS} />
+          <BarChart n={figures.two} title={c.env.chart2Title} note={c.env.chart2Note} chart={CHART_RELATIONSHIPS} />
           <p className="L-cap L-chart-source">{c.env.source}</p>
         </div>
         {/* no tag on the card here: the section's eyebrow already says
@@ -525,6 +527,7 @@ function Insights() {
 // reach it; the closed state is CSS's
 function Person({ name, role, bio, about, photo }: AboutContent["team"]["members"][number]) {
   const [open, setOpen] = useState(false);
+  const { people } = useGlobalWords();
   const paras = (about ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
   const id = `bio-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
@@ -537,8 +540,8 @@ function Person({ name, role, bio, about, photo }: AboutContent["team"]["members
           {paras.length ? paras.map((x, i) => <p key={i}>{x}</p>) : <p>{bio}</p>}
         </div>
         {paras.length > 1 ? (
-          <button type="button" className="L-person-more" aria-expanded={open} aria-controls={id} aria-label={`${open ? "Read less" : "Read more"} about ${name}`} onClick={() => setOpen((v) => !v)}>
-            {open ? "Read less" : "Read more"}
+          <button type="button" className="L-person-more" aria-expanded={open} aria-controls={id} aria-label={`${open ? people.less : people.more} about ${name}`} onClick={() => setOpen((v) => !v)}>
+            {open ? people.less : people.more}
           </button>
         ) : null}
       </div>

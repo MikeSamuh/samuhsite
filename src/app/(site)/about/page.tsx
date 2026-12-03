@@ -1,13 +1,13 @@
-import { getContent } from "@/lib/content/content";
+import type { Metadata } from "next";
+import { getContent, getPageContent } from "@/lib/content/content";
 import { SitePage } from "@/components/site/Site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
-  title: "About",
-  description:
-    "A group of people who come together for a purpose larger than themselves. That is what Samuh means in Sanskrit, and it is the standard the work is held to. The team, what we believe, and the Sapien Labs research behind the work.",
-  path: "/about",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  // the title and description are the admin's (about, Search and sharing)
+  const { meta } = await getPageContent("about");
+  return pageMeta({ title: meta.title, description: meta.description, path: "/about" });
+}
 
 export default async function AboutPage() {
   const { about, global } = await getContent();

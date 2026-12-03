@@ -1,14 +1,14 @@
-import { getContent } from "@/lib/content/content";
+import type { Metadata } from "next";
+import { getContent, getPageContent } from "@/lib/content/content";
 import { SitePage } from "@/components/site/Site";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqLd, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
-  title: "The Science",
-  description:
-    "The science behind SAMUH, in partnership with Sapien Labs: TeamQ, built on the MHQ, and the research on team environment and human capacity.",
-  path: "/science",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  // the title and description are the admin's (process, Search and sharing)
+  const { meta } = await getPageContent("process");
+  return pageMeta({ title: meta.title, description: meta.description, path: "/science" });
+}
 
 export default async function SciencePage() {
   const { process, global } = await getContent();

@@ -3,15 +3,15 @@ import { BASELINE, OPTIMIZER_MOVES } from "@/components/teamq-teaser/model";
 import { TeamQIntro } from "@/components/teamq-teaser/TeamQIntro";
 import { TeamQAsk, TeamQTeaser } from "@/components/teamq-teaser/TeamQTeaser";
 import { TeaserValues } from "@/components/teamq-teaser/TeaserValues";
-import { getContent } from "@/lib/content/content";
+import { getContent, getPageContent } from "@/lib/content/content";
 import { bestForProductiveDays, score } from "@/lib/teaser/score";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "Explore TeamQ",
-  description: "Optimize your team, with science. Change what work is like for a demonstration team and watch their productive days move.",
-  path: "/teamq",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  // the title and description are the admin's (teamq, Search and sharing)
+  const { meta } = await getPageContent("teamq");
+  return pageMeta({ title: meta.title, description: meta.description, path: "/teamq" });
+}
 
 // The words come from the admin's content layer.
 export default async function TeamQPage() {

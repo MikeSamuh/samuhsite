@@ -1,5 +1,6 @@
 "use client";
 
+import { useGlobalWords } from "@/components/site/GlobalWords";
 import { Fragment, useEffect, useId, useRef, useState, type TouchEvent } from "react";
 import { preload } from "react-dom";
 import { REPORT } from "@/lib/report";
@@ -9,7 +10,7 @@ import { PAGES, SECTIONS, type PageId, type SectionId } from "@/lib/layout";
 import { TEAM_SIZE } from "@/components/teamq-teaser/model";
 import { TeaserDemo, type TeaserDemoProps } from "@/components/teamq-teaser/TeaserDemo";
 import "@/components/teamq-teaser/teaser.css";
-import { CAREERS_LIVE, CAREERS_PATH, NAV_MENUS, navHref, ROUTES, TEAMQ_PATH } from "@/lib/site";
+import { CAREERS_LIVE, CAREERS_PATH, NAV_MENUS, navHref, type NavItem, ROUTES, TEAMQ_PATH } from "@/lib/site";
 import { CONTACT_PHONE, CONTACT_PHONE_VANITY } from "@/lib/contact-details";
 import { FocusMorph } from "@/components/focus-morph/FocusMorph";
 import { Who } from "@/components/focus-morph/Who";
@@ -64,9 +65,13 @@ export function Nav({ page, menu, links: order, brand = "wordmark", partner = fa
   const g = content ?? DEFAULTS.global;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const links = order
+  // the page names and the Solutions list are the admin's (Site-wide, Menu)
+  const navWords = g.nav as Record<string, string>;
+  const links = (order
     ? order.map((id) => PAGES.find((x) => x.id === id)!).filter(Boolean)
-    : PAGES.filter((x) => x.nav && x.id !== "home");
+    : PAGES.filter((x) => x.nav && x.id !== "home")
+  ).map((x) => ({ ...x, name: navWords[x.id] || x.name }));
+  const itemLabel = (it: NavItem) => (it.hash && navWords[it.hash]) || it.label;
   // the overlay closes on its own link; the Link itself does the navigation
   const close = () => { setOpen(false); setDrop(null); };
   // the list under a page's link, one open at a time: its chevron button
@@ -160,9 +165,9 @@ export function Nav({ page, menu, links: order, brand = "wordmark", partner = fa
                   {items.map((it) => (
                     <li key={it.label}>
                       {it.external ? (
-                        <a href={it.external} target="_blank" rel="noopener noreferrer" onClick={close}>{it.label}</a>
+                        <a href={it.external} target="_blank" rel="noopener noreferrer" onClick={close}>{itemLabel(it)}</a>
                       ) : (
-                        <Link href={navHref(it)} onClick={close}>{it.label}</Link>
+                        <Link href={navHref(it)} onClick={close}>{itemLabel(it)}</Link>
                       )}
                     </li>
                   ))}
@@ -171,7 +176,7 @@ export function Nav({ page, menu, links: order, brand = "wordmark", partner = fa
             );
           })}
         </nav>
-        <button className="btn btn-secondary btn-small L-menu" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="L-overlay">Explore</button>
+        <button className="btn btn-secondary btn-small L-menu" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="L-overlay">{g.nav.explore}</button>
         <Link className="btn btn-small L-cta" href={ROUTES.contact} onClick={close}>{g.brand.navCta} <span className="arrow">&rarr;</span></Link>
         {/* on small screens every nav collapses to this: the links and the
             Explore button hide, and the burger opens the full menu */}
@@ -186,10 +191,10 @@ export function Nav({ page, menu, links: order, brand = "wordmark", partner = fa
         <div className="L-overlay" id="L-overlay" role="dialog" aria-label="Site menu">
           <div className="L-overlay-head L-wrap">
             <button className="L-burger is-x" onClick={() => setOpen(false)} aria-label="Close menu"><span /><span /><span /></button>
-            <span className="L-cap">Menu</span>
+            <span className="L-cap">{g.nav.menu}</span>
           </div>
           <nav className="L-overlay-links L-wrap" aria-label="Full menu">
-            <Link href={ROUTES.home} onClick={close} aria-current={page === "home" ? "page" : undefined}>Home</Link>
+            <Link href={ROUTES.home} onClick={close} aria-current={page === "home" ? "page" : undefined}>{g.nav.home}</Link>
             {links.map((x, i) => (
               <Fragment key={x.id}>
                 <Link href={ROUTES[x.id]} onClick={close} aria-current={x.id === page ? "page" : undefined} style={{ "--i": i + 1 } as React.CSSProperties}>{x.name}</Link>
@@ -199,9 +204,9 @@ export function Nav({ page, menu, links: order, brand = "wordmark", partner = fa
                     {NAV_MENUS[x.id]!.map((it) => (
                       <li key={it.label}>
                         {it.external ? (
-                          <a href={it.external} target="_blank" rel="noopener noreferrer" onClick={close}>{it.label}</a>
+                          <a href={it.external} target="_blank" rel="noopener noreferrer" onClick={close}>{itemLabel(it)}</a>
                         ) : (
-                          <Link href={navHref(it)} onClick={close}>{it.label}</Link>
+                          <Link href={navHref(it)} onClick={close}>{itemLabel(it)}</Link>
                         )}
                       </li>
                     ))}
@@ -658,19 +663,8 @@ export function MetaphorGallery({ cards = ARCHETYPES }: { cards?: [string, strin
 /** The words beside the deck. In the code since 23 October 2026: the
  *  admin's Metaphor cards group went, and what visitors share lands on
  *  the admin's Responses tab, where the team puts it on the card's back. */
-const DECK = {
-  shuffle: "Shuffle",
-  pick: "Pick a card",
-  question: "How does this relate to your team?",
-  thanks: "Shared, thank you. A person reads these. If this one hit home, *talk to us*.",
-  failed: "That did not send. Try again in a moment.",
-  share: "Share anonymously",
-  view: "View responses",
-  back: "Back to the card",
-  next: "View another card",
-  loading: "Fetching what others said.",
-  empty: "Nothing shared on this card yet. Yours could be the first.",
-};
+// the deck's words are the admin's (Site-wide, Metaphor cards), read in
+// CardDeck through the shell's context
 
 type DeckPhase = "deck" | "shuffling" | "drawing" | "drawn";
 
@@ -693,6 +687,7 @@ const REVEAL_BEATS = 4;
  * name and nothing else.
  */
 export function CardDeck({ cards = ARCHETYPES }: { cards?: [string, string, string][] }) {
+  const DECK = useGlobalWords().deck;
   const [phase, setPhase] = useState<DeckPhase>("deck");
   const [i, setI] = useState(0);
   const [text, setText] = useState("");
@@ -847,22 +842,22 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
           <p className="L-foot-line">{mark(g.footer.line, "L-hl")}</p>
           <p className="L-foot-about">{g.footer.about}</p>
           <a className="L-foot-partner" href={g.report.page} target="_blank" rel="noopener noreferrer" aria-label="In partnership with Sapien Labs">
-            <span className="L-cap">In partnership with</span>
+            <span className="L-cap">{g.footer.partnerCap}</span>
             <Image src="/sapien-labs.png" alt="Sapien Labs" width={820} height={240} sizes="132px" />
           </a>
         </div>
-        <nav className="L-foot-col" aria-label="Company">
-          <span className="L-cap L-foot-h">Company</span>
-          <Link className="L-foot-link" href={ROUTES.about}>About</Link>
-          <Link className="L-foot-link" href={ROUTES.process}>The Science</Link>
-          <Link className="L-foot-link" href={ROUTES.solutions}>Solutions</Link>
-          {CAREERS_LIVE ? <Link className="L-foot-link" href={CAREERS_PATH}>Careers</Link> : null}
-          <Link className="L-foot-link" href={ROUTES.contact}>Contact</Link>
+        <nav className="L-foot-col" aria-label={g.footer.companyHeading}>
+          <span className="L-cap L-foot-h">{g.footer.companyHeading}</span>
+          <Link className="L-foot-link" href={ROUTES.about}>{g.nav.about}</Link>
+          <Link className="L-foot-link" href={ROUTES.process}>{g.nav.process}</Link>
+          <Link className="L-foot-link" href={ROUTES.solutions}>{g.nav.solutions}</Link>
+          {CAREERS_LIVE ? <Link className="L-foot-link" href={CAREERS_PATH}>{g.footer.careersLabel}</Link> : null}
+          <Link className="L-foot-link" href={ROUTES.contact}>{g.nav.contact}</Link>
         </nav>
-        <nav className="L-foot-col" aria-label="Resources">
-          <span className="L-cap L-foot-h">Resources</span>
-          <Link className="L-foot-link" href={ROUTES.insights}>Insights</Link>
-          <Link className="L-foot-link" href={TEAMQ_PATH}>TeamQ</Link>
+        <nav className="L-foot-col" aria-label={g.footer.resourcesHeading}>
+          <span className="L-cap L-foot-h">{g.footer.resourcesHeading}</span>
+          <Link className="L-foot-link" href={ROUTES.insights}>{g.nav.insights}</Link>
+          <Link className="L-foot-link" href={TEAMQ_PATH}>{g.footer.teamqLabel}</Link>
           <a className="L-foot-link" href={g.report.page} target="_blank" rel="noopener noreferrer">{g.footer.reportLabel}</a>
           <a className="L-foot-link" href={g.footer.youtubeUrl} target="_blank" rel="noopener noreferrer">{g.footer.youtubeLabel}</a>
         </nav>
@@ -888,15 +883,15 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
         </div>
       </div>
       <div className="L-wrap L-foot-base">
-        <span className="L-cap">&copy; {new Date().getFullYear()} SAMUH. All rights reserved.</span>
+        <span className="L-cap">&copy; {new Date().getFullYear()} SAMUH. {g.footer.rights}</span>
         {/* TODO(content): the privacy, terms and cookie pages, from SAMUH's
             counsel. Until they exist the links land on Contact, where the
             question can be asked, rather than nowhere */}
         <nav className="L-foot-legal" aria-label="Legal">
-          <Link className="L-cap" href={ROUTES.contact}>Privacy</Link>
-          <Link className="L-cap" href={ROUTES.contact}>Terms</Link>
-          <Link className="L-cap" href={ROUTES.contact}>Cookies</Link>
-          <a className="L-cap" href="#top" onClick={(e) => { stay(e); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <span className="arrow">&uarr;</span></a>
+          <Link className="L-cap" href={ROUTES.contact}>{g.footer.privacy}</Link>
+          <Link className="L-cap" href={ROUTES.contact}>{g.footer.terms}</Link>
+          <Link className="L-cap" href={ROUTES.contact}>{g.footer.cookies}</Link>
+          <a className="L-cap" href="#top" onClick={(e) => { stay(e); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{g.footer.backToTop} <span className="arrow">&uarr;</span></a>
         </nav>
       </div>
     </footer>

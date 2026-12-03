@@ -7,6 +7,7 @@ import { RichBody } from "@/components/insights/RichBody";
 import { YouTube } from "@/components/insights/YouTube";
 import { formatDate, getPost, neighbours, publishedPosts, relatedPosts, timeLabel, transcriptText } from "@/lib/insights";
 import { JsonLd } from "@/components/site/JsonLd";
+import { getPageContent } from "@/lib/content/content";
 import { breadcrumbLd, pageMeta, postLd } from "@/lib/seo";
 import "@/components/insights/insights.css";
 
@@ -35,7 +36,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post || post.type === "research") notFound();
-  const kind = post.type === "video" ? "Video" : "Article";
+  const { post: w } = await getPageContent("insights");
+  const kind = post.type === "video" ? w.video : w.article;
   const transcript = transcriptText(post);
   const related = (await relatedPosts(post)).map(toCard);
   const { prev, next } = await neighbours(post);
@@ -52,16 +54,16 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                 <p className="eyebrow L-eyebrow">
                   <Link href="/insights" className="ins-crumb">Insights</Link>
                   <span aria-hidden> · </span>
-                  {kind}{post.episode ? ` · Episode ${post.episode}` : ""}
+                  {kind}{post.episode ? ` · ${w.episode} ${post.episode}` : ""}
                 </p>
                 <h1 className="display L-page-title">{post.title}</h1>
                 <p className="lede">{post.summary}</p>
                 <dl className="ins-meta">
-                  <div><dt>By</dt><dd>{post.author}</dd></div>
-                  <div><dt>Date</dt><dd><time dateTime={post.date}>{formatDate(post.date)}</time></dd></div>
-                  {time ? <div><dt>Time</dt><dd>{time}</dd></div> : null}
+                  <div><dt>{w.by}</dt><dd>{post.author}</dd></div>
+                  <div><dt>{w.date}</dt><dd><time dateTime={post.date}>{formatDate(post.date)}</time></dd></div>
+                  {time ? <div><dt>{w.time}</dt><dd>{time}</dd></div> : null}
                   <div>
-                    <dt>Topics</dt>
+                    <dt>{w.topics}</dt>
                     <dd>{post.tags.join(", ")}</dd>
                   </div>
                 </dl>
@@ -76,20 +78,20 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
             {post.html !== undefined ? <RichBody html={post.html} /> : <Markdown source={post.body} skip={["Transcript"]} />}
             {transcript ? (
               <details className="ins-transcript">
-                <summary>Transcript</summary>
-                <p className="L-cap ins-transcript-note">As spoken, lightly cleaned for filler words. Meaning unchanged.</p>
+                <summary>{w.transcript}</summary>
+                <p className="L-cap ins-transcript-note">{w.transcriptNote}</p>
                 {transcript.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
               </details>
             ) : null}
             {post.videoUrl ? (
               <p className="ins-source">
-                <a className="inline-link" href={post.videoUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube <span className="arrow">&rarr;</span></a>
+                <a className="inline-link" href={post.videoUrl} target="_blank" rel="noopener noreferrer">{w.youtube} <span className="arrow">&rarr;</span></a>
               </p>
             ) : null}
             {prev || next ? (
               <nav className="ins-neighbours" aria-label="Episodes">
-                {prev ? <Link href={`/insights/${prev.slug}`} className="ins-neighbour"><span className="L-cap">Previous · Episode {prev.episode}</span><span>{prev.title}</span></Link> : <span />}
-                {next ? <Link href={`/insights/${next.slug}`} className="ins-neighbour ins-neighbour-next"><span className="L-cap">Next · Episode {next.episode}</span><span>{next.title}</span></Link> : null}
+                {prev ? <Link href={`/insights/${prev.slug}`} className="ins-neighbour"><span className="L-cap">{w.previous} · {w.episode} {prev.episode}</span><span>{prev.title}</span></Link> : <span />}
+                {next ? <Link href={`/insights/${next.slug}`} className="ins-neighbour ins-neighbour-next"><span className="L-cap">{w.next} · {w.episode} {next.episode}</span><span>{next.title}</span></Link> : null}
               </nav>
             ) : null}
           </div>
@@ -100,14 +102,14 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
             <div className="L-wrap">
               <div className="L-head">
                 <div>
-                  <p className="eyebrow L-eyebrow">Related</p>
-                  <h2 className="sec" id="related-title">Keep going.</h2>
+                  <p className="eyebrow L-eyebrow">{w.relatedKicker}</p>
+                  <h2 className="sec" id="related-title">{w.relatedTitle}</h2>
                 </div>
               </div>
               <div className="ins-feed">
-                {related.map((p) => <InsightCard key={p.slug} post={p} />)}
+                {related.map((p) => <InsightCard key={p.slug} post={p} words={w} />)}
               </div>
-              <p className="ins-back"><Link href="/insights" className="inline-link">All insights <span className="arrow">&rarr;</span></Link></p>
+              <p className="ins-back"><Link href="/insights" className="inline-link">{w.all} <span className="arrow">&rarr;</span></Link></p>
             </div>
           </section>
         ) : null}

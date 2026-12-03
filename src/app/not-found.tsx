@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
  *  so the shell is wrapped here. */
 export default async function NotFound() {
   const global = await getPageContent("global");
+  const nf = global.notFound;
   return (
     <SiteShell content={global}>
       <section className="L-sec L-page-head" data-n="404">
@@ -17,13 +18,13 @@ export default async function NotFound() {
           <div className="L-head">
             <span className="L-n">404</span>
             <div>
-              <p className="eyebrow L-eyebrow">Not found</p>
-              <h1 className="display L-page-title">That page is not here.</h1>
-              <p className="lede">The address may have changed. Everything on the site is one of these.</p>
+              <p className="eyebrow L-eyebrow">{nf.kicker}</p>
+              <h1 className="display L-page-title">{nf.title}</h1>
+              <p className="lede">{nf.lede}</p>
               <div className="cta-row">
-                <Link className="btn" href={ROUTES.home}>Home <span className="arrow">&rarr;</span></Link>
-                <Link className="btn btn-secondary" href={ROUTES.insights}>Insights</Link>
-                <Link className="btn btn-secondary" href={ROUTES.contact}>Contact</Link>
+                <Link className="btn" href={ROUTES.home}>{nf.home} <span className="arrow">&rarr;</span></Link>
+                <Link className="btn btn-secondary" href={ROUTES.insights}>{nf.insights}</Link>
+                <Link className="btn btn-secondary" href={ROUTES.contact}>{nf.contact}</Link>
               </div>
             </div>
           </div>

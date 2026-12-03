@@ -5,7 +5,10 @@ import { Honeypot } from "@/components/lead/Honeypot";
 import { Turnstile } from "@/components/lead/Turnstile";
 import { useLeadSubmit } from "@/components/lead/useLeadSubmit";
 import { CONTACT_EMAIL } from "@/lib/contact-details";
-import type { ContactContent } from "@/lib/content/defaults";
+import type { ContactContent, GlobalContent } from "@/lib/content/defaults";
+import { useFormWords } from "@/components/site/GlobalWords";
+
+type FormWords = GlobalContent["forms"];
 import { EMAIL_SHAPE } from "@/lib/lead";
 import "./contact.css";
 
@@ -14,15 +17,15 @@ type Errors = Partial<Record<"name" | "interest" | "email" | "phone" | "consent"
 /** enough digits to be a number someone can call back */
 const PHONE_SHAPE = /^\+?[\d\s().-]{7,}$/;
 
-function validate(name: string, interest: string, email: string, phone: string, consent: boolean): Errors {
+function validate(f: FormWords, name: string, interest: string, email: string, phone: string, consent: boolean): Errors {
   const errors: Errors = {};
-  if (!name) errors.name = "Enter your name.";
-  if (!interest) errors.interest = "Choose what you are interested in.";
-  if (!email) errors.email = "Enter your email address.";
-  else if (!EMAIL_SHAPE.test(email)) errors.email = "Enter an email address like name@company.com.";
+  if (!name) errors.name = f.nameRequired;
+  if (!interest) errors.interest = f.interestRequired;
+  if (!email) errors.email = f.emailRequired;
+  else if (!EMAIL_SHAPE.test(email)) errors.email = f.emailShape;
   // the phone is optional (Wilfred, 11 Nov 2026): checked only when given
-  if (phone && !PHONE_SHAPE.test(phone)) errors.phone = "Enter a phone number with the country code.";
-  if (!consent) errors.consent = "Tick the box so we can contact you.";
+  if (phone && !PHONE_SHAPE.test(phone)) errors.phone = f.phoneShape;
+  if (!consent) errors.consent = f.consentRequired;
   return errors;
 }
 
@@ -81,6 +84,7 @@ function Blank({ name, label, hint, error, errorId, after, optional, ...rest }: 
  *  person; the form does not send without it. */
 export function ContactForm({ c }: { c: ContactContent["form"] }) {
   const { submit, state, attempt } = useLeadSubmit("contact");
+  const f = useFormWords();
   const [errors, setErrors] = useState<Errors>({});
   const [token, setToken] = useState<string>();
   const [interest, setInterest] = useState("");
@@ -119,7 +123,7 @@ export function ContactForm({ c }: { c: ContactContent["form"] }) {
     const phone = text("phone");
     const consent = data.get("consent") === "on";
 
-    const found = validate(name, interest, email, phone, consent);
+    const found = validate(f, name, interest, email, phone, consent);
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -164,7 +168,7 @@ export function ContactForm({ c }: { c: ContactContent["form"] }) {
           <span className="contact-clause">
             {c.myPhone}{" "}
             <Blank name="phone" label={c.phone} hint={c.phoneHint} type="tel" autoComplete="tel" inputMode="tel" optional error={errors.phone} errorId={errorId("phone")} after="." />
-            {" "}<span className="contact-optional">(optional)</span>
+            {" "}<span className="contact-optional">{f.optional}</span>
           </span>
         </p>
       </div>
@@ -174,7 +178,7 @@ export function ContactForm({ c }: { c: ContactContent["form"] }) {
       {/* the message is a line in the accent, as the blanks are, that grows
           down as more is typed (Wilfred, 17 Nov 2026) */}
       <label className="contact-message">
-        <span className="contact-message-label">{c.message} <span className="contact-optional">(optional)</span></span>
+        <span className="contact-message-label">{c.message} <span className="contact-optional">{f.optional}</span></span>
         <textarea name="message" rows={1} onInput={(event) => { const box = event.currentTarget; box.style.height = "auto"; box.style.height = `${box.scrollHeight}px`; }} />
       </label>
       <label className="contact-consent">
@@ -186,8 +190,8 @@ export function ContactForm({ c }: { c: ContactContent["form"] }) {
       <Turnstile onToken={setToken} resetKey={attempt} />
       {state === "error" ? (
         <p className="lead-error contact-failed" role="alert">
-          Your message was not sent. Please try again
-          {CONTACT_EMAIL ? <>, or email us at {CONTACT_EMAIL.replace("@", " [at] ")}</> : null}.
+          {f.failedMessage}
+          {CONTACT_EMAIL ? <>, {f.orEmail} {CONTACT_EMAIL.replace("@", " [at] ")}</> : null}.
         </p>
       ) : null}
       <button className="btn" type="submit" disabled={pending}>

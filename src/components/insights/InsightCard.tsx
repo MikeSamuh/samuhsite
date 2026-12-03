@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DEFAULTS, type InsightsContent } from "@/lib/content/defaults";
 import { formatDate, timeLabel, type Post } from "@/lib/insights-shared";
 
 /** The card's data, the part of a post the index needs. Serialisable, so
@@ -11,8 +12,9 @@ export function toCard(p: Post): CardData {
   return { slug, title, type, date, summary, tags, cover, episode, duration, readTime };
 }
 
-export function InsightCard({ post, priority }: { post: CardData; priority?: boolean }) {
-  const kind = post.type === "video" ? "Video" : post.type === "research" ? "Research" : "Article";
+export function InsightCard({ post, priority, words }: { post: CardData; priority?: boolean; /** the kind words, from the admin's Insights page */ words?: Pick<InsightsContent["post"], "video" | "article" | "research" | "episode"> }) {
+  const w = words ?? DEFAULTS.insights.post;
+  const kind = post.type === "video" ? w.video : post.type === "research" ? w.research : w.article;
   return (
     <article className="card ins-card">
       <Link href={`/insights/${post.slug}`} className="ins-card-link">
@@ -25,7 +27,7 @@ export function InsightCard({ post, priority }: { post: CardData; priority?: boo
           {post.type === "video" ? <span className="ins-card-play" aria-hidden /> : null}
         </div>
         <span className="card-tag">
-          {kind}{post.episode ? ` · Episode ${post.episode}` : ""}{post.tags[0] ? ` · ${post.tags[0]}` : ""}
+          {kind}{post.episode ? ` · ${w.episode} ${post.episode}` : ""}{post.tags[0] ? ` · ${post.tags[0]}` : ""}
         </span>
         <h3 className="ins-card-title">{post.title}</h3>
         <p className="ins-card-stand">{post.summary}</p>
