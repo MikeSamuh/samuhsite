@@ -137,8 +137,20 @@ function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.R
       // once one is picked the eyebrow says Our process
       const active = picked.current ?? 0, started = picked.current !== null;
       if (!body || fig.offsetParent === null) {
-        // a phone: no figure beside the words, the stage has its own
-        setSt((p) => (p.active === active && p.started === started && !p.live ? p : { active, started, live: false }));
+        // a phone: no figure beside the words, the stage has its own. The
+        // stages hold under the nav and the scroll walks the line, one
+        // stage per stretch of scroll (Wilfred, 3 Dec 2026)
+        const track = root.closest<HTMLElement>(".L-exec-stages"), pin = track?.querySelector<HTMLElement>(".L-stage-pin");
+        let at = active, began = started;
+        if (track && pin && getComputedStyle(pin).position === "sticky") {
+          const n = Math.max(1, track.querySelectorAll(".L-stage").length);
+          const top = parseFloat(getComputedStyle(pin).top) || 0;
+          const run = track.offsetHeight - pin.offsetHeight;
+          const progress = run > 0 ? Math.min(1, Math.max(0, (top - track.getBoundingClientRect().top) / run)) : 0;
+          at = Math.min(n - 1, Math.floor(progress * n));
+          began = progress > 0;
+        }
+        setSt((p) => (p.active === at && p.started === began && !p.live ? p : { active: at, started: began, live: false }));
         return;
       }
       // the stage's line and verb under the title sit level with the timeline (Wilfred, 17 Nov 2026)
@@ -160,8 +172,21 @@ function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.R
     window.addEventListener("resize", kick);
     return () => { ro.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("scroll", kick); window.removeEventListener("resize", kick); };
   }, [listRef, figRef]);
-  /** a step on the timeline: its stage is shown in place */
-  const pick = (i: number) => { picked.current = i; kickRef.current(); };
+  /** a step on the timeline: its stage is shown in place. On a phone,
+   *  where the scroll walks the line, the page scrolls to that stage */
+  const pick = (i: number) => {
+    const track = listRef.current?.closest<HTMLElement>(".L-exec-stages"), pin = track?.querySelector<HTMLElement>(".L-stage-pin");
+    if (track && pin && getComputedStyle(pin).position === "sticky") {
+      const n = Math.max(1, track.querySelectorAll(".L-stage").length);
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const run = track.offsetHeight - pin.offsetHeight;
+      const y = window.scrollY + track.getBoundingClientRect().top - top + run * ((i + 0.5) / n);
+      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
+    picked.current = i;
+    kickRef.current();
+  };
   return { ...st, pick };
 }
 
@@ -177,7 +202,9 @@ function Stages({ figures, c, tag, listRef, figRef, stage }: { figures?: boolean
   const [icon, pose] = STAGE_ART[Math.min(stage.active, STAGE_ART.length - 1)];
   const pick = stage.pick;
   return (
-    <div className="L-exec-stages L-assess-anchor" id="how" data-live={stage.live ? "" : undefined} data-picked={stage.started ? "" : undefined}>
+    <div className="L-exec-stages L-assess-anchor" id="how" data-live={stage.live ? "" : undefined} data-picked={stage.started ? "" : undefined} style={{ "--stages": items.length } as React.CSSProperties}>
+      {/* the part that holds while the scroll walks the stages on a phone */}
+      <div className="L-stage-pin">
       {/* the four steps on a line (Wilfred, 17 Nov 2026): shown where the stages
           swap in place; the stages themselves are the list under it */}
       <div className="L-stage-bar">
@@ -222,6 +249,7 @@ function Stages({ figures, c, tag, listRef, figRef, stage }: { figures?: boolean
             );
           })}
         </ol>
+      </div>
       </div>
     </div>
   );

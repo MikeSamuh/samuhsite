@@ -2223,6 +2223,23 @@
   .L-exec-stages .L-stage[data-on] .L-stage-art { justify-self: center; }
   .L-exec-stages .L-stage[data-on] { padding-top: calc(24px * var(--space, 1)); border-top: 0; animation: L-stage-in calc(var(--dur) * 1.5) var(--ease) both; }
 }
+/* a phone: the stages hold under the nav and the scroll walks the line,
+   Discover to Ritualize, about two thirds of a screen of scroll each
+   (Wilfred, 3 Dec 2026). The art shrinks on a short screen so the stage
+   and its line fit while held */
+@container page (max-width: 900px) {
+  .L-exec-stages { min-height: calc(100svh - var(--nav-h, 0px) + (var(--stages, 4) - 1) * 65svh); }
+  .L-stage-pin { position: sticky; top: var(--nav-h, 0px); background: var(--base); }
+  .L-exec-stages .L-stage[data-on] .L-stage-art { width: min(var(--stage-art), 17svh); }
+  .L-exec-stages .L-stage-pin .L-stage-bar { gap: 16px; padding: 12px 0 14px; }
+  .L-exec-stages .L-stage-pin .L-stage[data-on] { padding-top: calc(12px * var(--space, 1)); gap: 10px; }
+}
+/* a screen too short to hold a whole stage (an iPhone SE): no hold, the
+   steps are picked on the line as before */
+@media (max-height: 640px) {
+  .L-exec-stages { min-height: 0; }
+  .L-stage-pin { position: static; }
+}
 /* and on a phone, 30% larger than the 144px the stages' art has there */
 @container page (max-width: 560px) { .L-exec-stages .L-stage[data-on] { --stage-art: 187px; } }
 .L-stage-text { display: contents; }
