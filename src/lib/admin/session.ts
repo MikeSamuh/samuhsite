@@ -13,6 +13,12 @@ const DEV_SECRET = "samuh-admin-dev-secret-not-for-production";
 export function sessionSecret(): Uint8Array | null {
   const s = process.env.ADMIN_SESSION_SECRET;
   if (s && s.length >= 16) return new TextEncoder().encode(s);
+  // Until ADMIN_SESSION_SECRET is set, production signs with the Resend key,
+  // a server-only secret already on Vercel, so sign-in works without anyone
+  // with Production access. Rotating that key signs everyone out, which is
+  // fine. Set ADMIN_SESSION_SECRET to break the tie
+  const r = process.env.RESEND_API_KEY;
+  if (r && r.length >= 16) return new TextEncoder().encode(`samuh-admin-session:${r}`);
   if (process.env.NODE_ENV !== "production") return new TextEncoder().encode(DEV_SECRET);
   return null;
 }
@@ -21,13 +27,10 @@ export interface Session {
   email: string;
 }
 
-/** The admin is open, no sign-in, while the site is in development:
- *  Wilfred's call on 23 October 2026, so the team can look around while
- *  the sign-in email only reaches Mike (Resend delivers to one address
- *  until samuh.work is verified) and nobody has Vercel access to set an
- *  env switch. A constant in code for that reason. Flip it to false
- *  before launch. */
-export const ADMIN_OPEN = true;
+/** The admin was open, no sign-in, from 23 October 2026 while the sign-in
+ *  email only reached Mike. Closed for launch on 3 December 2026, Wilfred's
+ *  call: magic link only. Set true again only on a laptop, never pushed. */
+export const ADMIN_OPEN = false;
 
 export function adminOpen(): boolean {
   return ADMIN_OPEN;

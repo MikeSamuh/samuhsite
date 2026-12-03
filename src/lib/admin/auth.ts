@@ -20,8 +20,14 @@ import { OPEN_USER, SESSION_COOKIE, SESSION_DAYS, adminOpen, signSession, verify
 const TOKEN_TTL = 15 * 60;
 const RESEND_ONBOARDING_FROM = "SAMUH admin <onboarding@resend.dev>";
 
+/** Who may sign in when ADMIN_EMAILS is not set on Vercel. Wilfred's list,
+ *  3 December 2026. ADMIN_EMAILS, when set, replaces it. */
+const DEFAULT_ADMINS = ["rahul@samuh.org", "jake@samuh.org", "calina@samuh.org", "mike@samuh.org", "hellovynfred@gmail.com"];
+
 export function allowedEmails(): string[] {
-  return (process.env.ADMIN_EMAILS ?? "")
+  const env = process.env.ADMIN_EMAILS?.trim();
+  if (!env) return DEFAULT_ADMINS;
+  return env
     .split(/[,\s]+/)
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);

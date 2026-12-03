@@ -23,13 +23,21 @@ cookie, because `currentUser()` re-checks the list.
 Local dev with no `RESEND_API_KEY`: the link prints in the terminal and
 shows on the login page.
 
-**Open for now.** `ADMIN_OPEN` in `src/lib/admin/session.ts` is `true`
-since 23 October 2026, Wilfred's call: the sign-in email only reaches
-Mike until the Resend domain is verified, and nobody on our side has
-Vercel access to set an env switch, so the gate is off in code and the
-team can look around. Pages and the API act as `open-access@samuh.org`.
-While it is open, anyone with the URL can edit the site. Flip it to
-`false` before launch.
+**Closed for launch (3 December 2026).** `ADMIN_OPEN` in
+`src/lib/admin/session.ts` was `true` from 23 October 2026 while the
+sign-in email only reached Mike; it is `false` now, Wilfred's call, so
+every admin page and API call needs the magic link.
+
+The list: when `ADMIN_EMAILS` is not set on Vercel, `DEFAULT_ADMINS` in
+`src/lib/admin/auth.ts` applies (rahul, jake, calina and mike at samuh.org,
+and Wilfred). Setting `ADMIN_EMAILS` replaces it.
+
+The session secret: `ADMIN_SESSION_SECRET` when set; until then production
+signs with a value derived from `RESEND_API_KEY`, which is already on
+Vercel. Rotating the Resend key signs everyone out.
+
+Sign-in tokens live in the store, so production sign-in needs Upstash
+Redis attached, the same as every save.
 
 | Piece | File |
 |---|---|

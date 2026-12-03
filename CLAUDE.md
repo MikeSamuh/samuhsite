@@ -99,9 +99,8 @@ Careers postings are part of the same exception (6 November 2026): staff
 post roles from the admin. Applying is an email address or a link on the
 posting. No uploads, no stored applications.
 
-The admin's sign-in is switched off in code while the site is in
-development (`ADMIN_OPEN`, 23 October 2026), because the sign-in email
-only reaches Mike. Switch it back on before launch.
+The admin's sign-in was switched off in code from 23 October 2026
+(`ADMIN_OPEN`) and switched back on for launch on 3 December 2026.
 
 Note the one subtlety: assessment results do get a shareable URL. Encode the
 result in the URL or store the minimum needed for that one link. That is not

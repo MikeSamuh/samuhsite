@@ -7,8 +7,8 @@ import { currentUser } from "@/lib/admin/auth";
 export const runtime = "nodejs";
 
 // Images from the admin: covers, headshots, metaphor cards, pictures in a
-// post. To Vercel Blob when BLOB_READ_WRITE_TOKEN is set (the store Mike
-// creates, docs/milestones.md), else to public/uploads on the machine
+// post. To Vercel Blob when BLOB_READ_WRITE_TOKEN or BLOB_STORE_ID is set
+// (SamuhBlob, connected to samuhsite), else to public/uploads on the machine
 // running `next dev`. Nothing in public/uploads is committed.
 
 const MAX = 8 * 1024 * 1024;
@@ -26,7 +26,9 @@ export async function POST(req: Request) {
   const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "") || "image";
   const folder = typeof form.get("folder") === "string" && /^[a-z-]+$/.test(form.get("folder") as string) ? (form.get("folder") as string) : "uploads";
 
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  // either a token, or the store connected to the project, which the SDK
+  // reaches with the deployment's OIDC token (samuhsite has BLOB_STORE_ID)
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
     const blob = await put(`${folder}/${safe}`, file, { access: "public", addRandomSuffix: true });
     return NextResponse.json({ ok: true, url: blob.url, where: "blob" });
   }
