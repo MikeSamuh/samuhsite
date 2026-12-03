@@ -7,7 +7,7 @@ import type { GlobalContent } from "@/lib/content/defaults";
 import { GOOGLE_BUSINESS_URL } from "@/lib/contact-details";
 import type { Post } from "@/lib/insights-shared";
 
-export const SITE_URL = "https://samuh.work";
+export const SITE_URL = "https://samuh.org";
 export const SITE_NAME = "SAMUH";
 export const TAGLINE = "High performance without the cost to people.";
 /** the default sharing card, drawn by src/app/og.png/route.tsx */
@@ -39,7 +39,9 @@ export function pageMeta({ title, absolute, description, path, image, article }:
       url: path,
       siteName: SITE_NAME,
       locale: "en_US",
-      images: [{ url: img, width: 1200, height: 630, alt: `${SITE_NAME}. ${TAGLINE}` }],
+      // the drawn card is 1200x630; a post's own cover is whatever size it
+      // is, so its size is left for the crawler to read
+      images: [image ? { url: img, alt: title } : { url: img, width: 1200, height: 630, alt: `${SITE_NAME}. ${TAGLINE}` }],
       ...(article ? { type: "article", ...article } : { type: "website" }),
     },
     twitter: { card: "summary_large_image", title, description, images: [img] },

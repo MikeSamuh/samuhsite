@@ -33,7 +33,7 @@ export default function BrandPage() {
   const c = lockedCombo("void");
   const rule = ruleWidths(c);
   const yellow = ACCENTS.find((a) => a.id === "yellow-butter") ?? c.accent;
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://samuh.work";
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://samuh.org";
   const faces = [
     { k: "Display", family: c.type.displayName, fallback: "serif", v: c.type.displayVar, sample: "High performance without the cost to people.", size: 34, weight: c.type.displayWeight, tracking: c.type.displayTracking },
     { k: "Body", family: c.body?.name ?? c.type.bodyName, fallback: "sans-serif", v: c.body?.var ?? c.type.bodyVar, sample: "Most teams leak performance through their environment, not their effort. Samuh finds where yours is leaking, and gives you the practices to close it.", size: 17, weight: 400 },

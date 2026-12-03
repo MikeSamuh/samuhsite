@@ -44,6 +44,14 @@ const nextConfig: NextConfig = {
       { source: "/author/:path*", destination: "/insights", permanent: true },
       { source: "/feed", destination: "/insights", permanent: true },
       { source: "/wp-content/:path*", destination: "/", permanent: true },
+      { source: "/tag/:path*", destination: "/insights", permanent: true },
+      // Yoast's and WordPress's sitemaps, still listed in Search Console
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/post-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/page-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/category-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/author-sitemap.xml", destination: "/sitemap.xml", permanent: true },
       // WordPress posts on samuh.work, mapped to the new Insights slugs on
       // 12 October. The 21 live posts all carry over. /insights/ itself keeps
       // its path

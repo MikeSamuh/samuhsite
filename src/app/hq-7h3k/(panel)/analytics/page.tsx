@@ -89,7 +89,7 @@ function Setup({ gaId }: { gaId?: string }) {
       <div className="adm-card">
         <div className="adm-card-title">1. Turn on the tag</div>
         <ol className="adm-steps">
-          <li>In Google Analytics, create a GA4 property for samuh.work and a Web data stream. Copy its Measurement ID, which looks like <span className="adm-code">G-XXXXXXXXXX</span>.</li>
+          <li>In Google Analytics, create a GA4 property for samuh.org and a Web data stream. Copy its Measurement ID, which looks like <span className="adm-code">G-XXXXXXXXXX</span>.</li>
           <li>In Vercel, add <span className="adm-code">NEXT_PUBLIC_GA_ID</span> with that ID, for Production (and Preview if you want preview traffic counted). Redeploy.</li>
           <li>Page views, plus the site&rsquo;s own events, start flowing: <span className="adm-code">lead_submit</span>, <span className="adm-code">teaser_interact</span>, <span className="adm-code">booking_open</span>. Mark <span className="adm-code">lead_submit</span> as a key event in GA4 so it counts as a conversion.</li>
         </ol>

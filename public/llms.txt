@@ -2,14 +2,14 @@
 
 > Organizational and high-performance consulting, in partnership with Sapien Labs. High performance without the cost to people.
 
-SAMUH (samuh.work) works with teams on the conditions they work in. The claim: most teams leak performance through their environment, not their effort. SAMUH finds where a team is leaking, and gives it the practices to close it.
+SAMUH (samuh.org) works with teams on the conditions they work in. The claim: most teams leak performance through their environment, not their effort. SAMUH finds where a team is leaking, and gives it the practices to close it.
 
 The word is Sanskrit: a group of people who come together for a purpose larger than themselves.
 
 ## What SAMUH does
 
 - Works with teams, not only individuals or the whole organization. The team is where people experience their work life, and where capacity is won or lost.
-- Reads the team environment with TeamQ, SAMUH's instrument built on Sapien Labs team environment factors. TeamQ is done with a real team; the tool on samuh.work/teamq is a demonstration of how it thinks, not an assessment.
+- Reads the team environment with TeamQ, SAMUH's instrument built on Sapien Labs team environment factors. TeamQ is done with a real team; the tool on samuh.org/teamq is a demonstration of how it thinks, not an assessment.
 - Measures first: LeadQ for a leader, TeamQ for a team, OrgQ across an organization. Then the 90-day sprint. On the platform it runs Self-guided (the team works through it on its own) or Supported (Self-guided plus calls with SAMUH). Executive Team Sprints are delivered by SAMUH with the leadership team, and start with a conversation.
 - Audience: leadership teams in multi-team organizations, team leads, store managers, and founders of fast-growing companies.
 
@@ -19,15 +19,15 @@ Sapien Labs is SAMUH's research partner and the source of the research the site 
 
 ## Pages
 
-- Home: https://samuh.work/
-- About, the team and the research: https://samuh.work/about
-- The Science, the research with Sapien Labs: https://samuh.work/science
-- Solutions, who SAMUH works with, the assessments and the sprints: https://samuh.work/solutions
-- Explore TeamQ, the demonstration tool: https://samuh.work/teamq
-- Insights, video and articles including the Human Expansion episodes: https://samuh.work/insights
-- Careers, open roles: https://samuh.work/careers
-- Contact: https://samuh.work/contact
-- Sitemap: https://samuh.work/sitemap.xml
+- Home: https://samuh.org/
+- About, the team and the research: https://samuh.org/about
+- The Science, the research with Sapien Labs: https://samuh.org/science
+- Solutions, who SAMUH works with, the assessments and the sprints: https://samuh.org/solutions
+- Explore TeamQ, the demonstration tool: https://samuh.org/teamq
+- Insights, video and articles including the Human Expansion episodes: https://samuh.org/insights
+- Careers, open roles: https://samuh.org/careers
+- Contact: https://samuh.org/contact
+- Sitemap: https://samuh.org/sitemap.xml
 
 ## Contact
 
