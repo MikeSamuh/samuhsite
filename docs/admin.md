@@ -84,8 +84,8 @@ messages, the metaphor deck's words, the bio buttons and the chart
 numbers. Client components read Site-wide through `useGlobalWords()` in
 `src/components/site/GlobalWords.tsx`, which SiteShell provides. The **Legal** page (3 December 2026) holds the Privacy, Terms and Cookie
 policies as markdown, served at /privacy, /terms and /cookies; drafts
-until SAMUH's counsel has read them, with the legal entity as a visible
-TODO(content). What
+until SAMUH's counsel has read them; the legal entity, address and
+governing law are still to add. What
 stays in code on purpose: the TeamQ tool's factor names and readout, and
 the Science charts' rows and axes, because they are the research model
 and its data (CLAUDE.md rule 1).
