@@ -487,8 +487,9 @@ export const DEFAULTS = {
       // to /contact, the form opening on Executive Team Sprints (17 Nov 2026)
       button: "Book an Executive Sprint",
       what: "Pre-work, then ninety days with two ritual keepers from the team, coached by Samuh.",
-      who: "Leadership teams and mission-critical teams where the stakes justify having us in the room.",
-      get: "Confidential interviews, a facilitated day one, coaching for two ritual keepers every two weeks, and the close.",
+      // the client's words, 3 Dec 2026
+      who: "Leadership and mission-critical teams where the stakes justify having us in the room.",
+      get: "Confidential interviews, two in-person workshops, coaching for two team ritual keepers, and strategic advisory support to key leaders.",
     },
     // how a sprint runs, under the tiers (sitemap of 11 Nov 2026; it was
     // Methodology's section 02)
