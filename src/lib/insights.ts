@@ -104,8 +104,15 @@ export async function allPosts(): Promise<Post[]> {
 
 /** The posts that ship: published, with a date. */
 export async function publishedPosts(): Promise<Post[]> {
-  return (await allPosts()).filter((p) => p.status === "published" && p.date);
+  return (await allPosts())
+    .filter((p) => p.status === "published" && p.date)
+    .map((p) => (p.type === "article" && !p.cover ? { ...p, cover: ARTICLE_COVER } : p));
 }
+
+/** An article without its own cover shows the logo on black: on its card,
+ *  as its sharing image and in its structured data. 1280 by 720, as the
+ *  episode stills are. */
+export const ARTICLE_COVER = "/insights/article-cover.jpg";
 
 export async function getPost(slug: string): Promise<Post | undefined> {
   return (await publishedPosts()).find((p) => p.slug === slug);
