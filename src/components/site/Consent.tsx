@@ -143,7 +143,7 @@ export function Consent({ ga, pixel }: { /** the GA4 measurement ID, if set */ g
       {/* the site's own tokens: both sit outside the shell that sets them */}
       {asked && !choice ? (
         <div className="consent" role="region" aria-label="Cookies" style={cssVars(lockedCombo(SITE.layout.bg))}>
-          <p className="consent-text">We use cookies to measure visits to this site and how our ads perform. Nothing is set unless you accept, and you can change your mind at any time under Cookies in the footer.</p>
+          <p className="consent-text">We use cookies to measure visits to this site and how our ads perform. Nothing is set unless you accept, and you can change your mind at any time under Cookies in the footer.{" "}<a className="consent-link" href="/cookies">Cookie policy</a></p>
           <div className="consent-actions">
             <button type="button" className="consent-link" onClick={openSettings}>Cookie settings</button>
             <button type="button" className="consent-btn" onClick={() => answer({ analytics: false, marketing: false })}>Decline</button>

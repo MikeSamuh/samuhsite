@@ -185,6 +185,18 @@ export const SCHEMA: PageSchema[] = [
     ],
   },
   {
+    id: "legal",
+    name: "Legal",
+    note: "Privacy, terms and cookies. Drafts until SAMUH's counsel has read them.",
+    path: "/privacy",
+    sections: [
+      { key: "privacy", label: "Privacy policy", fields: [t("title", "Title"), t("updated", "Last updated"), ta("description", "Search description", undefined, 160), ta("body", "The policy", "Markdown: ## for a heading, - for a list, **bold**. A line starting TODO(content) shows as a note")] },
+      { key: "terms", label: "Terms of use", fields: [t("title", "Title"), t("updated", "Last updated"), ta("description", "Search description", undefined, 160), ta("body", "The policy", "Markdown: ## for a heading, - for a list, **bold**. A line starting TODO(content) shows as a note")] },
+      { key: "cookies", label: "Cookie policy", fields: [t("title", "Title"), t("updated", "Last updated"), ta("description", "Search description", undefined, 160), ta("body", "The policy", "Markdown: ## for a heading, - for a list, **bold**. A line starting TODO(content) shows as a note"), t("settings", "Settings button")] },
+      { key: "labels", label: "Around every policy", fields: [t("kicker", "Eyebrow"), t("updated", "Before the date")] },
+    ],
+  },
+  {
     id: "global",
     name: "Site-wide",
     note: "Nav, footer, contact details, the report, testimonials.",

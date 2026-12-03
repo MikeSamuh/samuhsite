@@ -884,14 +884,12 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
       </div>
       <div className="L-wrap L-foot-base">
         <span className="L-cap">&copy; {new Date().getFullYear()} SAMUH. {g.footer.rights}</span>
-        {/* TODO(content): the privacy and terms pages, from SAMUH's
-            counsel. Until they exist the links land on Contact, where the
-            question can be asked, rather than nowhere */}
+        {/* the policies, drafts until SAMUH's counsel has read them (3 Dec 2026). Cookie settings open from the cookie policy */}
         <nav className="L-foot-legal" aria-label="Legal">
-          <Link className="L-cap" href={ROUTES.contact}>{g.footer.privacy}</Link>
-          <Link className="L-cap" href={ROUTES.contact}>{g.footer.terms}</Link>
+          <Link className="L-cap" href="/privacy">{g.footer.privacy}</Link>
+          <Link className="L-cap" href="/terms">{g.footer.terms}</Link>
           {/* opens the cookie settings (src/components/site/Consent.tsx), so a choice can be changed as easily as it was made */}
-          <a className="L-cap" href="#cookies" data-cookie-settings>{g.footer.cookies}</a>
+          <Link className="L-cap" href="/cookies">{g.footer.cookies}</Link>
           <a className="L-cap" href="#top" onClick={(e) => { stay(e); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{g.footer.backToTop} <span className="arrow">&uarr;</span></a>
         </nav>
       </div>
