@@ -731,7 +731,7 @@
   .L-fm-legend-team .L-fm-item-team { grid-column: 1 / -1; }
   /* one fold on a phone: more of the view goes to the words stacked under
      the picture, so the picture takes less of it */
-  .L-s-circles[data-v="morph"] { --fm-rest: 410px; --fm-min: 200px; }
+  .L-s-circles[data-v="morph"] { --fm-rest: 520px; --fm-min: 200px; }
   .L-page[data-comp="comp-editorial"] .L-s-circles[data-v="morph"] > .L-wrap { row-gap: 16px; }
   /* the key and the readouts never show together, so they share the
      space: the side column and the key's cell dissolve into the stage's
@@ -741,12 +741,26 @@
   .L-s-circles[data-v="morph"] .L-fm-legend-3 { grid-column: 1; grid-row: 3 / span 2; align-self: start; }
   .L-s-circles[data-v="morph"] .L-fm-meter { grid-column: 1; grid-row: 3; align-self: start; }
   .L-page[data-comp="comp-editorial"] .L-s-circles[data-v="morph"] > .L-wrap > .L-fm-readouts { grid-row: 4; }
-  /* the meter beside its label and its source line, not over them */
-  .L-fm-meter { grid-template-columns: 1fr auto; gap: 4px 16px; }
-  .L-fm-meter .L-cap { align-self: end; }
-  .L-fm-meter .L-fm-gauge { grid-column: 2; grid-row: 1 / span 2; width: 132px; }
+  /* everything sits at the top of the screen, the picture first, so
+     nothing floats in the middle of a tall phone (Wilfred, 3 Dec 2026) */
+  .L-page[data-comp="comp-editorial"] .L-s-circles[data-v="morph"] > .L-wrap { align-content: start; }
+  /* the dial across the column, as far as the screen's height allows, its
+     name inside the arc a word a line, as at desktop width (it sat small
+     beside its name) */
+  .L-s-circles[data-v="morph"] .L-fm-meter { position: relative; grid-template-columns: minmax(0, 1fr); width: min(100%, 40svh); justify-self: center; gap: 0; }
+  .L-fm-meter .L-fm-gauge { width: 100%; max-width: none; margin: 0; }
+  /* a short phone: a smaller picture and dial, so the source line stays on the screen */
+  @media (max-height: 720px) {
+    .L-s-circles[data-v="morph"] { --fm-min: 160px; }
+    .L-s-circles[data-v="morph"] .L-fm-meter { width: min(100%, 27svh); }
+    .L-s-circles .L-fm-meter .L-fm-dial-name { font-size: 15px; }
+    .L-s-circles .L-fm-gauge .L-fm-gauge-end { font-size: 11px; }
+    .L-page[data-comp="comp-editorial"] .L-s-circles[data-v="morph"] > .L-wrap { row-gap: 10px; }
+  }
+  .L-fm-meter .L-fm-dial-name { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 200 / 99; margin: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; font-size: clamp(18px, 6cqw, 26px); line-height: 1.08; pointer-events: none; }
+  .L-fm-meter .L-fm-dial-name span { display: block; }
   /* the end tags are in the drawing's units: larger there where the dial is small */
-  .L-fm-gauge-end { font-size: 15px; letter-spacing: 0.04em; }
+  .L-fm-gauge-end { font-size: 8.5px; }
   .L-fm-meter-line { grid-column: 1; align-self: start; }
   /* the two figures stay side by side, each over its own line */
   .L-fm-readout { gap: 6px 18px; }
@@ -1235,7 +1249,12 @@
   .L-nav .L-brand-samuh .L-brand-full { opacity: 0; }
   .L-nav .L-brand-samuh .L-brand-mark { opacity: 1; transform: none; }
   .L-nav .L-brand-partner { font-size: 9px; }
-  .L-overlay-foot { flex-direction: column; align-items: flex-start; gap: 20px; }
+  /* the menu's foot runs the menu's width: the rule, then the button
+     across it, then the partner line (Wilfred, 3 Dec 2026: it sat narrow
+     and off centre under the links and read as clutter) */
+  .L-overlay-foot { flex-direction: column; align-items: stretch; gap: 18px; width: 100%; justify-self: stretch; align-self: stretch; box-sizing: border-box; }
+  .L-overlay-foot .btn { width: 100%; justify-content: center; padding-top: 16px; padding-bottom: 16px; font-size: 16px; }
+  .L-overlay-foot .L-cap { text-align: center; }
   .L-nav .L-cta { padding: 10px 14px; font-size: 13px; }
   .L-nav-icons[data-scrolled="true"] .L-nav { padding-top: 10px; padding-bottom: 10px; }
   .L-s-hero[data-v="over"] .L-hero-copy { padding: 20px; }
