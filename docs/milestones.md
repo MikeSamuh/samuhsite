@@ -108,7 +108,8 @@ Decide during M3. Default if nobody decides: MDX for launch.
 - [ ] Intake flows re-tested on the root
 - [ ] GA4 with conversion events on form, booking and teaser submit
 - [ ] LinkedIn Insight Tag. Meta pixel if asked
-- [ ] Cookie consent, required before any tag fires for EU visitors
+- [x] Cookie consent, required before any tag fires. Everyone is asked, not
+  only EU visitors (3 Dec 2026, docs/decisions.md)
 - [ ] Motion pass across every section: shared entrance and reveal system,
       reduced motion respected everywhere
 - [ ] Chrome, Safari, Firefox, Edge. Desktop and mobile

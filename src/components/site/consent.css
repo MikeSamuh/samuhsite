@@ -1,0 +1,45 @@
+/* The cookie question: a bar at the foot of the view, over the page, the
+   two answers the same size so neither is the easy one. Tokens only; they
+   are set on the bar itself (Consent.tsx), since it sits outside the shell */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--rule-thin) solid var(--border);
+  border-radius: min(var(--radius), 16px);
+  font-family: var(--font-ui);
+}
+.consent-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.consent-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.consent-btn {
+  min-width: 104px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: var(--rule-thin) solid var(--border);
+  border-radius: min(var(--radius), 999px);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.consent-btn:hover { border-color: var(--text); }
+.consent-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.consent-yes { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.consent-yes:hover { border-color: var(--accent); filter: brightness(1.08); }
+@media (max-width: 640px) {
+  .consent { flex-direction: column; align-items: stretch; left: 10px; right: 10px; bottom: 10px; padding: 16px; }
+  .consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .consent-btn { transition: none; } }

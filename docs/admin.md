@@ -128,8 +128,11 @@ ones in CLAUDE.md, `docs/brief.md` and `docs/assets.md`.
 root layout and switches on with `NEXT_PUBLIC_GA_ID`. Vercel Analytics is
 on the page too and reports once it is enabled on the project; it has no
 read API, so the tab links out. The Meta Pixel (`src/components/MetaPixel.tsx`)
-sits beside them and renders on the production deployment only; its
-numbers are read in Meta's Events Manager, not here.
+runs on the production deployment only; its numbers are read in Meta's
+Events Manager, not here. GA4 and the pixel both wait for the visitor's
+yes to cookies (`src/components/site/Consent.tsx`), so their numbers count
+the visitors who accepted, not all of them. Vercel Analytics sets no cookie
+and counts everyone.
 
 ## Setting it up on Vercel
 

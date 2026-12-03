@@ -789,3 +789,14 @@ Every ask lands on Let's talk for now: the home's ask after the dial, the
 LeadQ and TeamQ buttons on Solutions, the Get started buttons and the ask
 on /teamq go to /contact, and no email box opens in place. The assessment
 box on /contact itself stays. — Wilfred
+
+**2026-12-03 — Cookie consent: nothing is set until the visitor accepts.**
+A bar at the foot of the page asks once, Accept and Decline the same size.
+GA4 and the Meta Pixel load only after Accept; Decline is remembered too.
+The choice lives in the visitor's own browser. Everyone is asked, wherever
+they are, because the static site does not know a visitor's country; asking
+only in Europe would need the country from Vercel's edge and is a later
+call. A link to `#cookies` anywhere on the site brings the question back;
+the footer does not carry one yet. The pixel's no-script image is gone,
+since it could not wait for an answer. Vercel Analytics sets no cookie and
+is not behind the bar. — Wilfred
