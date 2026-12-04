@@ -7,8 +7,8 @@ import { lockedCombo } from "@/lib/layout";
 import { SITE } from "@/lib/site";
 import "./consent.css";
 
-// Cookie consent (3 Dec 2026, the M4 item in docs/milestones.md). GA4 and
-// the Meta Pixel set cookies, so neither loads until the visitor says yes:
+// Cookie consent (3 Dec 2026, the M4 item in docs/milestones.md). Google
+// Tag Manager, which carries GA4, and the Meta Pixel set cookies, so neither loads until the visitor says yes:
 // the tags are rendered here, behind the choice, and nowhere else.
 //
 // What it does, each a rule of the ePrivacy and GDPR guidance:
@@ -22,8 +22,12 @@ import "./consent.css";
 // - withdrawing takes effect: the tags' cookies are deleted and the page
 //   reloads without them
 // - the answer is asked again after twelve months
-// - GA4 is told the answer through Consent Mode, so with analytics alone
-//   it keeps no advertising signals
+// - Tag Manager loads once either purpose is allowed and is told the
+//   answer through Consent Mode before it starts, so the Google tags in
+//   the container run only for what was allowed: with analytics alone GA4
+//   keeps no advertising signals, with marketing alone it sets no
+//   analytics cookie. A tag in the container that is not Google's must be
+//   given the matching consent check in Tag Manager itself
 // The choice is kept in localStorage, on the visitor's own browser;
 // nothing about it reaches a server. Vercel Analytics sets no cookie and
 // is not behind this.
@@ -31,7 +35,7 @@ import "./consent.css";
 // Everyone is asked, not only visitors in Europe: the site is static and
 // does not know where a visitor is. The question shows on every
 // deployment, so it can be seen and tested locally; the pixel itself only
-// ever loads in production (src/components/MetaPixel.tsx).
+// and Tag Manager only ever load in production (src/lib/tags.ts).
 
 const KEY = "samuh-consent";
 const CHANGED = "samuh-consent-changed";
@@ -85,7 +89,7 @@ const subscribe = (cb: () => void) => {
   return () => { window.removeEventListener(CHANGED, cb); window.removeEventListener("storage", cb); };
 };
 
-export function Consent({ ga, pixel }: { /** the GA4 measurement ID, if set */ ga?: string; /** the Meta Pixel ID, where the pixel runs */ pixel?: string | null }) {
+export function Consent({ gtm, pixel }: { /** the Tag Manager container, where it runs */ gtm?: string | null; /** the Meta Pixel ID, where the pixel runs */ pixel?: string | null }) {
   // "?" on the server and through hydration, so nobody who has answered sees the question flash
   const raw = useSyncExternalStore(subscribe, read, () => "?");
   const choice = parse(raw);
@@ -121,16 +125,15 @@ export function Consent({ ga, pixel }: { /** the GA4 measurement ID, if set */ g
     return () => window.removeEventListener(OPEN, on);
   }, []);
 
+  const stats = choice?.analytics ? "granted" : "denied";
   const ads = choice?.marketing ? "granted" : "denied";
   return (
     <>
-      {choice?.analytics && ga ? (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
-          <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'${ads}',ad_user_data:'${ads}',ad_personalization:'${ads}'});gtag('js',new Date());gtag('config','${ga}',{send_page_view:true});`}
-          </Script>
-        </>
+      {gtm && (choice?.analytics || choice?.marketing) ? (
+        // the answer first, as Consent Mode's default, then Tag Manager's own loader
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'${stats}',ad_storage:'${ads}',ad_user_data:'${ads}',ad_personalization:'${ads}'});(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
+        </Script>
       ) : null}
       {choice?.marketing && pixel ? (
         // the pixel follows client-side route changes by itself (it listens
@@ -164,7 +167,7 @@ export function Consent({ ga, pixel }: { /** the GA4 measurement ID, if set */ g
             </li>
             <li>
               <label className="consent-name" htmlFor="consent-analytics">Analytics</label>
-              <span className="consent-note">Google Analytics: how visitors find and use the site.</span>
+              <span className="consent-note">Google Analytics, through Google Tag Manager: how visitors find and use the site.</span>
               <input id="consent-analytics" className="consent-switch" type="checkbox" role="switch" checked={draft.analytics} onChange={(e) => setDraft((d) => ({ ...d, analytics: e.target.checked }))} />
             </li>
             <li>

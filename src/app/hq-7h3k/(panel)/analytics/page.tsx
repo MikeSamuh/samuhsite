@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TrendChart } from "@/components/admin/TrendChart";
 import { ga4Config, getAnalytics, type Analytics, type Totals } from "@/lib/admin/ga4";
 import { ADMIN_BASE } from "@/lib/admin/paths";
+import { gtmId } from "@/lib/tags";
 
 const RANGES = [7, 28, 90];
 
@@ -89,11 +90,11 @@ function Setup({ gaId }: { gaId?: string }) {
       <div className="adm-card">
         <div className="adm-card-title">1. Turn on the tag</div>
         <ol className="adm-steps">
-          <li>In Google Analytics, create a GA4 property for samuh.org and a Web data stream. Copy its Measurement ID, which looks like <span className="adm-code">G-XXXXXXXXXX</span>.</li>
-          <li>In Vercel, add <span className="adm-code">NEXT_PUBLIC_GA_ID</span> with that ID, for Production (and Preview if you want preview traffic counted). Redeploy.</li>
+          <li>The site loads Google Tag Manager, container <span className="adm-code">{gaId ?? "GTM-PGH54MZ5"}</span>, on the live site, once a visitor accepts cookies.</li>
+          <li>In Tag Manager, add a Google tag with the GA4 Measurement ID (it looks like <span className="adm-code">G-XXXXXXXXXX</span>) on All Pages, and publish the container.</li>
           <li>Page views, plus the site&rsquo;s own events, start flowing: <span className="adm-code">lead_submit</span>, <span className="adm-code">teaser_interact</span>, <span className="adm-code">booking_open</span>. Mark <span className="adm-code">lead_submit</span> as a key event in GA4 so it counts as a conversion.</li>
         </ol>
-        <p className="adm-note" style={{ marginTop: 12 }}>{gaId ? <><span className="adm-badge adm-badge-ok">Tag on</span> NEXT_PUBLIC_GA_ID is set to {gaId}.</> : <><span className="adm-badge adm-badge-warn">Tag off</span> NEXT_PUBLIC_GA_ID is not set on this deployment.</>}</p>
+        <p className="adm-note" style={{ marginTop: 12 }}>{gaId ? <><span className="adm-badge adm-badge-ok">Tag on</span> Tag Manager {gaId} loads on this deployment.</> : <><span className="adm-badge adm-badge-warn">Tag off</span> Tag Manager only loads on the production deployment.</>}</p>
       </div>
       <div className="adm-card">
         <div className="adm-card-title">2. Connect this tab</div>
@@ -111,7 +112,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const { days: d } = await searchParams;
   const days = RANGES.includes(Number(d)) ? Number(d) : 28;
   const cfg = ga4Config();
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const gaId = gtmId() ?? undefined;
   let data: Analytics | null = null;
   let error: string | null = null;
   if (cfg) {

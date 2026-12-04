@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Marcellus, Inter, Gilda_Display, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { UtmCapture } from "@/components/lead/UtmCapture";
-import { metaPixelId } from "@/components/MetaPixel";
+import { gtmId, metaPixelId } from "@/lib/tags";
 import { Consent } from "@/components/site/Consent";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/seo";
 import "./globals.css";
@@ -40,10 +40,10 @@ export default function RootLayout({
       <body className={fontVars}>
         <UtmCapture />
         {children}
-        {/* GA4 (once NEXT_PUBLIC_GA_ID is set) and the Meta Pixel both wait
+        {/* Google Tag Manager (GA4 is inside it) and the Meta Pixel both wait
             for the visitor's yes to cookies. Vercel Analytics sets none and
             runs regardless, once it is switched on for the project */}
-        <Consent ga={process.env.NEXT_PUBLIC_GA_ID} pixel={metaPixelId()} />
+        <Consent gtm={gtmId()} pixel={metaPixelId()} />
         <Analytics />
       </body>
     </html>

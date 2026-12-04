@@ -811,3 +811,12 @@ policy pages the bar should link to. — Wilfred
 **2026-12-03 — The hero has no film.**
 The network loop is off the hero and it is the page's black, until SAMUH's
 own film arrives (`heroVideo` in `src/lib/site.ts`). — Wilfred
+
+**2026-12-03 — Google Tag Manager in place of the GA4 tag.**
+The site loads SAMUH's Tag Manager container, GTM-PGH54MZ5, where it loaded
+a GA4 measurement ID; GA4 is a tag inside the container now, kept in Tag
+Manager. It loads on the production deployment only, after the visitor
+allows analytics or marketing, and is told which through Consent Mode
+before it starts. The snippet supplied mixed Tag Manager's address with the
+Google tag's loader; the site uses Tag Manager's own. `NEXT_PUBLIC_GA_ID`
+is retired; `NEXT_PUBLIC_GTM_ID` overrides the container. — Wilfred
