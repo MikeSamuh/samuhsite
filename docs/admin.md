@@ -52,6 +52,8 @@ Redis attached, the same as every save.
 - **Upstash Redis** when `UPSTASH_REDIS_REST_URL` and `_TOKEN` are set (the
   Marketplace integration; it may write `KV_REST_API_URL` and `_TOKEN`, which
   also work). This is production
+- **Redis over its own protocol** when `REDIS_URL` is set: the Redis Cloud
+  integration on samuhsite writes it (3 December 2026). This is production
 - **Files under `.data/store/`** otherwise. Local dev only, never committed
 
 Images go to Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set, else to
