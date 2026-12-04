@@ -774,6 +774,10 @@
   .L-s-circles[data-v="morph"] .L-fm-readouts.L-fm-in { opacity: calc(clamp(0, (var(--p, 0) - 0.25) / 0.5, 1) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
   .L-s-circles[data-v="morph"] .L-fm-cta { opacity: clamp(0, var(--c, 0) * 2 - 1, 1); }
   .L-page .L-s-circles[data-v="morph"] > .L-wrap { overflow-x: clip; }
+  /* the section after it comes up into the empty foot of the held screen,
+     under the ask, so leaving the pin reads as one scroll and not a cut to
+     the next section (Wilfred, 3 Dec 2026) */
+  .L-page .L-sec.L-s-circles[data-v="morph"] { margin-bottom: -28svh; }
   /* a short phone (an iPhone SE): the circles as large as the words under
      them allow, and the people smaller still */
   @media (max-height: 640px) {

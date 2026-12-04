@@ -1220,9 +1220,11 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
                       </div>
                     ))}
                   </dl>
-                  <p className="L-report-links">
-                    <a href="#" className="inline-link" onClick={stay}>{h.case.cta} <span className="arrow">&rarr;</span></a>
-                  </p>
+                  {h.case.url ? (
+                    <p className="L-report-links">
+                      <a href={h.case.url} className="inline-link" target="_blank" rel="noopener noreferrer">{h.case.cta} <span className="arrow">&rarr;</span></a>
+                    </p>
+                  ) : null}
                 </div>
               </blockquote>
             ) : (
@@ -1241,7 +1243,7 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
                     </div>
                   ))}
                 </dl>
-                <a href="#" className="inline-link" onClick={stay}>{h.case.cta}</a>
+                {h.case.url ? <a href={h.case.url} className="inline-link" target="_blank" rel="noopener noreferrer">{h.case.cta}</a> : null}
               </div>
             </div>
             )}
