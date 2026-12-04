@@ -823,3 +823,11 @@ is retired; `NEXT_PUBLIC_GTM_ID` overrides the container. — Wilfred
 
 **2026-12-03 — The Tag Manager container is GTM-NBD4TH7L.**
 It replaces GTM-PGH54MZ5, sent earlier the same day. — Wilfred
+
+**2026-12-03 — GA4 directly, no Tag Manager.**
+SAMUH want site traffic, what people did on the site and where leads came
+from, and GA4 gives all three with nothing to configure in between. The
+site loads GA4 property G-GTW2GRE9WY itself (the destination of the Google
+tag GTM-PGH54MZ5 they sent), on the production deployment, after the
+visitor allows analytics. Both Tag Manager entries above are superseded;
+GTM-NBD4TH7L was never live. — Wilfred

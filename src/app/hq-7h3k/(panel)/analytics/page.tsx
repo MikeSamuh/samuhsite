@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TrendChart } from "@/components/admin/TrendChart";
 import { ga4Config, getAnalytics, type Analytics, type Totals } from "@/lib/admin/ga4";
 import { ADMIN_BASE } from "@/lib/admin/paths";
-import { gtmId } from "@/lib/tags";
+import { gaId as gaIdOf } from "@/lib/tags";
 
 const RANGES = [7, 28, 90];
 
@@ -90,11 +90,11 @@ function Setup({ gaId }: { gaId?: string }) {
       <div className="adm-card">
         <div className="adm-card-title">1. Turn on the tag</div>
         <ol className="adm-steps">
-          <li>The site loads Google Tag Manager, container <span className="adm-code">{gaId ?? "GTM-NBD4TH7L"}</span>, on the live site, once a visitor accepts cookies.</li>
-          <li>In Tag Manager, add a Google tag with the GA4 Measurement ID (it looks like <span className="adm-code">G-XXXXXXXXXX</span>) on All Pages, and publish the container.</li>
+          <li>The site loads Google Analytics 4, measurement ID <span className="adm-code">{gaId ?? "G-GTW2GRE9WY"}</span>, on the live site, once a visitor accepts cookies. Nothing to set up.</li>
+          <li>Visitors who decline cookies are not counted in GA4. Vercel Analytics sets no cookie and counts everyone.</li>
           <li>Page views, plus the site&rsquo;s own events, start flowing: <span className="adm-code">lead_submit</span>, <span className="adm-code">teaser_interact</span>, <span className="adm-code">booking_open</span>. Mark <span className="adm-code">lead_submit</span> as a key event in GA4 so it counts as a conversion.</li>
         </ol>
-        <p className="adm-note" style={{ marginTop: 12 }}>{gaId ? <><span className="adm-badge adm-badge-ok">Tag on</span> Tag Manager {gaId} loads on this deployment.</> : <><span className="adm-badge adm-badge-warn">Tag off</span> Tag Manager only loads on the production deployment.</>}</p>
+        <p className="adm-note" style={{ marginTop: 12 }}>{gaId ? <><span className="adm-badge adm-badge-ok">Tag on</span> GA4 {gaId} loads on this deployment.</> : <><span className="adm-badge adm-badge-warn">Tag off</span> GA4 only loads on the production deployment.</>}</p>
       </div>
       <div className="adm-card">
         <div className="adm-card-title">2. Connect this tab</div>
@@ -112,7 +112,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const { days: d } = await searchParams;
   const days = RANGES.includes(Number(d)) ? Number(d) : 28;
   const cfg = ga4Config();
-  const gaId = gtmId() ?? undefined;
+  const gaId = gaIdOf() ?? undefined;
   let data: Analytics | null = null;
   let error: string | null = null;
   if (cfg) {

@@ -140,13 +140,13 @@ in `src/lib/layout.ts`, so it cannot drift from the site. The rules are the
 ones in CLAUDE.md, `docs/brief.md` and `docs/assets.md`.
 
 **Analytics.** GA4 through the Data API with a service account
-(`src/lib/admin/ga4.ts`), cached ten minutes. GA4 itself is a tag inside SAMUH's Google Tag
-Manager container (`GTM-NBD4TH7L`, `src/lib/tags.ts`), which the root
-layout loads on the production deployment. Vercel Analytics is
+(`src/lib/admin/ga4.ts`), cached ten minutes. The GA4 tag itself (`G-GTW2GRE9WY`,
+`src/lib/tags.ts`) is loaded by the root layout on the production
+deployment, directly, with no Tag Manager. Vercel Analytics is
 on the page too and reports once it is enabled on the project; it has no
 read API, so the tab links out. The Meta Pixel (`src/lib/tags.ts`)
 runs on the production deployment only; its numbers are read in Meta's
-Events Manager, not here. Tag Manager and the pixel both wait for the visitor's
+Events Manager, not here. GA4 and the pixel both wait for the visitor's
 yes to cookies (`src/components/site/Consent.tsx`), so their numbers count
 the visitors who accepted, not all of them. Vercel Analytics sets no cookie
 and counts everyone.
@@ -157,7 +157,7 @@ and counts everyone.
    `ADMIN_ORIGIN` (`https://samuh.work` once live)
 2. Upstash Redis from the Marketplace, attached to the project
 3. Blob store (Mike, already on the M2 list) for uploads
-4. A GA4 tag published in the Tag Manager container; `GA4_PROPERTY_ID` and
+4. `GA4_PROPERTY_ID` and
    `GA4_SERVICE_ACCOUNT_KEY` for the tab, steps on the tab itself
 5. `RESEND_API_KEY` is already there for leads; `RESEND_FROM` once the
    domain is verified, so sign-in links come from samuh.work
