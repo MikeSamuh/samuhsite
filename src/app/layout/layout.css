@@ -757,6 +757,21 @@
     .L-s-circles .L-fm-gauge .L-fm-gauge-end { font-size: 11px; }
     .L-page[data-comp="comp-editorial"] .L-s-circles[data-v="morph"] > .L-wrap { row-gap: 10px; }
   }
+  /* a phone: the circles across the column (Wilfred, 3 Dec 2026: they sat
+     small at the top). The drawing's empty margin is trimmed: the frame is
+     640 by 440 and everything drawn sits in x 110 to 530, y 20 to 420, so
+     the svg is drawn wider than its box by that ratio and pulled back by
+     the margin, and the sides are clipped */
+  .L-s-circles[data-v="morph"] .L-fm { width: calc(100% - var(--p, 0) * 50%); justify-self: center; }
+  .L-page .L-s-circles[data-v="morph"] > .L-wrap { overflow-x: clip; }
+  /* a short phone (an iPhone SE): the circles as large as the words under
+     them allow, and the people smaller still */
+  @media (max-height: 640px) {
+    .L-s-circles[data-v="morph"] .L-fm { width: min(calc(100% - var(--p, 0) * 60%), calc((100svh - var(--nav-h, 0px) - 280px) * 420 / 400)); }
+  }
+  .L-s-circles[data-v="morph"] .L-fm > .L-c-svg { display: block; justify-self: start; width: calc(100% * 640 / 420); max-width: none; margin: calc(-100% * 20 / 420) 0 calc(-100% * 20 / 420) calc(-100% * 110 / 420); }
+  /* the people and the dial need the room under them for the figures, so
+     the picture steps down to about half as the people come in */
   .L-fm-meter .L-fm-dial-name { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 200 / 99; margin: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; font-size: clamp(18px, 6cqw, 26px); line-height: 1.08; pointer-events: none; }
   .L-fm-meter .L-fm-dial-name span { display: block; }
   /* the end tags are in the drawing's units: larger there where the dial is small */
