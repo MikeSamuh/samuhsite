@@ -228,9 +228,9 @@ export const DEFAULTS = {
         { n: "Embedded", label: "a new way of working that has stuck" },
       ],
       cta: "Download the case study",
-      // the file itself (3 Dec 2026): none supplied yet, so the link is
-      // hidden until the admin has one
-      url: "",
+      // the file itself (3 Dec 2026): the PDF in public/, Wilfred's. The link
+      // on the page goes through /download/case-study, which counts it
+      url: "/samuh-leadership-team-performance-case-study.pdf",
     },
     // 16 Nov 2026: the FAQ is split by page, each question on one page
     // only (here, The Science, Solutions). The words are from the FAQ

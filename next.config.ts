@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/hq-7h3k/:path*", headers: noindex },
       { source: "/hq-7h3k", headers: noindex },
       { source: "/api/:path*", headers: noindex },
+      { source: "/download/:path*", headers: noindex },
     ];
   },
   async redirects() {

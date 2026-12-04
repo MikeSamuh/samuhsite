@@ -17,6 +17,14 @@ import { Who } from "@/components/focus-morph/Who";
 import { States } from "@/components/focus-morph/States";
 import { DEFAULTS, type GlobalContent, type StartContent, type HomeContent } from "@/lib/content/defaults";
 import { lines, mark } from "@/lib/content/shared";
+import { track as trackGa } from "@/lib/analytics";
+import { track as trackVercel } from "@vercel/analytics";
+
+/** the case study's download, counted on the server (src/app/download/
+ *  case-study), and on a click as an event in GA4 (with consent) and in
+ *  Vercel Analytics */
+const CASE_STUDY_HREF = "/download/case-study";
+const caseStudyClick = () => { trackGa("case_study_download"); trackVercel("case_study_download"); };
 
 /** The words the admin's Content tab edits, passed down from the server.
  *  Without it a section shows its hardcoded copy, which is what the frozen
@@ -1222,7 +1230,7 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
                   </dl>
                   {h.case.url ? (
                     <p className="L-report-links">
-                      <a href={h.case.url} className="inline-link" target="_blank" rel="noopener noreferrer">{h.case.cta} <span className="arrow">&rarr;</span></a>
+                      <a href={CASE_STUDY_HREF} className="inline-link" target="_blank" rel="noopener" onClick={caseStudyClick}>{h.case.cta} <span className="arrow">&rarr;</span></a>
                     </p>
                   ) : null}
                 </div>
@@ -1243,7 +1251,7 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
                     </div>
                   ))}
                 </dl>
-                {h.case.url ? <a href={h.case.url} className="inline-link" target="_blank" rel="noopener noreferrer">{h.case.cta}</a> : null}
+                {h.case.url ? <a href={CASE_STUDY_HREF} className="inline-link" target="_blank" rel="noopener" onClick={caseStudyClick}>{h.case.cta}</a> : null}
               </div>
             </div>
             )}

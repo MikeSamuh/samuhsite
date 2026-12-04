@@ -12,6 +12,8 @@ interface AnalyticsEvents {
   teaser_interact: { factor: string };
   /** the Google booking embed was shown */
   booking_open: Record<string, never>;
+  /** "Download the case study" on the home page */
+  case_study_download: Record<string, never>;
 }
 
 declare global {
