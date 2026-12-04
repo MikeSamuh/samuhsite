@@ -111,9 +111,15 @@ const SAID = span(0.3825, 0.4125);
  *  thriving by itself; the CTA last. The Venn never comes */
 const PEOPLE = span(0.39, 0.465);
 /** the two anchors (3 Dec 2026): under this share of the scroll the dial
- *  rests at the start, over it at the end. The start has most of a screen
- *  before it, the end a screen and a half after, so each is read */
-const PLAY_AT = 0.56;
+ *  rests at the start, over it at the end. The start has over a screen
+ *  before it (more on the way back up, PLAY_BACK), the end most of two
+ *  after, so each is read */
+const PLAY_AT = 0.62;
+/** on the way back up, the dial heads home to toxic this early, so it has
+ *  landed there and holds for a screen and a half before the people go
+ *  back to circles (Wilfred, 3 Dec 2026: the toxic rest was too short and
+ *  the scroll up skipped past it) */
+const PLAY_BACK = 0.67;
 /** how long the whole run takes by itself, in milliseconds; a part of the
  *  run takes its share */
 const PLAY = 3200;
@@ -279,7 +285,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       // scroll picks the rest, the clock does the run, eased at both ends.
       // A turn back mid-run starts from where it is. Reduced motion goes
       // straight to the rest
-      const to = next >= PLAY_AT ? 1 : 0;
+      const to = gl.to === 1 ? (next >= PLAY_BACK ? 1 : 0) : (next >= PLAY_AT ? 1 : 0);
       const step = (now: number) => {
         if (!gl.t0) gl.t0 = now;
         const u = gl.span > 0 ? clamp((now - gl.t0) / gl.span) : 1;
