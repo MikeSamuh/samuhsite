@@ -124,8 +124,9 @@ const PLAY_BACK = 0.67;
  *  run takes its share */
 const PLAY = 3200;
 /** the ask comes in, then holds the stage alone for a screen of scroll,
- *  a section of its own (Wilfred, 17 Nov 2026) */
-const CTA = span(0.8, 0.85);
+ *  a section of its own (Wilfred, 17 Nov 2026). The hand-off from the
+ *  dial runs most of a screen (3 Dec 2026: it was a third, and read as a cut) */
+const CTA = span(0.76, 0.88);
 
 /** the three people, hollow, in a row where the team circle was. One
  *  water level fills all three, held to their insides; the level is how far

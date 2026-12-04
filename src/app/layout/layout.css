@@ -762,12 +762,22 @@
      640 by 440 and everything drawn sits in x 110 to 530, y 20 to 420, so
      the svg is drawn wider than its box by that ratio and pulled back by
      the margin, and the sides are clipped */
-  .L-s-circles[data-v="morph"] .L-fm { width: calc(100% - var(--p, 0) * 50%); justify-self: center; }
+  .L-s-circles[data-v="morph"] .L-fm { width: calc(100% - var(--p, 0) * 50% * (1 - var(--c, 0))); justify-self: center; }
+  /* with the ask the people keep their size, and grow back as the dial and
+     the figures leave (Wilfred, 3 Dec 2026: they shrank) */
+  .L-s-circles[data-v="morph"] .L-fm-people { transform: translateY(calc(var(--c, 0) * -62px)) scale(calc(0.72 + 0.28 * var(--p, 0))); }
+  /* the hand-off in two halves, so the words never sit on each other: the
+     head, the dial and the figures go in the first half of the ask's
+     scroll, the question and its button come in the second */
+  .L-s-circles[data-v="morph"] .L-fm-head { opacity: calc(var(--h, var(--g, 0)) * (1 - var(--a, 0) * (1 - clamp(0, (var(--p, 0) - 0.3) / 0.3, 1))) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
+  .L-s-circles[data-v="morph"] .L-fm-side .L-fm-meter.L-fm-in { opacity: calc(clamp(0, (var(--p, 0) - 0.5) / 0.2, 1) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
+  .L-s-circles[data-v="morph"] .L-fm-readouts.L-fm-in { opacity: calc(clamp(0, (var(--p, 0) - 0.25) / 0.5, 1) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
+  .L-s-circles[data-v="morph"] .L-fm-cta { opacity: clamp(0, var(--c, 0) * 2 - 1, 1); }
   .L-page .L-s-circles[data-v="morph"] > .L-wrap { overflow-x: clip; }
   /* a short phone (an iPhone SE): the circles as large as the words under
      them allow, and the people smaller still */
   @media (max-height: 640px) {
-    .L-s-circles[data-v="morph"] .L-fm { width: min(calc(100% - var(--p, 0) * 60%), calc((100svh - var(--nav-h, 0px) - 280px) * 420 / 400)); }
+    .L-s-circles[data-v="morph"] .L-fm { width: min(calc(100% - var(--p, 0) * 60% * (1 - var(--c, 0))), calc((100svh - var(--nav-h, 0px) - 280px) * 420 / 400)); }
   }
   .L-s-circles[data-v="morph"] .L-fm > .L-c-svg { display: block; justify-self: start; width: calc(100% * 640 / 420); max-width: none; margin: calc(-100% * 20 / 420) 0 calc(-100% * 20 / 420) calc(-100% * 110 / 420); }
   /* the people and the dial need the room under them for the figures, so
@@ -789,9 +799,11 @@
    inside the foot of the picture; a column again once the email box opens */
 @container page (max-width: 560px) {
   /* wider than the picture over it, to the stage's gutters */
-  .L-fm-cta { grid-template-columns: 1fr auto; align-items: center; justify-items: start; gap: 12px; text-align: left; width: max-content; max-width: calc(100cqw - 48px); }
+  /* the ask, centred under the people: the question, then the button
+     (Wilfred, 3 Dec 2026) */
+  .L-fm-cta { grid-template-columns: 1fr; align-items: center; justify-items: center; gap: 16px; text-align: center; width: calc(100cqw - 48px); max-width: 100%; justify-self: center; }
   .L-fm-cta:has(.L-fm-cta-box) { grid-template-columns: 1fr; }
-  .L-fm-cta-title { font-size: 20px; }
+  .L-fm-cta-title { font-size: 24px; }
   .L-page .L-fm-cta .btn { font-size: 15px; padding: 12px 20px; }
 }
 /* side by side: the meter runs the column's width, in line with the rule
