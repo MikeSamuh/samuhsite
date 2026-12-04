@@ -90,7 +90,7 @@ function Setup({ gaId }: { gaId?: string }) {
       <div className="adm-card">
         <div className="adm-card-title">1. Turn on the tag</div>
         <ol className="adm-steps">
-          <li>The site loads Google Tag Manager, container <span className="adm-code">{gaId ?? "GTM-PGH54MZ5"}</span>, on the live site, once a visitor accepts cookies.</li>
+          <li>The site loads Google Tag Manager, container <span className="adm-code">{gaId ?? "GTM-NBD4TH7L"}</span>, on the live site, once a visitor accepts cookies.</li>
           <li>In Tag Manager, add a Google tag with the GA4 Measurement ID (it looks like <span className="adm-code">G-XXXXXXXXXX</span>) on All Pages, and publish the container.</li>
           <li>Page views, plus the site&rsquo;s own events, start flowing: <span className="adm-code">lead_submit</span>, <span className="adm-code">teaser_interact</span>, <span className="adm-code">booking_open</span>. Mark <span className="adm-code">lead_submit</span> as a key event in GA4 so it counts as a conversion.</li>
         </ol>

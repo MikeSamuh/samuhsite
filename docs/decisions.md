@@ -820,3 +820,6 @@ allows analytics or marketing, and is told which through Consent Mode
 before it starts. The snippet supplied mixed Tag Manager's address with the
 Google tag's loader; the site uses Tag Manager's own. `NEXT_PUBLIC_GA_ID`
 is retired; `NEXT_PUBLIC_GTM_ID` overrides the container. — Wilfred
+
+**2026-12-03 — The Tag Manager container is GTM-NBD4TH7L.**
+It replaces GTM-PGH54MZ5, sent earlier the same day. — Wilfred

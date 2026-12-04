@@ -141,7 +141,7 @@ ones in CLAUDE.md, `docs/brief.md` and `docs/assets.md`.
 
 **Analytics.** GA4 through the Data API with a service account
 (`src/lib/admin/ga4.ts`), cached ten minutes. GA4 itself is a tag inside SAMUH's Google Tag
-Manager container (`GTM-PGH54MZ5`, `src/lib/tags.ts`), which the root
+Manager container (`GTM-NBD4TH7L`, `src/lib/tags.ts`), which the root
 layout loads on the production deployment. Vercel Analytics is
 on the page too and reports once it is enabled on the project; it has no
 read API, so the tab links out. The Meta Pixel (`src/lib/tags.ts`)
