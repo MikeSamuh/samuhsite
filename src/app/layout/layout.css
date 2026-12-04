@@ -1295,6 +1295,10 @@
   .L-nav .L-burger-m { grid-column: 3; justify-self: end; }
   /* the burger is its lines alone, no box (Wilfred, 3 Dec 2026) */
   .L-nav .L-burger, .L-nav .L-burger:hover { border-color: transparent; }
+  /* its lines run the width of the Samuh mark across the bar, and are
+     thinner, so the two ends balance (Wilfred, 3 Dec 2026) */
+  .L-nav .L-burger-m { width: 37.5px; padding: 0; gap: 8px; }
+  .L-nav .L-burger-m span { height: calc(var(--rule-thin) * 2); }
   .L-nav .L-burger:focus-visible { outline: var(--rule-fat) solid var(--accent-2); outline-offset: 2px; }
   .L-nav-icons[data-scrolled="true"] .L-nav { padding-top: 10px; padding-bottom: 10px; }
   .L-s-hero[data-v="over"] .L-hero-copy { padding: 20px; }
@@ -2235,12 +2239,15 @@
 .L-stage-rail li:not(:last-child)::after { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: var(--rule-thin); background: var(--border); transition: background var(--dur) var(--ease); }
 .L-stage-rail li:is([data-on], [data-done])::before { background: var(--accent); border-color: var(--accent); }
 .L-stage-rail li[data-done]::after { background: var(--accent); }
-/* the first step's dot pulses until a step is picked, to say the timeline
-   is for clicking (Wilfred, 18 Nov 2026): a ring in the accent, out from
-   the dot and gone. Not for reduced motion */
-@keyframes L-stage-pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); } to { box-shadow: 0 0 0 12px transparent; } }
-.L-exec-stages:not([data-picked]) .L-stage-rail li[data-on]::before { animation: L-stage-pulse calc(var(--dur) * 6) var(--ease) infinite; }
-@media (prefers-reduced-motion: reduce) { .L-exec-stages .L-stage-rail li[data-on]::before { animation: none; } }
+/* the active step's dot glows, breathing, and a ">>" runs along the line
+   from it toward the next step, to say the timeline moves (Wilfred, 3 Dec
+   2026; it was a ring out from the first dot until a step was picked,
+   18 Nov 2026). Reduced motion keeps the glow and the mark, still */
+@keyframes L-stage-glow { from { box-shadow: 0 0 5px 1px color-mix(in srgb, var(--accent) 55%, transparent); } to { box-shadow: 0 0 14px 5px color-mix(in srgb, var(--accent) 80%, transparent); } }
+@keyframes L-stage-go { 0% { opacity: 0; transform: translateX(0); } 30%, 60% { opacity: 1; } 100% { opacity: 0; transform: translateX(14px); } }
+.L-stage-rail li[data-on]::before { box-shadow: 0 0 10px 3px color-mix(in srgb, var(--accent) 70%, transparent); animation: L-stage-glow calc(var(--dur) * 5) var(--ease) infinite alternate; }
+.L-stage-rail li[data-on]:not(:last-child) button::after { content: ">>"; position: absolute; z-index: 1; top: 0; left: 20px; padding: 0 5px; background: var(--base); color: var(--accent); font-size: 11px; line-height: 11px; font-weight: 600; letter-spacing: 0.04em; pointer-events: none; animation: L-stage-go calc(var(--dur) * 7) var(--ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .L-stage-rail li[data-on]::before, .L-stage-rail li[data-on] button::after { animation: none; } }
 /* the button takes the dot over its word too, and a finger's width of it */
 .L-stage-rail button::before { content: ""; position: absolute; z-index: 2; top: -10px; left: -10px; width: 64px; height: 40px; }
 .L-stage-rail li:is(:hover, :focus-within):not([data-on]):not([data-done])::before { border-color: var(--accent); }
