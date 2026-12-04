@@ -3,6 +3,7 @@ import { TrendChart } from "@/components/admin/TrendChart";
 import { ga4Config, getAnalytics, type Analytics, type Totals } from "@/lib/admin/ga4";
 import { ADMIN_BASE } from "@/lib/admin/paths";
 import { gaId as gaIdOf } from "@/lib/tags";
+import { getVercelAnalytics, vercelToken, type VercelAnalytics } from "@/lib/admin/vercel-analytics";
 
 const RANGES = [7, 28, 90];
 
@@ -84,6 +85,42 @@ function Dashboard({ a }: { a: Analytics }) {
   );
 }
 
+/** Vercel Web Analytics: everyone who came, cookies or not */
+function VercelPanel({ v }: { v: VercelAnalytics }) {
+  const rows = (list: VercelAnalytics["pages"]) => list.map((r) => ({ label: r.label, n: r.views }));
+  return (
+    <>
+      <div className="adm-tiles">
+        <Tile k="Visitors" v={v.visitors.toLocaleString()} />
+        <Tile k="Page views" v={v.views.toLocaleString()} />
+      </div>
+      <div className="adm-grid adm-grid-2" style={{ marginTop: 16 }}>
+        <div className="adm-card">
+          <div className="adm-card-title">Top pages</div>
+          <div className="adm-card-note">Views. The admin&rsquo;s own pages are left out</div>
+          <Bars rows={rows(v.pages)} max={v.pages[0]?.views ?? 0} />
+        </div>
+        <div className="adm-card">
+          <div className="adm-card-title">Where visitors came from</div>
+          <div className="adm-card-note">Views, by the site that sent them</div>
+          <Bars rows={rows(v.referrers)} max={v.referrers[0]?.views ?? 0} />
+        </div>
+        <div className="adm-card">
+          <div className="adm-card-title">Campaigns</div>
+          <div className="adm-card-note">Views, by utm_source</div>
+          <Bars rows={rows(v.campaigns)} max={v.campaigns[0]?.views ?? 0} />
+        </div>
+        <div className="adm-card">
+          <div className="adm-card-title">Devices and countries</div>
+          <div className="adm-card-note">Views</div>
+          <Bars rows={[...rows(v.devices), ...rows(v.countries)]} max={Math.max(v.devices[0]?.views ?? 0, v.countries[0]?.views ?? 0)} />
+        </div>
+      </div>
+      <p className="adm-note" style={{ marginTop: 12 }}>Last {v.days} days, everyone who visited: Vercel Analytics sets no cookie. Fetched {new Date(v.fetchedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}, cached ten minutes.</p>
+    </>
+  );
+}
+
 function Setup({ gaId }: { gaId?: string }) {
   return (
     <div className="adm-grid adm-grid-2">
@@ -123,16 +160,27 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       console.error("[admin] GA4", e);
     }
   }
+  // Vercel's own numbers, when a token is set; a failure there never takes GA4's down with it
+  let vdata: VercelAnalytics | null = null;
+  let verror: string | null = null;
+  if (vercelToken()) {
+    try {
+      vdata = await getVercelAnalytics(days);
+    } catch (e) {
+      verror = e instanceof Error ? e.message : "Could not read Vercel Analytics";
+      console.error("[admin] Vercel Analytics", e);
+    }
+  }
   const vercel = process.env.VERCEL_ANALYTICS_URL || (process.env.VERCEL_TEAM_SLUG && process.env.VERCEL_PROJECT_NAME ? `https://vercel.com/${process.env.VERCEL_TEAM_SLUG}/${process.env.VERCEL_PROJECT_NAME}/analytics` : "https://vercel.com/dashboard");
   return (
     <>
       <div className="adm-head">
         <div>
           <h1 className="adm-title">Analytics</h1>
-          <p className="adm-lede">{cfg ? `Google Analytics 4, last ${days} days` : "Not connected"}</p>
+          <p className="adm-lede">{cfg ? `Google Analytics 4, last ${days} days` : vdata ? `Vercel Analytics, last ${days} days. GA4 is collecting; its numbers are not connected to this tab yet` : "GA4 and Vercel Analytics are collecting. Neither is connected to this tab yet"}</p>
         </div>
         <div className="adm-actions">
-          {cfg ? (
+          {cfg || vdata ? (
             <span className="adm-range" role="group" aria-label="Range">
               {RANGES.map((r) => <Link key={r} href={`${ADMIN_BASE}/analytics?days=${r}`} aria-current={r === days ? "true" : undefined}>{r} days</Link>)}
             </span>
@@ -151,9 +199,12 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       {data ? <Dashboard a={data} /> : <Setup gaId={gaId} />}
       <div className="adm-section">
         <h2 className="adm-section-title">Vercel Analytics</h2>
-        <div className="adm-card">
-          <p className="adm-note">No read API, so the numbers live in the Vercel dashboard. Set <span className="adm-code">VERCEL_ANALYTICS_URL</span> so the button above lands on the project&rsquo;s analytics page.</p>
-        </div>
+        {vdata ? <VercelPanel v={vdata} /> : (
+          <div className="adm-card">
+            {verror ? <p className="adm-note adm-note-error">{verror}. The token may have expired or lost access to the project.</p> : null}
+            <p className="adm-note">Vercel Analytics is counting every visit already. To show its numbers here, create a token at vercel.com/account/tokens that can read the samuhsite project, add it in Vercel as <span className="adm-code">VERCEL_ACCESS_TOKEN</span> for Production, and redeploy. Until then the button above opens them in Vercel.</p>
+          </div>
+        )}
       </div>
     </>
   );

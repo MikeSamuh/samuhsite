@@ -143,8 +143,9 @@ ones in CLAUDE.md, `docs/brief.md` and `docs/assets.md`.
 (`src/lib/admin/ga4.ts`), cached ten minutes. The GA4 tag itself (`G-GTW2GRE9WY`,
 `src/lib/tags.ts`) is loaded by the root layout on the production
 deployment, directly, with no Tag Manager. Vercel Analytics is
-on the page too and reports once it is enabled on the project; it has no
-read API, so the tab links out. The Meta Pixel (`src/lib/tags.ts`)
+on the page too and is enabled on the project. The tab reads it through
+Vercel's REST API (`src/lib/admin/vercel-analytics.ts`) once
+`VERCEL_ACCESS_TOKEN` is set; without the token it links out. The Meta Pixel (`src/lib/tags.ts`)
 runs on the production deployment only; its numbers are read in Meta's
 Events Manager, not here. GA4 and the pixel both wait for the visitor's
 yes to cookies (`src/components/site/Consent.tsx`), so their numbers count
