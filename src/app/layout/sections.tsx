@@ -920,13 +920,12 @@ const HOLD = 2500;
  * on top of the other, and only the current one shows, so the stage is as
  * tall as the longest and the page never moves between slides (Wilfred,
  * 7 Dec 2026). It moves on every HOLD; under it, centred, the previous
- * arrow, pause or play, and the next arrow. A pointer over it, or keyboard
- * focus in it, holds it too. Reduced motion starts it paused.
+ * arrow, pause or play, and the next arrow. Only the pause button stops
+ * it (a pointer over it held it until 7 Dec, and read as broken). Reduced motion starts it paused.
  */
 export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [hover, setHover] = useState(false);
   const n = quotes.length;
   const go = (d: number) => setI((x) => (x + d + n) % n);
   // a swipe on touch moves one slide, arrows stay for everyone
@@ -942,10 +941,10 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
   useEffect(() => {
-    if (!playing || hover || n < 2) return;
+    if (!playing || n < 2) return;
     const t = window.setTimeout(() => setI((x) => (x + 1) % n), HOLD);
     return () => window.clearTimeout(t);
-  }, [playing, hover, n, i]);
+  }, [playing, n, i]);
   if (!n) return null;
   const side = (d: number) => {
     const q = quotes[(i + d + n) % n];
@@ -956,7 +955,7 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
     ) : <span aria-hidden="true" />;
   };
   return (
-    <div className="L-car2-wrap" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHover(false); }}>
+    <div className="L-car2-wrap">
       <div className="L-car2" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {side(-1)}
         <div className="L-car2-stage" aria-live={playing ? "off" : "polite"}>
