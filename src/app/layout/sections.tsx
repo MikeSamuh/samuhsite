@@ -877,7 +877,7 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
             <>
               <a className="L-foot-link" href={`tel:${g.contact.phone.replace(/[^+\d]/g, "")}`}>{g.contact.phone}</a>
               {/* the number as letters, for fun (Wilfred, 6 Nov 2026): grey, small, under the number */}
-              {CONTACT_PHONE_VANITY && g.contact.phone === CONTACT_PHONE ? <span className="L-foot-vanity">{CONTACT_PHONE_VANITY}</span> : null}
+              {g.contact.vanity ? <span className="L-foot-vanity">{g.contact.vanity}</span> : null}
             </>
           ) : (
             <span className="L-foot-link L-foot-todo">TODO(content): phone number</span>

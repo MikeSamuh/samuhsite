@@ -9,7 +9,7 @@
 // The schema that labels each field for the editor is in schema.ts; keep
 // the two in step.
 
-import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact-details";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_VANITY } from "@/lib/contact-details";
 import { REPORT } from "@/lib/report";
 
 export const DEFAULTS = {
@@ -51,6 +51,25 @@ export const DEFAULTS = {
       hoping: "What are you hoping to change?",
       bookInstead: "Or book a time",
     },
+    // the cookie banner and its settings (Consent.tsx), editable since 7 Dec 2026
+    consent: {
+      text: "We use cookies to measure visits to this site and how our ads perform. Nothing is set unless you accept, and you can change your mind at any time under Cookies in the footer.",
+      policy: "Cookie policy",
+      settings: "Cookie settings",
+      decline: "Decline",
+      accept: "Accept all",
+      title: "Cookie settings",
+      intro: "Choose what this site may set on your device. You can come back here at any time from Cookies in the footer.",
+      necessary: "Necessary",
+      necessaryNote: "Remembers this choice, on your own browser. Nothing here tracks you.",
+      alwaysOn: "Always on",
+      analytics: "Analytics",
+      analyticsNote: "Google Analytics: how visitors find and use the site.",
+      marketing: "Marketing",
+      marketingNote: "Meta Pixel: how our ads on Facebook and Instagram perform.",
+      declineAll: "Decline all",
+      save: "Save choices",
+    },
     notFound: {
       kicker: "Not found",
       title: "That page is not here.",
@@ -60,6 +79,9 @@ export const DEFAULTS = {
       contact: "Contact",
     },
     deck: {
+      // the metaphor cards page's head
+      kicker: "Start a thought exercise",
+      title: "Metaphor cards",
       shuffle: "Shuffle",
       pick: "Pick a card",
       question: "How does this relate to your team?",
@@ -120,6 +142,8 @@ export const DEFAULTS = {
     contact: {
       email: CONTACT_EMAIL ?? "",
       phone: CONTACT_PHONE ?? "",
+      // the number as letters, under it in the footer; empty for none
+      vanity: CONTACT_PHONE_VANITY ?? "",
     },
     report: {
       tag: "Research · in partnership with Sapien Labs",
@@ -747,6 +771,9 @@ export const DEFAULTS = {
       article: "Article",
       research: "Research",
       episode: "Episode",
+      // after a post's length: "3 min read", "3:15 watch"
+      read: "read",
+      watch: "watch",
       by: "By",
       date: "Date",
       time: "Time",

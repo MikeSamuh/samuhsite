@@ -41,7 +41,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   const transcript = transcriptText(post);
   const related = (await relatedPosts(post)).map(toCard);
   const { prev, next } = await neighbours(post);
-  const time = timeLabel(post);
+  const time = timeLabel(post, w);
   return (
     <>
       <JsonLd data={postLd(post)} />

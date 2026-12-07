@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULTS, type GlobalContent } from "@/lib/content/defaults";
 import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cssVars } from "@/lib/tokens";
@@ -85,7 +86,7 @@ const subscribe = (cb: () => void) => {
   return () => { window.removeEventListener(CHANGED, cb); window.removeEventListener("storage", cb); };
 };
 
-export function Consent({ ga, pixel }: { /** the GA4 measurement ID, where the tag runs */ ga?: string | null; /** the Meta Pixel ID, where the pixel runs */ pixel?: string | null }) {
+export function Consent({ ga, pixel, words: w = DEFAULTS.global.consent }: { /** the GA4 measurement ID, where the tag runs */ ga?: string | null; /** the Meta Pixel ID, where the pixel runs */ pixel?: string | null; /** the banner's words, from the admin */ words?: GlobalContent["consent"] }) {
   // "?" on the server and through hydration, so nobody who has answered sees the question flash
   const raw = useSyncExternalStore(subscribe, read, () => "?");
   const choice = parse(raw);
@@ -144,40 +145,40 @@ export function Consent({ ga, pixel }: { /** the GA4 measurement ID, where the t
       {/* the site's own tokens: both sit outside the shell that sets them */}
       {asked && !choice ? (
         <div className="consent" role="region" aria-label="Cookies" style={cssVars(lockedCombo(SITE.layout.bg))}>
-          <p className="consent-text">We use cookies to measure visits to this site and how our ads perform. Nothing is set unless you accept, and you can change your mind at any time under Cookies in the footer.{" "}<a className="consent-link" href="/cookies">Cookie policy</a></p>
+          <p className="consent-text">{w.text}{" "}<a className="consent-link" href="/cookies">{w.policy}</a></p>
           <div className="consent-actions">
-            <button type="button" className="consent-link" onClick={openSettings}>Cookie settings</button>
-            <button type="button" className="consent-btn" onClick={() => answer({ analytics: false, marketing: false })}>Decline</button>
-            <button type="button" className="consent-btn consent-yes" onClick={() => answer({ analytics: true, marketing: true })}>Accept all</button>
+            <button type="button" className="consent-link" onClick={openSettings}>{w.settings}</button>
+            <button type="button" className="consent-btn" onClick={() => answer({ analytics: false, marketing: false })}>{w.decline}</button>
+            <button type="button" className="consent-btn consent-yes" onClick={() => answer({ analytics: true, marketing: true })}>{w.accept}</button>
           </div>
         </div>
       ) : null}
 
       <dialog className="consent-dialog" ref={dialog} aria-labelledby="consent-title" style={cssVars(lockedCombo(SITE.layout.bg))} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         <div className="consent-panel">
-          <h2 className="consent-title" id="consent-title">Cookie settings</h2>
-          <p className="consent-text">Choose what this site may set on your device. You can come back here at any time from Cookies in the footer.</p>
+          <h2 className="consent-title" id="consent-title">{w.title}</h2>
+          <p className="consent-text">{w.intro}</p>
           <ul className="consent-list">
             <li>
-              <span className="consent-name">Necessary</span>
-              <span className="consent-note">Remembers this choice, on your own browser. Nothing here tracks you.</span>
-              <span className="consent-fixed">Always on</span>
+              <span className="consent-name">{w.necessary}</span>
+              <span className="consent-note">{w.necessaryNote}</span>
+              <span className="consent-fixed">{w.alwaysOn}</span>
             </li>
             <li>
-              <label className="consent-name" htmlFor="consent-analytics">Analytics</label>
-              <span className="consent-note">Google Analytics: how visitors find and use the site.</span>
+              <label className="consent-name" htmlFor="consent-analytics">{w.analytics}</label>
+              <span className="consent-note">{w.analyticsNote}</span>
               <input id="consent-analytics" className="consent-switch" type="checkbox" role="switch" checked={draft.analytics} onChange={(e) => setDraft((d) => ({ ...d, analytics: e.target.checked }))} />
             </li>
             <li>
-              <label className="consent-name" htmlFor="consent-marketing">Marketing</label>
-              <span className="consent-note">Meta Pixel: how our ads on Facebook and Instagram perform.</span>
+              <label className="consent-name" htmlFor="consent-marketing">{w.marketing}</label>
+              <span className="consent-note">{w.marketingNote}</span>
               <input id="consent-marketing" className="consent-switch" type="checkbox" role="switch" checked={draft.marketing} onChange={(e) => setDraft((d) => ({ ...d, marketing: e.target.checked }))} />
             </li>
           </ul>
           <div className="consent-actions consent-actions-wide">
-            <button type="button" className="consent-btn" onClick={() => answer({ analytics: false, marketing: false })}>Decline all</button>
-            <button type="button" className="consent-btn" onClick={() => answer(draft)}>Save choices</button>
-            <button type="button" className="consent-btn consent-yes" onClick={() => answer({ analytics: true, marketing: true })}>Accept all</button>
+            <button type="button" className="consent-btn" onClick={() => answer({ analytics: false, marketing: false })}>{w.declineAll}</button>
+            <button type="button" className="consent-btn" onClick={() => answer(draft)}>{w.save}</button>
+            <button type="button" className="consent-btn consent-yes" onClick={() => answer({ analytics: true, marketing: true })}>{w.accept}</button>
           </div>
         </div>
       </dialog>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPageContent } from "@/lib/content/content";
 import { Marcellus, Inter, Gilda_Display, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { UtmCapture } from "@/components/lead/UtmCapture";
@@ -32,9 +33,11 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // the cookie banner's words are the admin's (Site-wide, Cookie banner)
+  const { consent } = await getPageContent("global");
   return (
     <html lang="en">
       <body className={fontVars}>
@@ -43,7 +46,7 @@ export default function RootLayout({
         {/* GA4 and the Meta Pixel both wait
             for the visitor's yes to cookies. Vercel Analytics sets none and
             runs regardless, once it is switched on for the project */}
-        <Consent ga={gaId()} pixel={metaPixelId()} />
+        <Consent ga={gaId()} pixel={metaPixelId()} words={consent} />
         <Analytics />
       </body>
     </html>

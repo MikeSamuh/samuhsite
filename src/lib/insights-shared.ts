@@ -36,8 +36,9 @@ export function formatDate(iso: string): string {
 }
 
 /** "Video · 3:15" or "Article · 3 min read" for cards and heads. */
-export function timeLabel(p: Post): string {
-  if (p.type === "video" && p.duration) return `${p.duration} watch`;
-  if (p.readTime) return `${p.readTime} read`;
+/** "3 min read" or "3:15 watch"; the two words are the admin's (Insights, On a post) */
+export function timeLabel(p: Post, w: { read: string; watch: string } = { read: "read", watch: "watch" }): string {
+  if (p.type === "video" && p.duration) return `${p.duration} ${w.watch}`.trim();
+  if (p.readTime) return `${p.readTime} ${w.read}`.trim();
   return "";
 }

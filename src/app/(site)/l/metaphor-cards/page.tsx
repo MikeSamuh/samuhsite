@@ -21,5 +21,7 @@ const DEF = SECTIONS.find((s) => s.id === "cards")!;
 export default async function MetaphorCardsLanding() {
   const { home, global } = await getContent();
   const cards = (await getCards()).map((c) => [c.name, "", c.image] as [string, string, string]);
-  return <Section def={DEF} variant="cards-one" copy={{ cards }} content={{ home, global }} />;
+  // the head's words are the admin's (Site-wide, Metaphor cards)
+  const def = { ...DEF, kicker: global.deck.kicker || DEF.kicker, title: global.deck.title || DEF.title };
+  return <Section def={def} variant="cards-one" copy={{ cards }} content={{ home, global }} />;
 }

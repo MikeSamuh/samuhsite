@@ -12,7 +12,7 @@ export function toCard(p: Post): CardData {
   return { slug, title, type, date, summary, tags, cover, episode, duration, readTime };
 }
 
-export function InsightCard({ post, priority, words }: { post: CardData; priority?: boolean; /** the kind words, from the admin's Insights page */ words?: Pick<InsightsContent["post"], "video" | "article" | "research" | "episode"> }) {
+export function InsightCard({ post, priority, words }: { post: CardData; priority?: boolean; /** the kind words, from the admin's Insights page */ words?: Pick<InsightsContent["post"], "video" | "article" | "research" | "episode" | "read" | "watch"> }) {
   const w = words ?? DEFAULTS.insights.post;
   const kind = post.type === "video" ? w.video : post.type === "research" ? w.research : w.article;
   return (
@@ -31,7 +31,7 @@ export function InsightCard({ post, priority, words }: { post: CardData; priorit
         </span>
         <h3 className="ins-card-title">{post.title}</h3>
         <p className="ins-card-stand">{post.summary}</p>
-        <span className="L-cap ins-card-meta">{formatDate(post.date)}{timeLabel(post as Post) ? ` · ${timeLabel(post as Post)}` : ""}</span>
+        <span className="L-cap ins-card-meta">{formatDate(post.date)}{timeLabel(post as Post, w) ? ` · ${timeLabel(post as Post, w)}` : ""}</span>
       </Link>
     </article>
   );
