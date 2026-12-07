@@ -12,6 +12,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { unstable_cache } from "next/cache";
 import { INSIGHTS_TAG, listStoredPosts, toPost } from "./admin/posts";
 
@@ -87,13 +88,27 @@ function sortPosts(posts: Post[]): Post[] {
   return posts.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.episode ?? 0) - (a.episode ?? 0));
 }
 
+/** The cache key carries a hash of the post files, so a post changed in
+ *  content/insights (a cover, an author: 7 Dec 2026) is never served from
+ *  a copy cached before the change, here or on Vercel's data cache, which
+ *  outlives a deploy. A save in the admin still revalidates by tag. */
+const FILES_VERSION = (() => {
+  try {
+    const h = createHash("sha1");
+    for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith(".mdx")).sort()) h.update(f).update(fs.readFileSync(path.join(DIR, f)));
+    return h.digest("hex").slice(0, 12);
+  } catch {
+    return "none";
+  }
+})();
+
 const readAll = unstable_cache(
   async (): Promise<Post[]> => {
     const stored = (await listStoredPosts()).map(toPost);
     const taken = new Set(stored.map((p) => p.slug));
     return sortPosts([...stored, ...filePosts().filter((p) => !taken.has(p.slug))]);
   },
-  ["insights-posts"],
+  ["insights-posts", FILES_VERSION],
   { tags: [INSIGHTS_TAG] },
 );
 

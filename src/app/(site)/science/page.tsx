@@ -11,11 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SciencePage() {
-  const { process, global } = await getContent();
+  const { process, global, solutions } = await getContent();
   return (
     <>
       <JsonLd data={faqLd(process.faq.items)} />
-      <SitePage id="process" content={{ process, global }} />
+      <SitePage id="process" content={{ process, global, solutions }} />
     </>
   );
 }

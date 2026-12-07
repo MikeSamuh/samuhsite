@@ -16,7 +16,8 @@ export interface ChartDef {
   /** under the scale */
   axis: string;
   /** the two series, accent then quiet */
-  legend: [string, string];
+  /** the second key only where a chart has a comparison series */
+  legend: [string] | [string, string];
 }
 
 const TICKS = [0, 20, 40, 60, 80, 100];
@@ -31,7 +32,7 @@ export function BarChart({ n, title, note, chart }: { n: string; title: string; 
       </figcaption>
       <ul className="L-chart-legend" aria-hidden="true">
         <li><i className="L-chart-key" />{chart.legend[0]}</li>
-        <li><i className="L-chart-key" data-tone="quiet" />{chart.legend[1]}</li>
+        {chart.legend[1] ? <li><i className="L-chart-key" data-tone="quiet" />{chart.legend[1]}</li> : null}
       </ul>
       <ul className="L-chart-rows">
         {chart.rows.map((r) => (
@@ -57,7 +58,7 @@ export function BarChart({ n, title, note, chart }: { n: string; title: string; 
  *  graphs Jake chose (email of 16 Nov 2026). Values read off the bars. */
 export const CHART_FACTORS: ChartDef = {
   axis: "MHQ difference between highest and lowest ratings",
-  legend: ["Work culture", "Work structure, for comparison"],
+  legend: ["Work culture"],
   rows: [
     { label: "Relationship with colleagues", value: 89 },
     { label: "Pride and purpose in work", value: 84 },
@@ -68,9 +69,7 @@ export const CHART_FACTORS: ChartDef = {
     { label: "Workload", value: 64 },
     { label: "Flexibility and control over job", value: 63 },
     { label: "Flexibility and control over time", value: 51 },
-    { label: "Team size (alone to 15+)", value: 19, tone: "quiet" },
-    { label: "Type of job (human care to physical labor)", value: 16, tone: "quiet" },
-    { label: "Hybrid to remote", value: 10, tone: "quiet" },
+    // team size, type of job and remote working came off (the client, notes of 4 Dec 2026)
   ],
 };
 

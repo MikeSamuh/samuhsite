@@ -831,3 +831,24 @@ site loads GA4 property G-GTW2GRE9WY itself (the destination of the Google
 tag GTM-PGH54MZ5 they sent), on the production deployment, after the
 visitor allows analytics. Both Tag Manager entries above are superseded;
 GTM-NBD4TH7L was never live. — Wilfred
+
+## 7 December 2026: the client's edits of 4 Dec ("Website changes Fri Dec 4th")
+
+From the shared doc and Jake's email of 7 Dec, applied word for word where
+they wrote words. Home: three proof figures under the hero line, the line
+set grey as every page head's; the three state circles all wavy; a sprint
+beat ("From insight to sustained performance.") after the call-out, before
+the people, the track grown to 1065vh with the earlier beats scaled to keep
+their scroll; "recoverable performance days", "per team", and the full
+citation under the dial; the case study card clickable, the PDF swapped for
+Jake's (new emails). The Science: the MHQ and research lines, the chart
+without team size, job type and remote, Figure 2 off until replacements
+come, the sprint's four stages with the client's line, three FAQ answers.
+Solutions: the LeadQ ask under the head (to Let's talk), 90 Day Team
+Sprints with what it includes, the stages walked by the scroll on desktop
+as on a phone, Delivery Options (Guided, Supported, Self-guided) walked by
+the scroll, TeamQ and OrgQ copy, five FAQ answers. About: the five bios.
+Insights: covers for the three articles, the Moments article is Calina's,
+a Case Studies section with both PDFs counted per file, and an Insights
+list in the nav. Testimonials carry the client's photos (Fortune 500 v2
+left out: a logo shows). The favicon star turned the right way up. — Client

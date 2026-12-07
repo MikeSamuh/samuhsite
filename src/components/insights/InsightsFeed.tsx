@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TOPICS, type PostType, type Topic } from "@/lib/insights-shared";
 import type { InsightsContent } from "@/lib/content/defaults";
 import { InsightCard, type CardData } from "./InsightCard";
@@ -15,6 +15,18 @@ const KINDS: { id: PostType | "all"; word: "all" | "video" | "articles" }[] = [
  *  not links, so the page stays one URL and the back button stays sane. */
 export function InsightsFeed({ posts, feed, post }: { posts: CardData[]; /** the filter words and the card words, from the admin */ feed: InsightsContent["feed"]; post: InsightsContent["post"] }) {
   const [kind, setKind] = useState<PostType | "all">("all");
+  // the nav's Insights list lands here: #articles and #videos open the feed
+  // on that kind (the client, 4 Dec 2026)
+  useEffect(() => {
+    const read = () => {
+      const h = window.location.hash;
+      if (h === "#articles") setKind("article");
+      else if (h === "#videos") setKind("video");
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
   const [topic, setTopic] = useState<Topic | null>(null);
   const shown = posts.filter((p) => (kind === "all" || p.type === kind) && (!topic || p.tags.includes(topic)));
   return (

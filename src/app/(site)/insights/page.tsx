@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseStudies } from "@/components/insights/CaseStudies";
 import { InsightsFeed } from "@/components/insights/InsightsFeed";
 import { toCard } from "@/components/insights/InsightCard";
 import { publishedPosts } from "@/lib/insights";
@@ -33,7 +34,7 @@ export default async function InsightsPage() {
         </div>
       </section>
       {research.length ? ( // the MDX entry keeps the report in the feed data; the card itself is shared with the home page
-        <section className="L-sec L-sec-h ins-research-sec" aria-labelledby="research-title">
+        <section className="L-sec L-sec-h ins-research-sec" id="research" aria-labelledby="research-title">
           <div className="L-wrap">
             <div className="L-head">
               <div>
@@ -46,12 +47,29 @@ export default async function InsightsPage() {
         </section>
       ) : null}
 
-      <section className="L-sec L-sec-h ins-feed-sec" aria-labelledby="feed-title">
+      {/* the case studies, each a counted download (the client, 7 Dec 2026) */}
+      {insights.cases.items.some((it) => it.url) ? (
+        <section className="L-sec L-sec-h ins-cases-sec" id="case-studies" aria-labelledby="cases-title">
+          <div className="L-wrap">
+            <div className="L-head">
+              <div>
+                <p className="eyebrow L-eyebrow">{insights.cases.eyebrow}</p>
+                <h2 className="sec" id="cases-title">{insights.cases.title}</h2>
+              </div>
+            </div>
+            <CaseStudies c={insights.cases} />
+          </div>
+        </section>
+      ) : null}
+
+      <section className="L-sec L-sec-h ins-feed-sec" id="feed" aria-labelledby="feed-title">
         <div className="L-wrap">
           <div className="L-head">
             <div>
               <p className="eyebrow L-eyebrow">{insights.feed.eyebrow}</p>
               <h2 className="sec" id="feed-title">{insights.feed.title}</h2>
+              {/* the nav's Articles and Videos land on the feed */}
+              <span id="articles" aria-hidden className="ins-anchor" /><span id="videos" aria-hidden className="ins-anchor" />
             </div>
           </div>
           <InsightsFeed posts={feed} feed={insights.feed} post={insights.post} />

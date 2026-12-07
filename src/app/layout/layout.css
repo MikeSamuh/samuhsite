@@ -341,7 +341,8 @@
   box-shadow: inset 0 0 0 var(--rule-thin) color-mix(in srgb, var(--muted) 35%, transparent);
 }
 /* the subtext larger and across the page (the client, 3 Dec 2026) */
-.L-s-hero[data-v="cinema"] .lede { max-width: none; font-size: clamp(19px, 1.85cqw, 27px); line-height: 1.35; color: var(--text); }
+/* the hero's line set as every page head's is, size and grey (the client, notes of 4 Dec 2026) */
+.L-s-hero[data-v="cinema"] .lede { max-width: none; }
 .L-s-hero[data-v="cinema"] .L-hero-copy { position: relative; z-index: 1; padding: calc(120px * var(--space, 1)) 24px calc(80px * var(--space, 1)); max-width: var(--width-px); margin: 0 auto; width: 100%; }
 
 /* ---------- 02 thesis ---------- */
@@ -511,13 +512,13 @@
 /* nine screens since the steps hold longer (16 Nov 2026); six steps, not
    three, each holding as long, so longer again, and a screen more for the ask to hold alone (17 Nov 2026). FocusMorph's
    TRACK is the old travel over the new: change them together */
-.L-s-circles[data-v="morph"] { min-height: 865vh; }
+.L-s-circles[data-v="morph"] { min-height: 1065vh; }
 /* the call-out between the circles and the people (16 Nov 2026): the
    circles' side of the old crossfade reads --a, the call-out's own clock,
    in place of --p, so they are gone before it speaks; the head goes with
    them and comes back with the people (--k, the call-out's presence) */
 .L-s-circles[data-v="morph"] :is(.L-fm-out, .L-fm-h1) { --p: var(--a, 0); }
-.L-page .L-sec.L-s-circles[data-v="morph"] > .L-wrap > .L-fm-callout:not(.L-head) { grid-column: 1 / -1; grid-row: auto; }
+.L-page .L-sec.L-s-circles[data-v="morph"] > .L-wrap > :is(.L-fm-callout, .L-fm-steps):not(.L-head) { grid-column: 1 / -1; grid-row: auto; }
 .L-fm-callout { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: var(--k, 0); transform: translateY(calc((1 - var(--k, 0)) * 16px)); }
 .L-fm-callout-text { margin: 0; max-width: 27ch; font-family: var(--font-display); font-weight: var(--display-weight); font-style: var(--display-style, normal); letter-spacing: var(--display-tracking); font-size: clamp(24px, 3.7cqw, 50px); line-height: 1.18; color: var(--text); text-wrap: balance; }
 /* the people: they cross in where the circles cross out (--p, the Venn's
@@ -794,7 +795,7 @@
   /* the two figures stay side by side, each over its own line */
   .L-fm-readout { gap: 6px 18px; }
   .L-fm-readout-big { font-size: 13px; line-height: 1.4; }
-  .L-fm-readout-big strong { display: block; font-size: 23px; line-height: 1.15; }
+  .L-fm-readout-big strong { display: block; font-size: 20px; line-height: 1.15; }
   .L-fm-readout-wide.L-fm-readout-done { font-size: 18px; }
   .L-fm-readout-wide { font-size: 20px; line-height: 1.25; }
   .L-fm-readout-small { font-size: 14px; line-height: 1.45; }
@@ -805,7 +806,11 @@
   /* wider than the picture over it, to the stage's gutters */
   /* the ask, centred under the people: the question, then the button
      (Wilfred, 3 Dec 2026) */
-  .L-fm-cta { grid-template-columns: 1fr; align-items: center; justify-items: center; gap: 16px; text-align: center; width: calc(100cqw - 48px); max-width: 100%; justify-self: center; }
+  .L-fm-cta { grid-template-columns: 1fr; align-items: center; justify-items: center; gap: 16px; text-align: center; width: calc(100cqw - 48px); max-width: none; }
+  /* out of the picture's flow, so the hidden ask takes no room from the
+     dial and the figures under it; it sits under the people when it shows */
+  .L-s-circles[data-v="morph"] .L-fm { position: relative; }
+  .L-s-circles[data-v="morph"] .L-fm-cta { position: absolute; top: 66%; left: 50%; margin: 0 0 0 calc((100cqw - 48px) / -2); }
   .L-fm-cta:has(.L-fm-cta-box) { grid-template-columns: 1fr; }
   .L-fm-cta-title { font-size: 24px; }
   .L-page .L-fm-cta .btn { font-size: 15px; padding: 12px 20px; }
@@ -1319,7 +1324,10 @@
 /* ---------- pages behind the nav ---------- */
 
 .L-page-title { font-size: clamp(34px, 4.6cqw, 62px); max-width: 18ch; margin-bottom: 18px; }
-.L-page-head .lede { margin-bottom: 0; }
+/* the line under a page's title runs the width of the head (the client, notes of 4 Dec 2026) */
+.L-page-head .lede { margin-bottom: 0; max-width: none; }
+.L-head-ask { display: grid; justify-items: start; gap: 14px; margin-top: calc(28px * var(--space, 1)); }
+.L-head-ask .L-mid { margin: 0; }
 /* a drawing behind a page's head (The Science's sketch, 17 Nov 2026): white
    lines, faint, across the head's width, the words over it */
 .L-page-head[data-art] { position: relative; isolation: isolate; }
@@ -2293,6 +2301,12 @@
 @container page (min-width: 901px) {
   /* who it is for and what you get, then the four stages in one place,
      one at a time, picked on the timeline */
+  /* held under the nav, level with the head, while the scroll walks the
+     four stages, half a view each, then it scrolls away (the client, notes
+     of 4 Dec 2026). The scroll is a block after the pin: a sticky box only
+     travels inside its parent's content */
+  .L-page[data-comp="comp-editorial"] .L-exec-track::after { content: ""; display: block; height: 200vh; }
+  .L-page[data-comp="comp-editorial"] .L-exec-pin { position: sticky; top: calc(var(--nav-h, 0px) + var(--head-top, 28px)); }
   /* the pin and its tail of scroll went on 18 Nov 2026 (Wilfred): the
      section scrolls like any other and the stages change on the timeline */
   .L-page[data-comp="comp-editorial"] .L-exec-stages { margin-top: calc(36px * var(--space, 1)); }
@@ -2372,7 +2386,7 @@
    tag (13px x 1.3), its gap (6px), its name and its foot (14px), less the
    eyebrow's line (21px) and the head's gap (10px) */
 @container page (min-width: 901px) {
-  .L-page[data-comp="comp-editorial"] .L-sec-h.L-sec-still:has(.L-tabs) .L-head { padding-top: calc(clamp(20px, 2.2cqw, 28px) * 1.1 + 5.9px); }
+  .L-page[data-comp="comp-editorial"] .L-sec-h:is(.L-sec-still, .L-sec-pick):has(.L-tabs) .L-head { padding-top: calc(clamp(20px, 2.2cqw, 28px) * 1.1 + 5.9px); }
 }
 .L-head-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 52ch; }
 /* a tier's button: under the head beside the tabs, under the tier on a phone */
@@ -2381,3 +2395,92 @@
   .L-page .L-tier-cta-head { display: inline-flex; order: 5; justify-self: start; margin-top: calc(24px * var(--space, 1)); white-space: nowrap; font-size: 15px; padding: 13px 20px; }
   .L-page .L-tier-cta { display: none; }
 }
+
+/* the delivery options, walked by the scroll (the client, notes of 4 Dec
+   2026): the tabs and the open option hold under the nav, and a stretch of
+   scroll per option goes by before the section lets go. A short screen
+   keeps the tabs as they were */
+.L-scrollpick::after { content: ""; display: block; height: calc((var(--n, 3) - 1) * 60svh); }
+.L-scrollpick-pin { position: sticky; top: calc(var(--nav-h, 0px) + var(--head-top, 28px)); background: var(--base); }
+@container page (max-width: 900px) { .L-scrollpick-pin { top: var(--nav-h, 0px); padding-top: 12px; } }
+@media (max-height: 640px) {
+  .L-scrollpick::after { display: none; }
+  .L-scrollpick-pin { position: static; }
+}
+
+/* the sprint's four stages as one line (The Science, the client's notes of
+   4 Dec 2026): a rule with a dot over each step, the step under it. A
+   column on a phone, the rule down the left */
+.L-flow { list-style: none; margin: calc(28px * var(--space, 1)) 0 calc(32px * var(--space, 1)); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.L-flow-step { position: relative; display: grid; align-content: start; gap: 8px; padding-top: 28px; }
+.L-flow-step::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); z-index: 1; }
+.L-flow-step::after { content: ""; position: absolute; top: 5px; left: 0; right: -28px; height: var(--rule-thin); background: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+.L-flow-step:last-child::after { right: 0; }
+.L-flow-when { margin: 0; }
+.L-flow-name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 2.2cqw, 28px); line-height: 1.2; color: var(--text); }
+.L-flow-line { font-size: 16px; line-height: 1.55; color: var(--muted); }
+@container page (max-width: 900px) {
+  .L-flow { grid-template-columns: 1fr; gap: 24px; }
+  .L-flow-step { padding: 0 0 0 28px; }
+  .L-flow-step::after { top: 11px; bottom: -24px; left: 5px; right: auto; width: var(--rule-thin); height: auto; }
+  .L-flow-step:last-child::after { display: none; }
+}
+
+/* the hero's proof: three figures in a row under the line, the number in
+   the display face and the accent, what moved under it, where in capitals
+   (the client, notes of 4 Dec 2026). A column on a phone */
+.L-hero-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; max-width: 960px; margin: calc(36px * var(--space, 1)) 0 0; }
+.L-hero-proof > div { display: grid; align-content: start; gap: 6px; padding-top: 14px; border-top: var(--rule-thin) solid var(--border); }
+.L-hero-proof-n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(30px, 3.2cqw, 44px); line-height: 1; color: var(--accent); }
+.L-hero-proof dd { margin: 0; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; color: var(--text); }
+.L-hero-proof dd .L-cap { color: var(--muted); }
+/* a phone: still a row of three, smaller, so the hero holds one screen */
+@container page (max-width: 700px) {
+  .L-hero-proof { gap: 12px; margin-top: 24px; }
+  .L-hero-proof > div { padding-top: 10px; gap: 4px; }
+  .L-hero-proof-n { font-size: 26px; }
+  .L-hero-proof dd { font-size: 13px; line-height: 1.35; gap: 4px; }
+  .L-hero-proof dd .L-cap { font-size: 9px; letter-spacing: 0.06em; }
+}
+
+/* the sprint beat on the home (the client, notes of 4 Dec 2026): alone on
+   the held stage after the call-out, the title, its line, the four steps
+   on a rule, then the closing line. Fades in and out with --s */
+.L-fm-steps { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 18px; pointer-events: none; opacity: var(--s, 0); transform: translateY(calc((1 - var(--s, 0)) * 16px)); }
+.L-fm-steps-title { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 3.6cqw, 50px); line-height: 1.15; color: var(--text); }
+.L-fm-steps-lede { margin: 0; max-width: 62ch; font-size: clamp(16px, 1.5cqw, 19px); line-height: 1.55; color: var(--muted); }
+.L-fm-steps-list { list-style: none; margin: 12px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.L-fm-steps-list li { position: relative; display: grid; align-content: start; gap: 8px; padding-top: 28px; }
+.L-fm-steps-list li::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--accent-2); z-index: 1; }
+.L-fm-steps-list li::after { content: ""; position: absolute; top: 5px; left: 0; right: -28px; height: var(--rule-thin); background: var(--border); }
+.L-fm-steps-list li:last-child::after { right: 0; }
+.L-fm-steps-name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, 2cqw, 26px); line-height: 1.2; color: var(--text); }
+.L-fm-steps-line { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.L-fm-steps-foot { margin: 8px 0 0; padding-top: 18px; width: 100%; border-top: var(--rule-thin) solid var(--border); font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(18px, 1.8cqw, 24px); color: var(--text); }
+@container page (max-width: 900px) {
+  .L-fm-steps { gap: 12px; }
+  .L-fm-steps-list { grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  .L-fm-steps-list li::after { display: none; }
+  .L-fm-steps-line { font-size: 13px; line-height: 1.4; }
+  .L-fm-steps-title { font-size: 26px; }
+  .L-fm-steps-lede { font-size: 15px; line-height: 1.5; }
+  .L-fm-steps-name { font-size: 19px; }
+  .L-fm-steps-list li { padding-top: 20px; gap: 4px; }
+  .L-fm-steps-foot { font-size: 17px; padding-top: 12px; margin-top: 4px; }
+}
+
+/* Insights: the case studies, two cards side by side, each the download
+   (the client, 7 Dec 2026) */
+.ins-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ins-case { display: grid; align-content: start; gap: 10px; text-decoration: none; color: var(--text); }
+.ins-case-art { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: min(var(--radius), 12px); background: var(--surface-alt); }
+.ins-case-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform calc(var(--dur) * 2) var(--ease); }
+.ins-case:hover .ins-case-art img { transform: scale(1.03); }
+.ins-case-title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, 2cqw, 26px); line-height: 1.2; }
+.ins-case-line { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.ins-case-cta { justify-self: start; margin-top: 4px; }
+.ins-anchor { display: block; position: relative; top: calc(-1 * var(--nav-h, 0px) - 24px); }
+@container page (max-width: 760px) { .ins-cases { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ins-case-art img { transition: none; } .ins-case:hover .ins-case-art img { transform: none; } }
+/* the sprint's copy now sits above its held stages (7 Dec 2026) */
+.L-exec-copy + .L-exec-track { margin-top: calc(40px * var(--space, 1)); }

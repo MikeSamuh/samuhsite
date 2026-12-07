@@ -92,6 +92,11 @@ export const DEFAULTS = {
       workshops: "Workshops & Keynotes",
       explore: "Explore",
       menu: "Menu",
+      // the Insights list (the client, 4 Dec 2026)
+      research: "Research",
+      articles: "Articles",
+      videos: "Videos",
+      caseStudies: "Case Studies",
     },
     footer: {
       line: "High performance *without* the cost to people.",
@@ -126,19 +131,23 @@ export const DEFAULTS = {
       pdf: REPORT.pdf,
     },
     testimonials: {
+      // the photos from the client's Testimonial Photos folder (Rahul, 5 Dec
+      // 2026: "use all of them now alongside the testimonials"), each from the
+      // engagement its quote comes from. Fortune 500 v2 is left out: a client's
+      // logo shows on a vest, and the quotes do not name the company
       items: [
         // the seven SAMUH supplied in the site map, 2 Dec 2026: a title and
         // a kind of company, no names. The second was said six months on;
         // its dash became a comma (CLAUDE.md rule 7). Santosh's email of
         // 2 Nov and the two samples went with this list
         // the first is the one the client wants up first (3 Dec 2026)
-        { quote: "The impact of that work is still very much felt today. At last week’s fiscal year kickoff, we reflected on how we’ve continued to build on that work, strengthening how we give one another feedback and creating a team environment grounded in context and respect. You gave us something that has lasted well beyond the time we spent together.", who: "President", role: "Fortune 10 Healthcare Company, six months later", photo: "" },
-        { quote: "I have always believed that culture beats strategy, and everyone at Samuh brought that principle to life for us. Transforming an organization that had not achieved high performance for several years requires considerable skill, persistence, and commitment. Samuh demonstrated all these qualities, and the results are clearly beginning to show.", who: "President", role: "Fortune 500 Tech Services Company", photo: "" },
-        { quote: "Three months ago we were a group of strong individuals. Now we’ve done the hard training together, and we’re better prepared for whatever comes next.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "" },
-        { quote: "We wanted a concentration on goal alignment, and what Samuh did was clear that headspace for us. Now we’re able to better understand each others’ perspectives, and it ultimately became clearer that we all are working towards the same goal. The pace of Samuh’s work was slow enough to force us to reflect, but fast enough to get us where we need to be.", who: "Leader", role: "Fortune 500 Tech Services Company", photo: "" },
-        { quote: "If you asked us to draw our team today, it would look nothing like the picture we drew at the start, and I mean that in a good way! That’s how far we’ve moved.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "" },
-        { quote: "I’m excited that Samuh is bringing hard science to things that were once considered soft issues. The work the Samuh team did with us broke those large company grooves. It found the balance between looking at people individually and designing performance in a team environment. And I don’t need to give opinions about it. We ran a TeamQ survey when we started and again when we finished three or four months later. The results were remarkable.", who: "Founder", role: "Professional Services Firm", photo: "" },
-        { quote: "Performance is not happening by one person. Performance happens as a team sport. What you are bringing to the world is a category which is unique, and nobody’s really thinking about it. Many things we talked about a year and a half ago are coming to fruition now. Feedback has become a habit that is embedded. You started the journey for us.", who: "Founder", role: "Professional Services Firm", photo: "" },
+        { quote: "The impact of that work is still very much felt today. At last week’s fiscal year kickoff, we reflected on how we’ve continued to build on that work, strengthening how we give one another feedback and creating a team environment grounded in context and respect. You gave us something that has lasted well beyond the time we spent together.", who: "President", role: "Fortune 10 Healthcare Company, six months later", photo: "/testimonials/f10-1.jpg" },
+        { quote: "I have always believed that culture beats strategy, and everyone at Samuh brought that principle to life for us. Transforming an organization that had not achieved high performance for several years requires considerable skill, persistence, and commitment. Samuh demonstrated all these qualities, and the results are clearly beginning to show.", who: "President", role: "Fortune 500 Tech Services Company", photo: "/testimonials/f500-1.jpg" },
+        { quote: "Three months ago we were a group of strong individuals. Now we’ve done the hard training together, and we’re better prepared for whatever comes next.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "/testimonials/f10-2.jpg" },
+        { quote: "We wanted a concentration on goal alignment, and what Samuh did was clear that headspace for us. Now we’re able to better understand each others’ perspectives, and it ultimately became clearer that we all are working towards the same goal. The pace of Samuh’s work was slow enough to force us to reflect, but fast enough to get us where we need to be.", who: "Leader", role: "Fortune 500 Tech Services Company", photo: "/testimonials/f500-3.jpg" },
+        { quote: "If you asked us to draw our team today, it would look nothing like the picture we drew at the start, and I mean that in a good way! That’s how far we’ve moved.", who: "Leader", role: "Fortune 10 Healthcare Company", photo: "/testimonials/f10-3.jpg" },
+        { quote: "I’m excited that Samuh is bringing hard science to things that were once considered soft issues. The work the Samuh team did with us broke those large company grooves. It found the balance between looking at people individually and designing performance in a team environment. And I don’t need to give opinions about it. We ran a TeamQ survey when we started and again when we finished three or four months later. The results were remarkable.", who: "Founder", role: "Professional Services Firm", photo: "/testimonials/psf-1.jpg" },
+        { quote: "Performance is not happening by one person. Performance happens as a team sport. What you are bringing to the world is a category which is unique, and nobody’s really thinking about it. Many things we talked about a year and a half ago are coming to fruition now. Feedback has become a habit that is embedded. You started the journey for us.", who: "Founder", role: "Professional Services Firm", photo: "/testimonials/psf-2.jpg" },
       ],
     },
   },
@@ -153,6 +162,12 @@ export const DEFAULTS = {
       // the client's words, site map, 2 Dec 2026 (docs/decisions.md)
       title: "Better teams create better performance.",
       lede: "A scientifically validated approach to improving the way teams work together.",
+      // the credibility figures under the lede (the client's, notes of 4 Dec 2026)
+      proof: [
+        { n: "+39%", label: "feedback practice in 90 days", who: "Fortune 10 healthcare company" },
+        { n: "+30%", label: "in goal alignment and managing conflict", who: "Fortune 500 technology company" },
+        { n: "+23%", label: "recovered performance days", who: "Global professional services firm" },
+      ],
       ctaPrimary: "Get started",
       ctaSecondary: "Talk to us",
     },
@@ -177,6 +192,17 @@ export const DEFAULTS = {
       // the call-out between the circles and the people (Wilfred, 16 Nov
       // 2026): ~words~ take the cyan. The client's words, site map, 2 Dec 2026
       callout: "Built in partnership with ~Sapien Labs~, ~TeamQ~ measures your team environment, shows what to build on, and pinpoints where you’ll see the biggest gains.",
+      // a beat of its own after the call-out, before the people: the client's
+      // section, notes of 4 Dec 2026
+      stepsTitle: "From insight to sustained performance.",
+      stepsLede: "In 90-day sprints, teams apply Samuh's methodology to co-create a high-performance practice and ritualize it in the flow of work.",
+      steps: [
+        { name: "Discover", line: "Understand your team environment and current practices." },
+        { name: "Align", line: "Choose where to make the biggest difference." },
+        { name: "Co-create", line: "Build a better way of working together." },
+        { name: "Ritualize", line: "Embed the practice and measure the change." },
+      ],
+      stepsFoot: "One practice. 90 days. Measurable change.",
       titleHow: "How teams reach their *best*",
       // the fourth beat: the team as three people, who fill up as the dial
       // sweeps from one end to the other. Its two ends alone are tagged,
@@ -187,16 +213,19 @@ export const DEFAULTS = {
       // around each live figure; the numbers are in src/lib/performance-tax.ts.
       // The client's words, notes of 3 Dec 2026; "recoverable days" is
       // their working label
-      daysUnit: "recoverable days",
-      daysLine: "per person, each month, compared to a fully Thriving team",
+      daysUnit: "recoverable performance days",
+      // "per team" is the client's word, notes of 4 Dec 2026
+      daysLine: "per team, each month, compared to a fully Thriving team",
       moneyLine: "annual payroll cost, for a team of ten",
       moneyNote: "Calculated for a team of 10 in a typical Fortune 500 company in the USA.",
       // in the cost's place when the dial rests on thriving
       doneLine: "Congratulations! Your team is fully Thriving!",
-      source: "Based on Sapien Labs research of 55,000 people in 64 countries.",
-      // the link to the Work Culture Report, set as a citation; empty for
-      // none. TODO(content): the full citation details, from SAMUH
-      reportLine: "See the Sapien Labs Work Culture Report.",
+      // the citation, the client's words (notes of 4 Dec 2026): the line, the
+      // report's title as the link, then what follows it
+      source: "Source: Author’s analysis of data from Thiagarajan, T. and Newson, J. (2024)",
+      reportLine: "Work culture & mental wellbeing",
+      reportUrl: "https://sapienlabs.org/work-culture-mental-wellbeing-report",
+      reportAfter: ", Sapien Labs.",
       // top to bottom, in the order the circles arrive
       levels: [
         { name: "Enterprise", label: "Driving change through enterprise-wide transformations", note: "Often many at a time." },
@@ -328,26 +357,27 @@ export const DEFAULTS = {
     team: {
       kicker: "The people you would be working with",
       title: "Team",
-      // bio is the one line; about is the full bio from samuh.work/about, paragraphs
+      // the bios are the client's, notes of 4 Dec 2026: the first paragraph
+      // shows, Read more opens the rest. bio is the one line; about is the full bio, paragraphs
       // separated by a blank line. The page shows about where there is one, else bio
       members: [
         { name: "Rahul Varma", role: "Co-Founder & CEO", bio: "Former CHRO, Accenture Technology.",
-          about: "Rahul co-founded Samuh from a deep belief that organizations prosper when their people thrive. His three decade career as a global Human Resources leader has been dedicated to helping people excel at work and make a positive impact on businesses and society. Rahul’s leadership experiences of large, globally distributed workforces and complex organizational transformations, alongside his work on the Board of Sapien Labs, has informed the mission and direction of Samuh.\n\nPreviously, Rahul was the Chief HR Officer for Accenture Technology, leading HR for Accenture’s largest business which employed over 375,000 people. Living in India, Singapore and his current base in New York, Rahul has held various roles at Accenture including Global Head of Talent, Chief Learning Officer, Global Head of HR Strategy and Head of HR, India. During this journey, he crafted a new approach to leadership development, implemented an AI based solution to measuring skills, helped launch and integrate Accenture’s platform business, led the largest scale successful re-imagination of performance management in the world, and created multiple innovations in digital learning and global learning centers. As the first HR Director in India, Rahul led through a phase of dramatic growth as Accenture grew from 200 people to almost 40,000 in seven years.\n\nRahul has served on the boards of Covenant House International, a non-profit dedicated to eradicating youth homelessness and Madura Microfinance, which provided micro-loans across rural India. Rahul holds a master’s degree in Human Resources from Symbiosis Institute of Business Management (Pune, India) and a bachelor’s degree in Economics from University of Delhi.\n\nA known thought leader, Rahul’s work has received wide recognition including as a two-time recipient of the First-Place CLO Learning Elite Award; eight patents in the U.S., Canada, Australia, South Africa, and India; and a Harvard Business School case study on hyper-growth in India. He is a sought-after speaker at conferences and top academic institutions around the world.",
+          about: "Rahul has spent three decades leading HR at a scale few executives ever see. As Chief HR Officer for Accenture Technology, he was responsible for more than 375,000 people in Accenture's largest business. Earlier, as Accenture's first HR Director in India, he shepherded its growth from 200 people to almost 40,000 in seven years. He co-founded Samuh on the conviction that organizations prosper when their people thrive. He previously served on the Board of Sapien Labs, whose research underpins Samuh's work.\n\nOver his Accenture career, Rahul held roles including Global Head of Talent, Chief Learning Officer, Global Head of HR Strategy and Head of HR, India, working from India, Singapore and now New York. He built a new approach to leadership development, introduced AI-based skills measurement, helped launch and integrate Accenture's platform business, led one of the largest reinventions of performance management anywhere, and created a series of innovations in digital learning and global learning centers.\n\nHis work has earned eight patents across the U.S., Canada, Australia, South Africa and India, two first-place CLO Learning Elite Awards, and a Harvard Business School case study on hyper-growth in India. He speaks regularly at conferences and leading academic institutions worldwide.\n\nRahul has served on the boards of Covenant House International, which works to end youth homelessness, and Madura Microfinance, which provided micro-loans across rural India. He holds a master's in Human Resources from Symbiosis Institute of Business Management, Pune, and a bachelor's in Economics from the University of Delhi.",
           photo: "/team/rahul-varma.webp" },
         { name: "Dr. Tara Thiagarajan", role: "Chief Scientific Advisor", bio: "Founder, Sapien Labs. Ph.D., Stanford.",
-          about: "Tara is the Founder and Board Member of Sapien Labs, which she created as a way to bring together diverse disciplines and domains to build a deep, holistic and global understanding of our evolving brain and mind that can impact our individual and societal health and wellbeing in practical and positive ways.\n\nOver the last decades she has looked for insights into the nature of brain and mind across species and from multiple perspectives. From this multifaceted view she takes a complex systems perspective and is guided by two overarching insights: that the integrated system is far more than the sum of its parts, and that our changing environment is driving an evolving divergence of brain physiology among us with health and societal consequences that are more profound than we have appreciated.\n\nUntil March 2021, Tara also led Madura Microfinance building it from its founding into an organization with 3,000 people reaching into over 25,000 villages and small towns across India to provide small loans to over a million people each year. At Madura she pioneered data and analytical frameworks to enable insights into economic outcomes in these data dark ecosystems, and lived the unique challenges of building an organization that integrates across the full breadth of humanity from the very poorest, least educated and off-grid to the wealthy, educated and technology savvy. Altogether this has contributed to a global approach to science that is grounded in real-world challenges and implementation.\n\nTara has a Ph.D. in Neuroscience from Stanford University, a B.A. in Mathematics from Brandeis University and an MBA from the Kellogg School of Management at Northwestern University. Previously she was also a postdoctoral fellow at the National Institutes of Health (NIH) in the Section on Critical Brain Dynamics, a Visiting Scientist at the National Center for Biological Sciences in India and has worked in Strategic Scientific Planning at Bristol Myers-Squibb.",
+          about: "Tara is a Stanford-trained neuroscientist who has also built and run a large organization. She founded Sapien Labs, whose global research on mental wellbeing and work culture is the scientific foundation of Samuh's assessments. She also led Madura Microfinance from its founding to 3,000 people, serving more than a million borrowers a year across 25,000 villages and towns in India. That combination of rigorous science and hard operating experience shapes how Samuh measures what happens inside teams.\n\nTara has studied the brain and mind across species and from many perspectives. She takes a complex-systems view, guided by two insights: an integrated system is far more than the sum of its parts, and our changing environment is driving a growing divergence in brain physiology, with health and societal consequences more profound than we have recognized. She created Sapien Labs to bring disciplines together around that question, in ways that improve individual and societal wellbeing.\n\nAt Madura, which she led until March 2021, she pioneered data and analytical frameworks to understand economic outcomes in data-dark communities. She built an organization spanning the full breadth of society, from the poorest and off-grid to the wealthy and tech-savvy, which grounded her science in real-world implementation.\n\nTara holds a PhD in Neuroscience from Stanford University, an MBA from the Kellogg School of Management at Northwestern University, and a BA in Mathematics from Brandeis University. She was a postdoctoral fellow at the National Institutes of Health in the Section on Critical Brain Dynamics, a Visiting Scientist at India's National Centre for Biological Sciences, and worked in Strategic Scientific Planning at Bristol Myers Squibb.",
           photo: "/team/tara-thiagarajan.webp" },
         { name: "Calina Mircea", role: "Co-Founder & Methodology Lead", bio: "Systemic coach, learning and leadership expert.",
-          about: "Calina co-founded Samuh to help organizations and teams create energizing work environments that foster healthy belonging. She believes work should be a fun and stimulating way to spend the better part of your day.\n\nCalina is a talent consultant, systemic coach, and facilitator, with two decades of experience across industries, including start-ups, NGOs, and multinational corporations. Her systemic approach empowers individuals and teams to build environments that benefit both people and organizations.\n\nBeyond serving large organizations like Hilton and Accenture in agile teams focused on high impact initiatives, a significant part of Calina’s work includes partnering with tight knit teams to guide them from promising ideas to achieving collective impact. She has done this successfully by partnering with Ashoka, Stockholm Innovation Bootcamp, Teach for Romania, TEDx Bucharest, Steps for Change and Training Cafe.\n\nWhen working with individuals, Calina focuses on assisting people to find their place in the systems they belong to, connect with their resources and step into their authority as they become more aware of the systemic dynamics that might impact their work. Through individual coaching, Calina serves executive leaders, TEDx speakers, entrepreneurs and founders.\n\nCalina holds certifications as an EMCC Practitioner Coach, Design Thinking Practitioner, and is an accredited Trainer. Completing the Systemic Coaching & Constellations Program has enhanced her expertise in organizational coaching and leadership development.\n\nShe also mentors and develops emerging coaches and facilitators, guiding them through structured programs and mentorships that foster growth and impact. Her influence has shaped coaching communities that nurture talent and drive progress across organizations.",
+          about: "Calina has spent two decades helping teams work better together, both inside large organizations, including Hilton and Accenture, and as a systemic coach, facilitator and talent consultant to start-ups, NGOs and multinationals. At Samuh she leads the methodology: the practices a team uses to turn what the assessment reveals into lasting change in how it works. She also coaches executive leaders and founders. She co-founded Samuh to help organizations build energizing environments where people feel they belong and do their best work.\n\nAt Hilton and Accenture, Calina worked in agile teams on high-impact initiatives. Much of her work is with small, close-knit teams, guiding them from a promising idea to collective impact, in partnership with Ashoka, Stockholm Innovation Bootcamp, Teach for Romania, TEDx Bucharest, Steps for Change and Training Cafe.\n\nWith individuals, she helps people find their place in the systems they belong to, draw on their own resources, and step into their authority as they see the systemic dynamics shaping their work. Her coaching clients include executive leaders, entrepreneurs, founders and TEDx speakers.\n\nCalina holds a bachelor's degree in Law from the University of Bucharest. She is an EMCC Practitioner Coach, a Design Thinking Practitioner and an accredited Trainer, and has completed the Systemic Coaching & Constellations Program. She mentors emerging coaches and facilitators through structured programs, and has helped shape coaching communities that develop talent across organizations. She believes work should be an energizing, enjoyable way to spend the better part of the day.",
           photo: "/team/calina-mircea.webp" },
         { name: "Mike Gabour", role: "Co-Founder & CTO", bio: "Global analytics strategy and design leader.",
-          about: "Mike Gabour co-founded and leads several innovative ventures from a deep belief that technology and data can create transformative human experiences. His career spans nearly two decades focused on leveraging data science, AI, and analytics to drive organizational transformation and empower individuals to reach their full potential.\n\nAs Global Analytics Strategy & Design Lead at Accenture, Mike led a significant team driving employee experience for professionals worldwide. His innovations have revolutionized how organizations approach talent development and workforce planning. Mike co-authored multiple patents with MIT and The University of Chicago, creating groundbreaking solutions that have transformed recruiting practices and helped employees navigate career opportunities in an evolving digital landscape. His “Next Horizon Skills” and “Demand Driven Skilling” products have fundamentally changed how organizations invest in future-ready workforces, shaping strategic investment decisions across the enterprise.\n\nBeyond his corporate leadership, Mike is deeply committed to social impact and innovation. He founded Koinonia Ventures, a micro-lending organization empowering marginalized entrepreneurs in Egypt, creating generational wealth for families across the region. An avid sailor and craftsman, Mike designed and built his own wooden boat from mahogany and red cedar, and went on to invent Sona, an app enabling blind sailors to race and navigate autonomously. His commitment to social causes extends to his board service with two organizations: The Littlest Lamb, an orphanage near Cairo that transforms the lives of orphaned and at-risk children through comprehensive care and education, and Lila, which preserves sacred cultural traditions through immersive travel experiences and documentary films.\n\nMike holds a Bachelor of Science in Electrical/Biomedical Engineering from Northeastern University and multiple professional certifications in Strategic Workforce Planning and Design Thinking. His work has garnered numerous accolades, including multiple Brandon Hall Group Human Capital Management Excellence Awards: Gold for Future of Work, Excellence in Talent Management, and Excellence in Technology. A sought-after thought leader, Mike regularly shares his insights as a guest lecturer at Harvard and keynote speaker at Business Intelligence and HR Tech conferences.",
+          about: "Mike builds the data and AI that make workforce decisions measurable. As Global Analytics Strategy & Design Lead at Accenture, he led a team shaping the employee experience for professionals worldwide. He created the Next Horizon Skills and Demand Driven Skilling products, which guided where the enterprise invested in future skills, and co-authored patents with MIT and the University of Chicago. At Samuh, he leads the technology and analytics behind the team assessments.\n\nMike has spent nearly two decades applying data science, AI and analytics to organizational transformation. His patented work changed how organizations recruit and how employees navigate career moves as roles shift. It has earned multiple Brandon Hall Group Human Capital Management Excellence Awards, including Gold for Future of Work, Excellence in Talent Management and Excellence in Technology. He has guest-lectured at Harvard and speaks at business intelligence and HR tech conferences.\n\nOutside his corporate work, Mike founded Koinonia Ventures, a micro-lending organization backing marginalized entrepreneurs in Egypt. He serves on the boards of The Littlest Lamb, an orphanage near Cairo that provides care and education for orphaned and at-risk children, and Lila, which exists to preserve, reimagine and celebrate the devotional arts. A sailor and craftsman, he built his own wooden boat from mahogany and red cedar, then invented Sona, an app that lets blind sailors race and navigate independently, and aspires to sail around the world.\n\nMike holds a BS in Electrical/Biomedical Engineering from Northeastern University and professional certifications in Strategic Workforce Planning and Design Thinking.",
           photo: "/team/mike-gabour.webp" },
         { name: "Jake DeBerry", role: "Lead, Enterprise Growth", bio: "CEB/Gartner, Deloitte, NeuroLeadership Institute.",
           // his own, the 17 September 2026 version, forwarded 6 Nov 2026, word for
           // word (Reference material, jake-bio.md). Harvard Business Review was
           // italic in his email; the page sets plain paragraphs
-          about: "Jake joined Samuh from a belief that insight matters when it changes what people do. For more than twenty years, he has worked in the space between knowing and doing, helping grow organizations that turn research and insight into meaningful change. At Samuh, he leads enterprise growth, building the operations, relationships and partnerships that put this approach into action.\n\nJake spent eight years at CEB, now Gartner, in commercial, business leadership, and executive advisory roles. He opened new markets across Asia, beginning as the first member of the new team on the ground in Singapore and later relocating to Hong Kong. He helped Western multinationals adapt global strategies to regional realities. He also launched new advisory programs and led a business that grew more than fivefold, becoming the fastest-growing business at CEB for a time. Between his two chapters at CEB, Jake served as a Peace Corps Business Development Volunteer in the Peruvian Andes, working with artisan associations on business growth and supporting community programs in business, health, and education.\n\nHe went on to build the North American commercial function at the NeuroLeadership Institute, design and facilitate executive labs at Deloitte’s Greenhouse, and build the commercial and go-to-market function at Mentora. There, he helped bring a leadership approach developed by a Columbia Business School professor into large organizations, and work he led contributed to a leadership framework that became a Harvard Business Review cover feature.\n\nJake holds a B.A. in Economics and Psychology from the University of Virginia, with additional training across his career in sales, management, organizational design, neuroscience, finance and facilitation. He also completed a stand-up comedy course at the Washington DC Improv.\n\nPeru remains an important part of Jake’s life. He married a Peruvian, returns regularly, and continues investing in various projects there. He also tries to run one marathon and climb at least one mountain every year and, at home, can usually be found at his son’s soccer games or hosting friends and family.",
+          about: "Jake has spent more than twenty years helping organizations turn research into results. At CEB, now Gartner, he opened markets across Asia and grew a business more than fivefold, for a time the company's fastest-growing. Later, at Mentora, his work contributed to a leadership framework featured on the cover of Harvard Business Review. At Samuh, he leads enterprise growth, building the operations, relationships and partnerships that put Samuh's approach into action.\n\nJake spent eight years at CEB in commercial, business leadership and executive advisory roles. He was the first member of its new team on the ground in Singapore, later moved to Hong Kong, helped Western multinationals adapt global strategies to regional realities, and launched new advisory programs. Between his two chapters at CEB, he served as a Peace Corps Business Development Volunteer in the Peruvian Andes, helping artisan associations grow and supporting community programs in business, health and education.\n\nHe went on to build the North American commercial function at the NeuroLeadership Institute, design and facilitate executive labs at Deloitte's Greenhouse, and build the go-to-market function at Mentora, bringing a leadership approach developed by a Columbia Business School professor into large organizations.\n\nJake holds a BA in Economics and Psychology from the University of Virginia, with further training in sales, management, organizational design, neuroscience, finance and facilitation, plus a stand-up comedy course at the Washington DC Improv. Married to a Peruvian, he returns to Peru regularly and invests in projects there. He aims to run a marathon and climb at least one mountain every year, and at home is usually at his son's soccer games or hosting friends and family.",
           photo: "/team/jake-deberry.webp" },
       ],
     },
@@ -392,7 +422,8 @@ export const DEFAULTS = {
     mhq: {
       kicker: "The MHQ",
       title: "What shapes our capacity to perform",
-      lede: "Performance depends on more than skill. It depends on the capacity people can bring to the work. Sapien Labs’ Mind Health Quotient (MHQ) measures human functioning across six dimensions.",
+      // the client's words, notes of 4 Dec 2026
+      lede: "Performance is not just about skill. It depends on the capacity people can bring to the work. Sapien Labs’ Mind Health Quotient (MHQ) measures human capacity to perform across six dimensions.",
       items: [
         { name: "Mood & Outlook", line: "Managing emotions and maintaining a constructive view of what lies ahead." },
         { name: "Social Self", line: "How we relate to others and see ourselves among them." },
@@ -405,13 +436,23 @@ export const DEFAULTS = {
     env: {
       kicker: "The research",
       title: "The environment around a team matters.",
-      p1: "Sapien Labs’ workplace research shows that how people experience work is strongly associated with their capacity to function productively. And the weakest-looking part of a team environment is not necessarily where change will make the biggest difference.",
+      // the client's words, notes of 4 Dec 2026
+      p1: "Sapien Labs’ workplace research shows that how people experience work is strongly associated with their capacity to perform.",
       p2: "That is where Samuh begins.",
       chart1Title: "Relationships and purpose matter most",
-      chart1Note: "The difference in MHQ score between people who rated each aspect of their work culture best and those who rated it worst. Team size, type of job and remote working are shown for comparison.",
+      // team size, type of job and remote working came off the chart, and Figure
+      // 2 with them, until the client sends its replacements (notes of 4 Dec 2026)
+      chart1Note: "The difference in MHQ score between people who rated each aspect of their work culture best and those who rated it worst.",
       chart2Title: "Good relationships outweigh workload",
       chart2Note: "MHQ score for combinations of colleague relationships with workload and with flexibility over time.",
       source: "Source: Sapien Labs, Work Culture and Mental Wellbeing, October 2024",
+    },
+    // the sprint's four stages, as on Solutions, with the client's line over
+    // them (notes of 4 Dec 2026)
+    sprint: {
+      kicker: "90-day team sprints",
+      title: "From insight to sustained performance.",
+      lede: "Built on systemic change principles, Samuh’s 90-day team sprints help teams discover where they stand, align on what matters, and co-create practices they ritualize together.",
     },
     // the science questions (16 Nov 2026). Every figure is already on this
     // page or in the FAQ SAMUH supplied
@@ -421,11 +462,11 @@ export const DEFAULTS = {
       kicker: "FAQ",
       title: "Questions about the science",
       items: [
-        { q: "Is TeamQ validated?", a: "Yes. TeamQ was developed with Sapien Labs and is built on the Mind Health Quotient (MHQ), their validated measure of human capacity." },
+        { q: "Is TeamQ scientifically validated?", a: "TeamQ was developed with Sapien Labs and is built on the Mind Health Quotient (MHQ), the only scientifically validated measure of human capacity." },
         { q: "What is the MHQ?", a: "MHQ is the Mind Health Quotient which measures the emotional, social, cognitive and physical capacities and challenges that together constitute our capacity to perform." },
         { q: "What does TeamQ measure?", a: "TeamQ looks at one intact team: the environment it works in and the practices it uses. It measures 13 team environment factors to infer the team’s capacity to perform, and 13 team practices which shape the environment. It takes about five minutes to complete." },
-        { q: "What is our team compared with?", a: "Sapien Labs benchmarks. A team’s TeamQ results are placed within Sapien Labs’ data on tens of thousands of employees, which is how TeamQ estimates productive days gained or lost each month." },
-        { q: "How are productive days calculated?", a: "Productive days gained or lost each month are estimated using the LeadQ, TeamQ and OrgQ assessments. All three are built on the same technology, developed with Sapien Labs on the MHQ, their validated measure of human capacity." },
+        { q: "What is our team compared with?", a: "Sapien Labs benchmarks. A team’s TeamQ results are placed within Sapien Labs’ data on tens of thousands of employees, which is how TeamQ estimates recoverable performance days each month." },
+        { q: "How are recoverable performance days calculated?", a: "Recoverable performance days are inferred using the TeamQ and OrgQ assessments. They have been built in partnership with Sapien Labs and based on the MHQ, their validated measure of human capacity." },
       ],
     },
   },
@@ -436,12 +477,16 @@ export const DEFAULTS = {
   solutions: {
     meta: {
       title: "Solutions: assessments, sprints and workshops",
-      description: "Who SAMUH works with, and how: LeadQ, TeamQ and OrgQ for a leader, a team and an organization, the 90-day sprint on the platform, Executive Team Sprints, keynotes and workshops.",
+      description: "Who SAMUH works with, and how: LeadQ, TeamQ and OrgQ for a leader, a team and an organization, 90 Day Team Sprints, Guided, Supported or Self-guided, keynotes and workshops.",
     },
     head: {
       kicker: "Start by measuring",
       title: "Assess yourself, your team, or your organization.",
       lede: "Measurement first, then the practices the team owns. Three measures built with Sapien Labs, and the ways to act on what they show.",
+      // the LeadQ ask under the head (notes of 4 Dec 2026). Every ask lands on
+      // Let's talk for now
+      ctaLine: "Want to learn more about your team and how we can help?",
+      cta: "Start with LeadQ, free",
     },
     assess: {
       kicker: "Assessments",
@@ -451,8 +496,8 @@ export const DEFAULTS = {
       rowGet: "What you get",
       items: [
         { tag: "You", name: "LeadQ", price: "Free", what: "A first read on your team’s environment, from your own answers. About five minutes.", who: "A leader who wants to see the shape of the problem before involving the team.", get: "A high-level view of where your team environment helps or hinders performance, and what TeamQ would add.", button: "Take LeadQ", door: "leadq", more: "" /* TODO(content): what LeadQ covers and how many questions, once Jake confirms it in writing */ },
-        { tag: "Your team", name: "TeamQ", price: "$99 per team", what: "Every team member answers, about five minutes each. Thirteen team environment factors and thirteen team practices.", who: "A leadership team, or any team, that wants evidence rather than opinion.", get: "Your team placed within Sapien Labs’ benchmark, productive days gained or lost each month, and the levers ranked by expected gain. Repeated at day 90 to measure what moved.", button: "Get TeamQ", door: "teamq", more: "" },
-        { tag: "Your organization", name: "OrgQ", price: "Packages from $10 per person", what: "Every team in scope, one capacity map.", who: "CHROs, CEOs and transformation leaders working across many teams.", get: "Where capacity leaks across the organization and where the biggest gains are. Scoped with us.", button: "Talk to us", door: "orgq", more: "" },
+        { tag: "Your team", name: "TeamQ", price: "$99 per team", what: "Every team member answers, about five minutes each. Thirteen team environment factors and thirteen team practices.", who: "Any team that wants to make performance gains in a science-based, measurable way.", get: "Your team placed within Sapien Labs’ benchmark, recoverable performance days each month, and the levers ranked by expected gain. Baseline TeamQ and re-measure on day 90 to see what moved.", button: "Get TeamQ", door: "teamq", more: "" },
+        { tag: "Your organization", name: "OrgQ", price: "Packages from $10 per employee", what: "Every team in scope, one capacity map.", who: "CHROs, Chief Talent Officers, and transformation leaders seeking to enhance performance across the organization.", get: "Specific hotspots in the organization to focus efforts and ranked levers for performance gains. Thoughtfully scoped with us.", button: "Talk to us", door: "orgq", more: "" },
       ],
       note: "All three are built on the same technology, developed with Sapien Labs on their MHQ, a validated measure of human capacity drawn from more than 3 million people in 130+ countries.",
     },
@@ -461,24 +506,23 @@ export const DEFAULTS = {
     // No price on the tiers (Wilfred, 16 Nov 2026): the two are tabs, the
     // same rows under each. Supported is the first tab (Rahul, 20 Nov 2026)
     tiers: {
-      kicker: "Sprints",
-      title: "Then the 90-day sprint.",
-      platform: "On the platform",
-      // under each tier, to /contact with that tier picked (17 Nov 2026)
-      button: "Talk to us about this sprint",
+      // Delivery Options since the notes of 4 Dec 2026: three ways to run a
+      // 90 Day Team Sprint, the client's words. The old two-tier table went
+      kicker: "Delivery Options",
+      title: "",
+      platform: "",
+      // under each option, to /contact with that option picked (17 Nov 2026)
+      button: "Talk to us about this option",
       items: [
-        { tag: "Option 1", name: "Supported", what: "On the platform, with periodic support calls from the Samuh team.", who: "Teams that want a second pair of eyes at the moments that matter: choosing the practice, and the check-in at day 45.", get: "The team process, two TeamQ measures a year, and the material to run one ritual for ninety days, with scheduled calls to read the data together and keep the ritual on track." },
-        { tag: "Option 2", name: "Self-guided", what: "On the platform. The team works through the sprint on its own.", who: "Teams with a strong leader who want the method without the meetings, and organizations rolling it out across many teams.", get: "The team process, two TeamQ measures a year, and the material to run one ritual for ninety days." },
+        { tag: "Samuh in the room.", name: "Guided", what: "", who: "Leadership and mission critical teams", get: "Samuh master facilitators lead every step. They hold confidential one-to-ones with each leader, then run an opening workshop where the team reads its TeamQ results and co-creates its new practice. Over the next 90 days they coach the ritual keepers to ritualize the practice, hold a midpoint check-in, and close with a workshop at day 90." },
+        { tag: "The platform, with a Samuh coach alongside.", name: "Supported", what: "", who: "Teams that want to raise their collective performance and impact.", get: "The platform walks your team through each step at your own pace. At key checkpoints, Samuh coaches the team leaders so they can take each step to their team." },
+        { tag: "Our method, in your hands.", name: "Self-guided", what: "", who: "Teams that are ready to work at their own pace and organisations rolling the sprint out across many teams.", get: "The platform walks your team through each step at your own pace. The team reads its TeamQ results to understand its environment, then co-creates a new practice and makes it a ritual, led by your own ritual keepers. Optional: On-demand coaching with Samuh, at extra cost." },
       ],
-      rowWhat: "What it is",
-      rowWho: "Who it is for",
-      rowGet: "What you get",
-      rows: [
-        { label: "Support calls", a: "Scheduled", b: "Not included" },
-        { label: "TeamQ baseline and re-measure", a: "Included", b: "Included" },
-        { label: "Ritual keeper coaching", a: "At check-ins", b: "Self-directed" },
-      ],
-      note: "A sprint is ninety days: one practice, co-created, iterated inside the team’s regular work, and measured again at the end.",
+      rowWhat: "",
+      rowWho: "Recommended for",
+      rowGet: "How we deliver it",
+      rows: [] as { label: string; a: string; b: string }[],
+      note: "",
     },
     // no price and no length for the pre-work on the page: both are spoken
     // only (docs/sprint-solutions.md)
@@ -486,13 +530,17 @@ export const DEFAULTS = {
       tag: "The main offering",
       // the eyebrow once the stages come up beside the figure (Wilfred, 16 Nov 2026)
       processTag: "Our process",
-      name: "Executive Team Sprints",
-      // to /contact, the form opening on Executive Team Sprints (17 Nov 2026)
-      button: "Book an Executive Sprint",
+      // 90 Day Team Sprints since the notes of 4 Dec 2026 (was Executive Team Sprints)
+      name: "90 Day Team Sprints",
+      // to /contact, the form opening on the sprints (17 Nov 2026)
+      button: "Book a Team Sprint",
       what: "Pre-work, then ninety days with two ritual keepers from the team, coached by Samuh.",
       // the client's words, 3 Dec 2026
-      who: "Leadership and mission-critical teams where the stakes justify having us in the room.",
-      get: "Confidential interviews, two in-person workshops, coaching for two team ritual keepers, and strategic advisory support to key leaders.",
+      // the client's words, notes of 4 Dec 2026: who, what you get, what it includes
+      who: "Teams seeking to increase their collective performance and impact. Delivery and pricing options to fit your needs.",
+      get: "The first sprint improves team practices, the second improves the team environment, and the third extends the impact to the teams led by the leaders.",
+      includesLabel: "What it includes",
+      includes: "Confidential interviews, two in-person workshops, coaching for two team ritual keepers, and strategic advisory support to key leaders.",
     },
     // how a sprint runs, under the tiers (sitemap of 11 Nov 2026; it was
     // Methodology's section 02)
@@ -541,12 +589,12 @@ export const DEFAULTS = {
       kicker: "FAQ",
       title: "Questions about working with Samuh",
       items: [
-        { q: "How is TeamQ different from an engagement survey?", a: "Engagement surveys report how individuals feel across a company. TeamQ looks at one intact team: the environment it works in and the practices it uses. It compares the team with Sapien Labs benchmarks, estimates productive days gained or lost each month, and ranks the possible changes by expected gain." },
-        { q: "How much of our time does it take?", a: "TeamQ takes about five minutes per person. In a Self-guided or Supported sprint, a team spends about 5 to 6 hours together, spread over three to four months. An Executive Team Sprint adds a 45-minute conversation with each leader, a full-day opening workshop and a closing workshop. In both, the practice itself runs inside meetings you already hold." },
-        { q: "What is a ritual keeper?", a: "A ritual keeper is one of two team members who own the new practice. They make sure it happens, notice what needs adjusting, and keep it going after Samuh steps back." },
-        { q: "What happens when people join or leave the team?", a: "Most teams change during the work, sometimes within the first 90 days. Each new member gets a one-on-one call with Samuh to get up to speed. Samuh also uses these moments to bring in practices that help the team reset, such as revisiting the team’s history together with the people arriving and leaving." },
-        { q: "What if nothing moves at day 90?", a: "If nothing moves at day 90, you’ll see it in the TeamQ re-measure, and so will Samuh. The closing workshop looks at why: whether the practice was the right one, whether it held, and what the data suggests next. You keep the data either way." },
-        { q: "What if some of our leaders are still developing?", a: "Many teams start there. The work is designed to sit with the team rather than with one person: the team chooses the practice, two ritual keepers run it, and TeamQ gives everyone the same picture. If you’re unsure a manager is ready to lead it, an Executive Team Sprint puts Samuh in the room instead." },
+        { q: "How is TeamQ different from an engagement survey?", a: "Engagement surveys report how employees feel, and their likelihood to stay or leave. TeamQ looks at each intact team: it’s current environment and the practices that shape it. It compares the team with Sapien Labs benchmarks, estimates recoverable performance days each month, and ranks the change levers by expected gain." },
+        { q: "How much of our time does it take?", a: "TeamQ takes about five minutes per person. In a Self-guided or Supported sprint, a team spends about 5 to 6 hours together, spread over three to four months. A Guided Team Sprint adds a 45-minute conversation with each leader, a full-day opening workshop and a closing workshop. In both, the practice itself runs inside meetings you already hold." },
+        { q: "What is a ritual keeper?", a: "A ritual keeper is a team member who volunteers to iterate and embed the practice chosen by the team to enhance performance. We recommend two ritual keepers in each team, so the practice can stick long after Samuh steps back." },
+        { q: "What happens when people join or leave the team?", a: "Most teams experience changes during this work, often within the first 90 days. In a Guided Team Sprint, each new member gets a one-on-one call with Samuh to get up to speed. Samuh intentionally uses these moments to infuse practices that set up new joiners for success, while honoring the contributions of those that leave the team." },
+        { q: "What if nothing moves at day 90?", a: "If nothing moves by day 90, you’ll see it in the TeamQ re-measure, and so will Samuh. The closing workshop explores why: whether the practice was the right one and if it held, and what the data suggests for the team. Regardless, the team gains valuable insights to improve its performance going forward." },
+        { q: "What if some of our leaders are 'not ready'?", a: "This is not unusual, especially with newly promoted managers. The work is designed to sit with the team rather than with one person: the team chooses the practice, two ritual keepers run it, and TeamQ gives everyone the same picture. If you’re unsure a manager is ready to lead this independently, choose a Guided or Supported Team Sprint." },
       ],
     },
   },
@@ -598,7 +646,7 @@ export const DEFAULTS = {
       nameHint: "your name",
       interestedIn: "and I’m interested in",
       interests: [
-        { key: "executive-sprints", label: "Executive Team Sprints" },
+        { key: "executive-sprints", label: "a Guided sprint" },
         { key: "supported", label: "a Supported sprint" },
         { key: "self-guided", label: "a Self-guided sprint" },
         { key: "leadq", label: "LeadQ" },
@@ -673,6 +721,17 @@ export const DEFAULTS = {
     research: {
       eyebrow: "Research",
       title: "The research we build on.",
+    },
+    // the case studies, each a PDF counted on download (the client, 7 Dec
+    // 2026: Insights gets a Case Studies list; Jake sent the second)
+    cases: {
+      eyebrow: "Case Studies",
+      title: "The work, measured.",
+      cta: "Download the case study",
+      items: [
+        { slug: "case-study", tag: "Fortune 10 healthcare company", title: "1 high-performance practice. 90 days. Measurable change.", line: "How the leadership team within a Fortune 10 healthcare company strengthened its ability to navigate a challenging business environment by ritualizing a new team practice.", cover: "/case-study.png", url: "/samuh-leadership-team-performance-case-study.pdf" },
+        { slug: "professional-services-case-study", tag: "Professional services firm", title: "The firm was growing faster than it could transfer expertise.", line: "Samuh helped embed learning into the flow of work: +23% capacity to perform at eight months, measured by TeamQ.", cover: "/testimonials/psf-2.jpg", url: "/samuh-professional-services-case-study.pdf" },
+      ],
     },
     feed: {
       eyebrow: "The feed",

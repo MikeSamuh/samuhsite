@@ -79,7 +79,7 @@ export function Nav({ page, menu, links: order, brand = "wordmark", partner = fa
     ? order.map((id) => PAGES.find((x) => x.id === id)!).filter(Boolean)
     : PAGES.filter((x) => x.nav && x.id !== "home")
   ).map((x) => ({ ...x, name: navWords[x.id] || x.name }));
-  const itemLabel = (it: NavItem) => (it.hash && navWords[it.hash]) || it.label;
+  const itemLabel = (it: NavItem) => (it.hash && navWords[it.hash.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())]) || it.label;
   // the overlay closes on its own link; the Link itself does the navigation
   const close = () => { setOpen(false); setDrop(null); };
   // the list under a page's link, one open at a time: its chevron button
@@ -1089,6 +1089,17 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
               {copy.eyebrowOnThesis || copy.noEyebrow ? null : <p className="eyebrow">{h.hero.eyebrow}</p>}
               <h1 className="display">{mark(h.hero.title)}</h1>
               {heroLede ? <p className="lede">{heroLede}</p> : null}
+              {/* the proof under the line: what moved, and where (the client, notes of 4 Dec 2026) */}
+              {content && h.hero.proof?.length ? (
+                <dl className="L-hero-proof">
+                  {h.hero.proof.map((p) => (
+                    <div key={p.n + p.label}>
+                      <dt className="L-hero-proof-n">{p.n}</dt>
+                      <dd>{p.label}{p.who ? <span className="L-cap">{p.who}</span> : null}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
               {copy.noHeroCtas ? null : (
                 <div className="cta-row">
                   <Link className="btn" href={ROUTES.start}>{h.hero.ctaPrimary} <span className="arrow">&rarr;</span></Link>
@@ -1213,7 +1224,7 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
                  mark and the tag on black, beside the line and the numbers.
                  TODO(content): the case study PDF, when SAMUH supplies it */
               <blockquote className="L-research L-report L-case-report">
-                <a className="L-report-cover L-case-cover" href="#" onClick={stay} aria-label={`${h.case.tag}. SAMUH case study, PDF`}>
+                <a className="L-report-cover L-case-cover" href={CASE_STUDY_HREF} target="_blank" rel="noopener" onClick={caseStudyClick} aria-label={`${h.case.tag}. ${h.case.cta}, PDF`}>
                   <Image src="/samuh-logo.png" alt="" width={960} height={LOGO_H} sizes="160px" />
                   <span className="L-case-cover-tag">{h.case.tag}</span>
                 </a>

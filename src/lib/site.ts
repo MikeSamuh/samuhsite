@@ -124,6 +124,13 @@ export const NAV_MENUS: Partial<Record<PageId, NavItem[]>> = {
     { label: "Assessments", page: "solutions", hash: "assess" },
     { label: "Workshops & Keynotes", page: "solutions", hash: "workshops" },
   ],
+  // Insights by kind (the client, 4 Dec 2026)
+  insights: [
+    { label: "Research", page: "insights", hash: "research" },
+    { label: "Articles", page: "insights", hash: "articles" },
+    { label: "Videos", page: "insights", hash: "videos" },
+    { label: "Case Studies", page: "insights", hash: "case-studies" },
+  ],
   // The Science has no list either (16 Nov 2026): it is one section now
   // About has no list (Wilfred, 11 Nov 2026): a plain link. Careers stays
   // in the footer

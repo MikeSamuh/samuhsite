@@ -2,7 +2,8 @@ import Link from "next/link";
 import { TrendChart } from "@/components/admin/TrendChart";
 import { ga4Config, getAnalytics, type Analytics, type Totals } from "@/lib/admin/ga4";
 import { ADMIN_BASE } from "@/lib/admin/paths";
-import { caseStudyDownloads } from "@/lib/admin/downloads";
+import { downloadStat } from "@/lib/admin/downloads";
+import { getContent } from "@/lib/content/content";
 import { gaId as gaIdOf } from "@/lib/tags";
 import { getVercelAnalytics, vercelToken, type VercelAnalytics } from "@/lib/admin/vercel-analytics";
 
@@ -172,7 +173,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       console.error("[admin] Vercel Analytics", e);
     }
   }
-  const downloads = await caseStudyDownloads();
+  // every case study's count: the home's, then the ones on Insights
+  const { insights } = await getContent();
+  const files = [{ slug: "case-study", name: "Fortune 10 healthcare (home and Insights)" }, ...insights.cases.items.filter((it) => it.slug !== "case-study").map((it) => ({ slug: it.slug, name: it.tag }))];
+  const downloads = await Promise.all(files.map(async (f) => ({ ...f, stat: await downloadStat(f.slug) })));
   const vercel = process.env.VERCEL_ANALYTICS_URL || (process.env.VERCEL_TEAM_SLUG && process.env.VERCEL_PROJECT_NAME ? `https://vercel.com/${process.env.VERCEL_TEAM_SLUG}/${process.env.VERCEL_PROJECT_NAME}/analytics` : "https://vercel.com/dashboard");
   return (
     <>
@@ -202,9 +206,13 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           visitor chose about cookies (src/app/download/case-study) */}
       <div className="adm-card" style={{ marginBottom: 16 }}>
         <div className="adm-card-title">Case study downloads</div>
-        <div className="adm-card-note">All time, every click on &ldquo;Download the case study&rdquo;. GA4 and Vercel also get it as the event case_study_download</div>
-        <p className="adm-title" style={{ margin: "8px 0 0" }}>{downloads ? downloads.count.toLocaleString() : "Not available"}</p>
-        {downloads?.last ? <p className="adm-note">Last one {new Date(downloads.last).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" })} (New York time)</p> : null}
+        <div className="adm-card-note">All time, every click on a case study&rsquo;s download link. GA4 and Vercel also get each one as the event case_study_download</div>
+        {downloads.map((d) => (
+          <p className="adm-note" key={d.slug} style={{ marginTop: 8 }}>
+            <strong>{d.stat ? d.stat.count.toLocaleString() : "Not available"}</strong> &middot; {d.name}
+            {d.stat?.last ? <> &middot; last {new Date(d.stat.last).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" })} (New York time)</> : null}
+          </p>
+        ))}
       </div>
       {data ? <Dashboard a={data} /> : <Setup gaId={gaId} />}
       <div className="adm-section">

@@ -98,35 +98,43 @@ const GROW = { from: 0.2, to: 0.95 };
  *  min-height, 865vh): the six steps and their longer track went on
  *  2 Dec 2026, and the beats before them take the scroll they always took */
 const span = (from: number, to: number) => ({ from, to });
-const INDIVIDUAL = span(0.03, 0.105);
-const ARRIVE = span(0.15, 0.2325);
+// 4 Dec 2026: the track grew from 865vh to 1065vh for the sprint beat
+// (STEPS), and every beat before it was scaled by 865/1065 so it takes the
+// scroll it took before
+const INDIVIDUAL = span(0.024, 0.083);
+const ARRIVE = span(0.119, 0.184);
 /** the call-out between the circles and the people (Wilfred, 16 Nov 2026):
  *  the circles and the side column go (AWAY), one statement holds the
  *  stage alone (SAY in, SAID out), then the people come where it was */
-const AWAY = span(0.27, 0.3075);
-const SAY = span(0.2925, 0.33);
-const SAID = span(0.3825, 0.4125);
+const AWAY = span(0.214, 0.244);
+const SAY = span(0.232, 0.262);
+const SAID = span(0.303, 0.327);
+/** the sprint beat (the client, notes of 4 Dec 2026): after the call-out,
+ *  before the people, the four steps from insight to sustained performance
+ *  hold the stage alone for most of a screen and a half */
+const STEPS = span(0.322, 0.35);
+const STEPS_OUT = span(0.47, 0.497);
 /** the fourth beat (6 Nov 2026): the circles cross to three people
  *  (PEOPLE), the worst case holds, and past PLAY_AT the dial plays to
  *  thriving by itself; the CTA last. The Venn never comes */
-const PEOPLE = span(0.39, 0.465);
+const PEOPLE = span(0.49, 0.549);
 /** the two anchors (3 Dec 2026): under this share of the scroll the dial
  *  rests at the start, over it at the end. The start has over a screen
  *  before it (more on the way back up, PLAY_BACK), the end most of two
  *  after, so each is read */
-const PLAY_AT = 0.62;
+const PLAY_AT = 0.673;
 /** on the way back up, the dial heads home to toxic this early, so it has
  *  landed there and holds for a screen and a half before the people go
  *  back to circles (Wilfred, 3 Dec 2026: the toxic rest was too short and
  *  the scroll up skipped past it) */
-const PLAY_BACK = 0.67;
+const PLAY_BACK = 0.713;
 /** how long the whole run takes by itself, in milliseconds; a part of the
  *  run takes its share */
 const PLAY = 3200;
 /** the ask comes in, then holds the stage alone for a screen of scroll,
  *  a section of its own (Wilfred, 17 Nov 2026). The hand-off from the
  *  dial runs most of a screen (3 Dec 2026: it was a third, and read as a cut) */
-const CTA = span(0.76, 0.88);
+const CTA = span(0.784, 0.879);
 
 /** the three people, hollow, in a row where the team circle was. One
  *  water level fills all three, held to their insides; the level is how far
@@ -316,6 +324,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       stage.style.setProperty("--p", m.current.e.toFixed(4));
       stage.style.setProperty("--a", m.current.away.toFixed(4));
       stage.style.setProperty("--k", (over(next, SAY) * (1 - over(next, SAID))).toFixed(4));
+      stage.style.setProperty("--s", (over(next, STEPS) * (1 - over(next, STEPS_OUT))).toFixed(4));
       setP(next);
       setG(m.current.g);
     };
@@ -336,6 +345,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       stage.style.removeProperty("--p");
       stage.style.removeProperty("--a");
       stage.style.removeProperty("--k");
+      stage.style.removeProperty("--s");
       stage.style.removeProperty("--c");
       stage.style.removeProperty("--fm-dx");
       stage.style.removeProperty("--fm-dy");
@@ -351,6 +361,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   // the call-out: the circles are away, and the statement is up
   const away = over(p, AWAY) > 0.5;
   const saying = over(p, SAY) > 0.5 && over(p, SAID) < 0.5;
+  const stepping = over(p, STEPS) > 0.5 && over(p, STEPS_OUT) < 0.5;
   // the circles hold their nested shape while they fade (no Venn)
   const shapes = shapesAt(0, q, g, i);
   const level = levelAt(sweep);
@@ -522,6 +533,19 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
         </div>
       </div>
 
+      {/* the sprint beat, alone on the stage after the call-out (the client, notes of 4 Dec 2026) */}
+      {words.stepsTitle ? (
+        <div className="L-fm-steps" aria-hidden={!stepping || undefined}>
+          <p className="L-fm-steps-title">{words.stepsTitle}</p>
+          {words.stepsLede ? <p className="L-fm-steps-lede">{words.stepsLede}</p> : null}
+          <ol className="L-fm-steps-list">
+            {words.steps.map((st) => (
+              <li key={st.name}><span className="L-fm-steps-name">{st.name}</span><span className="L-fm-steps-line">{st.line}</span></li>
+            ))}
+          </ol>
+          {words.stepsFoot ? <p className="L-fm-steps-foot">{words.stepsFoot}</p> : null}
+        </div>
+      ) : null}
       {/* the call-out, alone on the stage between the circles and the people */}
       {words.callout ? (
         <div className="L-fm-callout" aria-hidden={!saying || undefined}>
@@ -535,7 +559,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
           className="L-c-svg"
           viewBox={`0 0 ${FRAME.w} ${FRAME.h}`}
           role="img"
-          aria-label={saying ? "" : people ? "Three people, filling with water as the dial moves from toxic to thriving" : arrived ? "Three nested circles: enterprise, team, individual" : joined ? "Two nested circles: enterprise and individual" : "One circle: the enterprise"}
+          aria-label={saying || stepping ? "" : people ? "Three people, filling with water as the dial moves from toxic to thriving" : arrived ? "Three nested circles: enterprise, team, individual" : joined ? "Two nested circles: enterprise and individual" : "One circle: the enterprise"}
           onPointerMove={onMove}
           onPointerLeave={onLeave}
           onClick={(ev) => { const ks = hit(toFrame(ev)); setHotIfChanged(same(ks, m.current.hot) ? [] : ks); }}
@@ -600,7 +624,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
           {/* the source, set as a citation; TODO(content): the full details, from SAMUH */}
           <p className="L-fm-readout-small L-fm-cite">
             {words.source}
-            {words.reportLine ? <> <a className="inline-link" href={REPORT.page} target="_blank" rel="noopener noreferrer" tabIndex={people && !asking ? undefined : -1}><cite>{words.reportLine}</cite></a></> : null}
+            {words.reportLine ? <> <a className="inline-link" href={words.reportUrl || REPORT.page} target="_blank" rel="noopener noreferrer" tabIndex={people && !asking ? undefined : -1}><cite>{words.reportLine}</cite></a>{words.reportAfter}</> : null}
           </p>
         </div>
       </div>

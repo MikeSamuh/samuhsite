@@ -11,7 +11,7 @@ import "@/components/contact/contact.css";
 import { StartEmail } from "@/components/start/StartEmail";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ReportCard, rich, useScrollReveal } from "@/app/layout/sections";
-import { BarChart, CHART_FACTORS, CHART_RELATIONSHIPS } from "@/components/science/BarChart";
+import { BarChart, CHART_FACTORS } from "@/components/science/BarChart";
 import { ProcessFigure, StageFigure } from "@/components/process-figure/ProcessFigure";
 import type { PoseId } from "@/components/process-figure/figures";
 import { DEFAULTS, type AboutContent, type ContactContent, type GlobalContent, type ProcessContent, type SolutionsContent, type StartContent } from "@/lib/content/defaults";
@@ -42,7 +42,7 @@ export function Frame({ label, tall }: { label: string; tall?: boolean }) {
   return <div className={`ph${tall ? " ph-tall" : ""}`}>{label}</div>;
 }
 
-function PageHead({ n, kicker, title, lede, art }: { n: string; kicker: string; title: string; lede?: string; /** a drawing behind the head (The Science's sketch, Wilfred, 17 Nov 2026) */ art?: string }) {
+function PageHead({ n, kicker, title, lede, art, children }: { n: string; kicker: string; title: string; lede?: string; /** a drawing behind the head (The Science's sketch, Wilfred, 17 Nov 2026) */ art?: string; /** under the lede */ children?: React.ReactNode }) {
   return (
     <section className="L-sec L-page-head" data-n={n} data-art={art ? "" : undefined} style={art ? ({ "--head-art": `url(${art})` } as React.CSSProperties) : undefined}>
       <div className="L-wrap">
@@ -52,6 +52,7 @@ function PageHead({ n, kicker, title, lede, art }: { n: string; kicker: string; 
             <p className="eyebrow L-eyebrow">{kicker}</p>
             <h1 className="display L-page-title">{title}</h1>
             {lede ? <p className="lede">{lede}</p> : null}
+            {children}
           </div>
         </div>
       </div>
@@ -122,6 +123,10 @@ const STAGE_ART: [string, PoseId | null][] = [
  *  hold off on 18 Nov 2026. `live` is off where the figure is not shown (a
  *  phone): the stage is picked the same way there, one at a time, and
  *  carries its own art under the timeline (Wilfred, 18 Nov 2026). */
+/** of the view's height: the scroll each stage holds for at desktop width
+ *  (the track's tail in layout.css is four of these) */
+const STAGE_STEP = 0.5;
+
 function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.RefObject<HTMLElement | null>) {
   const [st, setSt] = useState({ active: 0, started: false, live: false });
   const picked = useRef<number | null>(null);
@@ -161,7 +166,18 @@ function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.R
         const want = rail.getBoundingClientRect().top - body.getBoundingClientRect().top;
         now.style.setProperty("--now-gap", `${Math.max(28, Math.round(want - natural))}px`);
       }
-      setSt((p) => (p.active === active && p.started === started && p.live ? p : { active, started, live: true }));
+      // desktop: the section holds under the nav and the scroll walks the
+      // four stages, half a view each, then lets go (the client, notes of
+      // 4 Dec 2026; it was picked on the timeline from 18 Nov)
+      const track = body.parentElement;
+      let at = active, began = started;
+      if (track && getComputedStyle(body).position === "sticky") {
+        const n = Math.max(1, root.querySelectorAll(".L-stage").length);
+        const gone = body.getBoundingClientRect().top - track.getBoundingClientRect().top;
+        at = Math.max(0, Math.min(n - 1, Math.floor(gone / (window.innerHeight * STAGE_STEP))));
+        began = gone > 4;
+      }
+      setSt((p) => (p.active === at && p.started === began && p.live ? p : { active: at, started: began, live: true }));
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     kickRef.current = kick;
@@ -175,13 +191,21 @@ function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.R
   /** a step on the timeline: its stage is shown in place. On a phone,
    *  where the scroll walks the line, the page scrolls to that stage */
   const pick = (i: number) => {
+    const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    // desktop, held: scroll to where that stage holds on the track
+    const body = listRef.current?.closest<HTMLElement>(".L-exec-pin"), rail = body?.parentElement;
+    if (body && rail && figRef.current?.offsetParent !== null && getComputedStyle(body).position === "sticky") {
+      const hold = rail.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(body).top);
+      window.scrollTo({ top: hold + (i + 0.4) * window.innerHeight * STAGE_STEP, behavior: smooth });
+      return;
+    }
     const track = listRef.current?.closest<HTMLElement>(".L-exec-stages"), pin = track?.querySelector<HTMLElement>(".L-stage-pin");
     if (track && pin && getComputedStyle(pin).position === "sticky") {
       const n = Math.max(1, track.querySelectorAll(".L-stage").length);
       const top = parseFloat(getComputedStyle(pin).top) || 0;
       const run = track.offsetHeight - pin.offsetHeight;
       const y = window.scrollY + track.getBoundingClientRect().top - top + run * ((i + 0.5) / n);
-      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      window.scrollTo({ top: y, behavior: smooth });
       return;
     }
     picked.current = i;
@@ -258,7 +282,8 @@ function Stages({ figures, c, tag, listRef, figRef, stage }: { figures?: boolean
 /** Contact, with the form's dropdown opened on what the button was under
  *  (Wilfred, 17 Nov 2026). The keys are the form's interests in the content layer. */
 const talkAbout = (key: "executive-sprints" | "self-guided" | "supported" | "orgq" | "workshops") => `${ROUTES.contact}?interest=${key}`;
-const TIER_KEYS = ["supported", "self-guided"] as const;
+/** the delivery options, in order: Guided, Supported, Self-guided */
+const TIER_KEYS = ["executive-sprints", "supported", "self-guided"] as const;
 
 /** The active stage's line and verb, under the section's title (Wilfred,
  *  17 Nov 2026): a copy for the eye, where the stages swap in place. The
@@ -275,6 +300,43 @@ function StageHeadLabel({ c, active, button }: { c: SolutionsContent["stages"]; 
       {button ? <Link className="btn L-stage-cta" href={talkAbout("executive-sprints")}>{button}</Link> : null}
     </span>
   );
+}
+
+/** A tabbed block the scroll walks (the client, notes of 4 Dec 2026: the
+ *  delivery options change as the page scrolls, not on a click). The block
+ *  holds under the nav while a stretch of scroll per option goes by, the
+ *  option in view following it; a tab scrolls to its stretch. Where the
+ *  hold is off (a short screen) the tabs pick as before. */
+function useScrollPick(ref: React.RefObject<HTMLDivElement | null>, n: number, onIndex: (i: number) => void) {
+  useEffect(() => {
+    const track = ref.current, pin = track?.firstElementChild as HTMLElement | null;
+    if (!track || !pin) return;
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      if (getComputedStyle(pin).position !== "sticky") return;
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const run = track.offsetHeight - pin.offsetHeight;
+      const p = run > 0 ? Math.min(1, Math.max(0, (top - track.getBoundingClientRect().top) / run)) : 0;
+      onIndex(Math.min(n - 1, Math.floor(p * n)));
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    kick();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", kick); window.removeEventListener("resize", kick); };
+  }, [ref, n, onIndex]);
+  return (i: number) => {
+    const track = ref.current, pin = track?.firstElementChild as HTMLElement | null;
+    if (track && pin && getComputedStyle(pin).position === "sticky") {
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const run = track.offsetHeight - pin.offsetHeight;
+      const y = window.scrollY + track.getBoundingClientRect().top - top + run * ((i + 0.5) / n);
+      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
+    onIndex(i);
+  };
 }
 
 /** A row of tabs over one panel at a time (Wilfred, 16 Nov 2026): the two
@@ -313,6 +375,8 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
   const TIERS = c.tiers.items;
   const ASSESS = c.assess.items;
   const [tier, setTier] = useState(0);
+  const tiersRef = useRef<HTMLDivElement>(null);
+  const pickTier = useScrollPick(tiersRef, TIERS.length, setTier);
   const [measure, setMeasure] = useState(0);
   const stagesRef = useRef<HTMLDivElement>(null);
   const figRef = useRef<HTMLSpanElement>(null);
@@ -336,20 +400,31 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
   const pickMeasure = (i: number) => setMeasure(i);
   return (
     <>
-      <PageHead n="01" kicker={c.head.kicker} title={c.head.title} lede={c.head.lede} art="/solutions-hero-sketch.png" />
+      <PageHead n="01" kicker={c.head.kicker} title={c.head.title} lede={c.head.lede} art="/solutions-hero-sketch.png">
+        {/* the LeadQ ask (the client, notes of 4 Dec 2026). Every ask lands on Let's talk for now, LeadQ picked */}
+        {c.head.cta ? (
+          <div className="L-head-ask">
+            {c.head.ctaLine ? <p className="L-mid">{c.head.ctaLine}</p> : null}
+            <Link className="btn" href={`${ROUTES.contact}?interest=leadq`}>{c.head.cta} <span className="arrow">&rarr;</span></Link>
+          </div>
+        ) : null}
+      </PageHead>
       {/* the main offering leads (Wilfred, 11 Nov 2026), set as the stages
           under it are: the head beside, the words in the column. A sales
           conversation: no checkout, no price, and no button, the nav has it */}
-      <Sec n="02" kicker={<span className="L-kick-swap" key={stage.started ? "p" : "o"}>{stage.started && c.exec.processTag ? c.exec.processTag : c.exec.tag}</span>} title={c.exec.name} id="sprints" cls="L-sec-still" extra={<StageHeadLabel c={c.stages} active={stage.active} button={c.exec.button} />}>
+      <Sec n="02" kicker={<span className="L-kick-swap" key={stage.started ? "p" : "o"}>{stage.started && c.exec.processTag ? c.exec.processTag : c.exec.tag}</span>} title={c.exec.name} id="sprints" extra={<StageHeadLabel c={c.stages} active={stage.active} button={c.exec.button} />}>
         {/* no longer pinned: the reader scrolls on and picks a stage on the timeline (Wilfred, 18 Nov 2026) */}
+        {/* who it is for, what you get and what it includes, above the held
+            part: only the stages hold while the scroll walks them (7 Dec 2026) */}
+        <div className="L-exec-copy" id="executive-sprints">
+          <dl className="L-exec-meta">
+            <div><dt>{c.assess.rowWho}</dt><dd>{c.exec.who}</dd></div>
+            <div><dt>{c.assess.rowGet}</dt><dd>{c.exec.get}</dd></div>
+            {c.exec.includes ? <div><dt>{c.exec.includesLabel}</dt><dd>{c.exec.includes}</dd></div> : null}
+          </dl>
+        </div>
         <div className="L-exec-track">
           <div className="L-exec-pin">
-            <div className="L-exec-copy" id="executive-sprints">
-              <dl className="L-exec-meta">
-                <div><dt>{c.tiers.rowWho}</dt><dd>{c.exec.who}</dd></div>
-                <div><dt>{c.tiers.rowGet}</dt><dd>{c.exec.get}</dd></div>
-              </dl>
-            </div>
             <Stages figures={figures} c={c.stages} tag={c.exec.processTag} listRef={stagesRef} figRef={figRef} stage={stage} />
           </div>
         </div>
@@ -375,16 +450,17 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
           </div>
         ) : null}
       </Sec>
-      <Sec n="02" kicker={c.tiers.kicker} title={c.tiers.title} id="platform" cls="L-sec-still" extra={<>
+      <Sec n="02" kicker={c.tiers.kicker} title={c.tiers.title} id="platform" cls="L-sec-pick" extra={<>
         {c.tiers.note ? <p className="L-sub L-head-note">{c.tiers.note}</p> : null}
         {/* the open tier's button, under the head where the columns sit side by side (Wilfred, 18 Nov 2026) */}
         {c.tiers.button && TIER_KEYS[tier] ? <Link className="btn L-tier-cta-head" href={talkAbout(TIER_KEYS[tier])}>{c.tiers.button}</Link> : null}
       </>}>
-        <div className="L-tabbed">
-        <Tabs base="tier" label={c.tiers.title} items={TIERS} active={tier} onPick={setTier} />
+        <div className="L-scrollpick" ref={tiersRef} style={{ "--n": TIERS.length } as React.CSSProperties}>
+        <div className="L-tabbed L-scrollpick-pin">
+        <Tabs base="tier" label={c.tiers.kicker} items={TIERS} active={tier} onPick={pickTier} />
         {TIERS.map((t, i) => (
           <div className="L-panel" role="tabpanel" id={`tier-panel-${i}`} aria-labelledby={`tier-tab-${i}`} hidden={i !== tier} key={t.name}>
-            <p className="L-panel-what">{t.what}</p>
+            {t.what ? <p className="L-panel-what">{t.what}</p> : null}
             <dl className="L-rows">
               <div><dt>{c.tiers.rowWho}</dt><dd>{t.who}</dd></div>
               <div><dt>{c.tiers.rowGet}</dt><dd>{t.get}</dd></div>
@@ -395,6 +471,7 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
             {c.tiers.button && TIER_KEYS[i] ? <Link className="btn L-tier-cta" href={talkAbout(TIER_KEYS[i])}>{c.tiers.button}</Link> : null}
           </div>
         ))}
+        </div>
         </div>
       </Sec>
       <Sec n="03" kicker={c.assess.kicker} title={c.assess.title} id="assess" cls="L-sec-still" extra={<>
@@ -449,7 +526,25 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
  *  still "process", the route is /science): the science alone, then
  *  the ask. The path of three sprints is off the page. The four stages of
  *  a sprint are on Solutions (Stages). */
-function Process({ c = DEFAULTS.process, g = DEFAULTS.global }: { c?: ProcessContent; g?: GlobalContent }) {
+/** The sprint's four stages as one line across the page: a dot and the
+ *  stage on each step, its when over its name, its line under. The Science
+ *  shows it (the client, notes of 4 Dec 2026); the words are Solutions'
+ *  stages, so they are edited in one place. */
+function SprintFlow({ items }: { items: { verb: string; when: string; body: string }[] }) {
+  return (
+    <ol className="L-flow">
+      {items.map((st) => (
+        <li className="L-flow-step" key={st.verb}>
+          {st.when ? <span className="eyebrow L-eyebrow L-flow-when">{st.when}</span> : null}
+          <span className="L-flow-name">{st.verb}</span>
+          <span className="L-flow-line">{st.body}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Process({ c = DEFAULTS.process, g = DEFAULTS.global, stages = DEFAULTS.solutions.stages }: { c?: ProcessContent; g?: GlobalContent; /** the sprint's stages, from Solutions */ stages?: SolutionsContent["stages"] }) {
   const { figures } = g;
   return (
     <>
@@ -483,7 +578,7 @@ function Process({ c = DEFAULTS.process, g = DEFAULTS.global }: { c?: ProcessCon
         {c.env.p2 ? <p className="L-mid">{c.env.p2}</p> : null}
         <div className="L-charts">
           <BarChart n={figures.one} title={c.env.chart1Title} note={c.env.chart1Note} chart={CHART_FACTORS} />
-          <BarChart n={figures.two} title={c.env.chart2Title} note={c.env.chart2Note} chart={CHART_RELATIONSHIPS} />
+          {/* Figure 2 is off until the client sends its replacement graphs (notes of 4 Dec 2026) */}
           <p className="L-cap L-chart-source">{c.env.source}</p>
         </div>
         {/* no tag on the card here: the section's eyebrow already says
@@ -494,7 +589,15 @@ function Process({ c = DEFAULTS.process, g = DEFAULTS.global }: { c?: ProcessCon
           <Link className="btn btn-secondary" href={ROUTES.solutions}>{c.science.ctaSecondary}</Link>
         </div>
       </Sec>
-      <Faq n="05" c={c.faq} reveal />
+      {/* the sprint, with the client's line over it (notes of 4 Dec 2026) */}
+      <Sec n="05" kicker={c.sprint.kicker} title={c.sprint.title} id="sprint" cls="L-sci" reveal>
+        {c.sprint.lede ? <p className="L-mid">{c.sprint.lede}</p> : null}
+        <SprintFlow items={stages.items} />
+        <div className="cta-row">
+          <Link className="btn btn-secondary" href={`${ROUTES.solutions}#sprints`}>{c.science.ctaSecondary}</Link>
+        </div>
+      </Sec>
+      <Faq n="06" c={c.faq} reveal />
     </>
   );
 }
@@ -634,7 +737,7 @@ function Contact({ c = DEFAULTS.contact, s = DEFAULTS.start }: { c?: ContactCont
 export function Page({ id, figures, content }: { id: PageId; figures?: boolean; /** the admin's words; the defaults without them */ content?: PageCopy }) {
   switch (id) {
     case "solutions": return <Solutions figures={figures} c={content?.solutions} s={content?.start} />;
-    case "process": return <Process c={content?.process} g={content?.global} />;
+    case "process": return <Process c={content?.process} g={content?.global} stages={content?.solutions?.stages} />;
     case "insights": return <Insights />;
     case "about": return <About c={content?.about} />;
     case "contact": return <Contact c={content?.contact} s={content?.start} />;

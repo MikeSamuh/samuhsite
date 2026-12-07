@@ -29,7 +29,10 @@ import type { HomeContent } from "@/lib/content/defaults";
 // but whose turn it is.
 
 type Kind = "squiggle" | "octagon" | "circle";
-const KINDS: Kind[] = ["squiggle", "octagon", "circle"];
+/** all three take the wavy rim (the client, notes of 4 Dec 2026: "we like
+ *  this shape, the others are less interesting"); the octagon and the
+ *  circle stay defined for the merge into one */
+const KINDS: Kind[] = ["squiggle", "squiggle", "squiggle"];
 
 /** the outline's radius in its 100-unit box, and how many points draw it */
 const R = 47;
