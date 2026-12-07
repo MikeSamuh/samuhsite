@@ -69,8 +69,19 @@
 
 .ins-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .ins-card { padding: 0; display: grid; }
+/* the cards in a row share their rows (Wilfred, 7 Dec 2026): the picture,
+   the tag, the title, the line and the date each start level across the
+   row, whatever the length of the title beside them */
+@supports (grid-template-rows: subgrid) {
+  .ins-feed .ins-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .ins-feed .ins-card-link { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; }
+}
+/* a column from the top: tag, title and line start level across a row of
+   cards, and the date sits at the foot (Wilfred, 7 Dec 2026: a stretched
+   grid spread the spare height between the rows, so they did not line up) */
 .ins-card-link {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   padding: 0 22px 26px;
   color: inherit;
@@ -270,3 +281,19 @@ ol.ins-list { list-style: decimal; }
 .ins-rich blockquote { margin: 0; padding: 4px 0 4px 20px; border-left: var(--rule-fat) solid var(--accent); color: var(--muted); font-style: italic; }
 .ins-rich img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); border: var(--rule-thin) solid var(--border); }
 .ins-rich hr { border: 0; border-top: var(--rule-thin) solid var(--border); margin: 8px 0; }
+
+/* the filters under the feed's title, in the left column at desktop width
+   (Wilfred, 7 Dec 2026: off the top of the cards): a list of words, the
+   one picked in the accent with a dot before it. A phone keeps the chips
+   in a row over the cards */
+.ins-feed-sec .L-head .ins-filters { order: 5; margin: calc(28px * var(--space, 1)) 0 0; }
+@container page (min-width: 901px) {
+  .ins-feed-sec .L-head .ins-filters { gap: 22px; }
+  .ins-feed-sec .L-head .ins-filter-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ins-feed-sec .L-head .ins-filter-h { margin: 0 0 6px; }
+  .ins-feed-sec .L-head .ins-chip { position: relative; padding: 4px 0 4px 16px; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; text-align: left; }
+  .ins-feed-sec .L-head .ins-chip::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: transparent; transition: background var(--dur) var(--ease); }
+  .ins-feed-sec .L-head .ins-chip:hover { color: var(--text); }
+  .ins-feed-sec .L-head .ins-chip[aria-pressed="true"] { color: var(--accent); background: none; }
+  .ins-feed-sec .L-head .ins-chip[aria-pressed="true"]::before { background: var(--accent); }
+}

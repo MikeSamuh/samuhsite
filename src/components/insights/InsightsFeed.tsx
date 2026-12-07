@@ -13,7 +13,7 @@ const KINDS: { id: PostType | "all"; word: "all" | "video" | "articles" }[] = [
 
 /** The feed with its two filters: kind, and topic hub. Both are buttons,
  *  not links, so the page stays one URL and the back button stays sane. */
-export function InsightsFeed({ posts, feed, post }: { posts: CardData[]; /** the filter words and the card words, from the admin */ feed: InsightsContent["feed"]; post: InsightsContent["post"] }) {
+export function InsightsFeed({ posts, feed, post, head }: { posts: CardData[]; /** the filter words and the card words, from the admin */ feed: InsightsContent["feed"]; post: InsightsContent["post"]; /** the section's eyebrow and title: the filters sit under them, in the left column at desktop width (Wilfred, 7 Dec 2026) */ head: React.ReactNode }) {
   const [kind, setKind] = useState<PostType | "all">("all");
   // the nav's Insights list lands here: #articles and #videos open the feed
   // on that kind (the client, 4 Dec 2026)
@@ -31,6 +31,9 @@ export function InsightsFeed({ posts, feed, post }: { posts: CardData[]; /** the
   const shown = posts.filter((p) => (kind === "all" || p.type === kind) && (!topic || p.tags.includes(topic)));
   return (
     <>
+      <div className="L-head">
+        <div>
+          {head}
       <div className="ins-filters" role="group" aria-label="Filter the feed">
         <div className="ins-filter-row">
           {KINDS.map((k) => (
@@ -44,11 +47,15 @@ export function InsightsFeed({ posts, feed, post }: { posts: CardData[]; /** the
           ))}
         </div>
       </div>
-      <p className="L-cap ins-count" aria-live="polite">{shown.length} of {posts.length}</p>
-      <div className="ins-feed">
-        {shown.map((p, i) => <InsightCard key={p.slug} post={p} priority={i < 3} words={post} />)}
+        </div>
       </div>
-      {shown.length === 0 ? <p className="L-mid">{feed.empty}</p> : null}
+      <div className="ins-feed-body">
+        <p className="L-cap ins-count" aria-live="polite">{shown.length} of {posts.length}</p>
+        <div className="ins-feed">
+          {shown.map((p, i) => <InsightCard key={p.slug} post={p} priority={i < 3} words={post} />)}
+        </div>
+        {shown.length === 0 ? <p className="L-mid">{feed.empty}</p> : null}
+      </div>
     </>
   );
 }

@@ -64,15 +64,17 @@ export default async function InsightsPage() {
 
       <section className="L-sec L-sec-h ins-feed-sec" id="feed" aria-labelledby="feed-title">
         <div className="L-wrap">
-          <div className="L-head">
-            <div>
+          <InsightsFeed
+            posts={feed}
+            feed={insights.feed}
+            post={insights.post}
+            head={<>
               <p className="eyebrow L-eyebrow">{insights.feed.eyebrow}</p>
               <h2 className="sec" id="feed-title">{insights.feed.title}</h2>
               {/* the nav's Articles and Videos land on the feed */}
               <span id="articles" aria-hidden className="ins-anchor" /><span id="videos" aria-hidden className="ins-anchor" />
-            </div>
-          </div>
-          <InsightsFeed posts={feed} feed={insights.feed} post={insights.post} />
+            </>}
+          />
         </div>
       </section>
     </>

@@ -2484,3 +2484,26 @@
 @media (prefers-reduced-motion: reduce) { .ins-case-art img { transition: none; } .ins-case:hover .ins-case-art img { transform: none; } }
 /* the sprint's copy now sits above its held stages (7 Dec 2026) */
 .L-exec-copy + .L-exec-track { margin-top: calc(40px * var(--space, 1)); }
+
+/* the hand-off to the ask in two halves at every width (Wilfred, 7 Dec
+   2026: on desktop the dial and the figures were still fading out under
+   the ask): the head, the dial and the figures go in the first half of
+   the ask's scroll, the question and its button come in the second */
+.L-s-circles[data-v="morph"] .L-fm-head { opacity: calc(var(--h, var(--g, 0)) * (1 - var(--a, 0) * (1 - clamp(0, (var(--p, 0) - 0.3) / 0.3, 1))) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
+.L-s-circles[data-v="morph"] .L-fm-side .L-fm-meter.L-fm-in { opacity: calc(clamp(0, (var(--p, 0) - 0.5) / 0.2, 1) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
+.L-s-circles[data-v="morph"] .L-fm-readouts.L-fm-in { opacity: calc(clamp(0, (var(--p, 0) - 0.25) / 0.5, 1) * clamp(0, 1 - var(--c, 0) * 2, 1)); }
+.L-s-circles[data-v="morph"] .L-fm-cta { opacity: clamp(0, var(--c, 0) * 2 - 1, 1); }
+
+/* the sprint beat answers the pointer on desktop (Wilfred, 7 Dec 2026):
+   while it holds the stage it takes the pointer, and the step under it
+   lights, its dot, its name in the accent and its line in the text colour */
+.L-fm-steps:not([aria-hidden]) { pointer-events: auto; z-index: 3; }
+@media (hover: hover) and (pointer: fine) {
+  .L-fm-steps-list li { cursor: default; }
+  .L-fm-steps-list li::before { transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .L-fm-steps-name, .L-fm-steps-line { transition: color var(--dur) var(--ease); }
+  .L-fm-steps-list li:hover::before { transform: scale(1.35); background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .L-fm-steps-list li:hover .L-fm-steps-name { color: var(--accent); }
+  .L-fm-steps-list li:hover .L-fm-steps-line { color: var(--text); }
+}
+@media (prefers-reduced-motion: reduce) { .L-fm-steps-list li:hover::before { transform: none; } }

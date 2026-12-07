@@ -115,22 +115,16 @@ const SAID = span(0.303, 0.327);
 const STEPS = span(0.322, 0.35);
 const STEPS_OUT = span(0.47, 0.497);
 /** the fourth beat (6 Nov 2026): the circles cross to three people
- *  (PEOPLE), the worst case holds, and past PLAY_AT the dial plays to
- *  thriving by itself; the CTA last. The Venn never comes */
+ *  (PEOPLE), the worst case holds, and the scroll sweeps the dial to
+ *  thriving (SWEEP); the CTA last. The Venn never comes */
 const PEOPLE = span(0.49, 0.549);
-/** the two anchors (3 Dec 2026): under this share of the scroll the dial
- *  rests at the start, over it at the end. The start has over a screen
- *  before it (more on the way back up, PLAY_BACK), the end most of two
- *  after, so each is read */
-const PLAY_AT = 0.673;
-/** on the way back up, the dial heads home to toxic this early, so it has
- *  landed there and holds for a screen and a half before the people go
- *  back to circles (Wilfred, 3 Dec 2026: the toxic rest was too short and
- *  the scroll up skipped past it) */
-const PLAY_BACK = 0.713;
-/** how long the whole run takes by itself, in milliseconds; a part of the
- *  run takes its share */
-const PLAY = 3200;
+/** the dial follows the scroll (Wilfred, 7 Dec 2026: the run on a clock
+ *  got ahead of or behind the reader, overlapped the ask and read as stuck
+ *  on a phone). It rests on toxic for half a screen after the people come,
+ *  sweeps to thriving across about a screen and a quarter of scroll, eased
+ *  at both ends, and rests there for half a screen before the ask. Back up,
+ *  it runs back the same way */
+const SWEEP = span(0.6, 0.73);
 /** the ask comes in, then holds the stage alone for a screen of scroll,
  *  a section of its own (Wilfred, 17 Nov 2026). The hand-off from the
  *  dial runs most of a screen (3 Dec 2026: it was a third, and read as a cut) */
@@ -272,7 +266,6 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
     const stage = el.closest<HTMLElement>(".L-wrap");
     if (!track || !stage) return;
     let raf = 0;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const gl = glide.current;
     const read = () => {
       raf = 0;
@@ -290,26 +283,13 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       m.current.q = over(next, ARRIVE);
       m.current.e = over(next, PEOPLE);
       m.current.away = over(next, AWAY);
-      // the dial has two rests and plays between them by itself: the
-      // scroll picks the rest, the clock does the run, eased at both ends.
-      // A turn back mid-run starts from where it is. Reduced motion goes
-      // straight to the rest
-      const to = gl.to === 1 ? (next >= PLAY_BACK ? 1 : 0) : (next >= PLAY_AT ? 1 : 0);
-      const step = (now: number) => {
-        if (!gl.t0) gl.t0 = now;
-        const u = gl.span > 0 ? clamp((now - gl.t0) / gl.span) : 1;
-        gl.at = lerp(gl.from, gl.to, ease(u));
-        m.current.level = levelAt(gl.at);
-        setSweep(gl.at);
-        gl.raf = u < 1 ? requestAnimationFrame(step) : 0;
-      };
-      if (to !== gl.to) {
-        gl.to = to;
-        gl.from = gl.at;
-        gl.t0 = 0;
-        gl.span = PLAY * Math.abs(gl.to - gl.at);
-        if (still) { gl.at = to; m.current.level = levelAt(to); setSweep(to); }
-        else if (!gl.raf) gl.raf = requestAnimationFrame(step);
+      // the dial is the scroll's: toxic at rest, the sweep eased at both
+      // ends, thriving at rest (7 Dec 2026). Only a real move re-renders
+      const at = ease(over(next, SWEEP));
+      if (Math.abs(at - gl.at) > 0.0005 || (at !== gl.at && (at === 0 || at === 1))) {
+        gl.at = at;
+        m.current.level = levelAt(at);
+        setSweep(at);
       }
       stage.style.setProperty("--h", over(enter, HEAD).toFixed(4));
       stage.style.setProperty("--c", over(next, CTA).toFixed(4));
