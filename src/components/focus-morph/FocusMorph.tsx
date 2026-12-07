@@ -305,6 +305,12 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       stage.style.setProperty("--a", m.current.away.toFixed(4));
       stage.style.setProperty("--k", (over(next, SAY) * (1 - over(next, SAID))).toFixed(4));
       stage.style.setProperty("--s", (over(next, STEPS) * (1 - over(next, STEPS_OUT))).toFixed(4));
+      // the same values on the drawing itself: Safari on an iPhone can miss a
+      // change to a value an svg only inherits from the page around it, and
+      // leave a circle drawn where it was (Tara, 7 Dec 2026). Set here, the
+      // drawing is restyled with every frame of the scroll
+      const svgEl = svgRef.current;
+      if (svgEl) for (const k of ["--g", "--i", "--q", "--p", "--a", "--c"]) svgEl.style.setProperty(k, stage.style.getPropertyValue(k));
       setP(next);
       setG(m.current.g);
     };
@@ -329,6 +335,8 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
       stage.style.removeProperty("--c");
       stage.style.removeProperty("--fm-dx");
       stage.style.removeProperty("--fm-dy");
+      const svgEl = svgRef.current;
+      if (svgEl) for (const k of ["--g", "--i", "--q", "--p", "--a", "--c"]) svgEl.style.removeProperty(k);
     };
   }, []);
 
