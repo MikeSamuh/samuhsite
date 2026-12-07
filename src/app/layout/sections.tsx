@@ -910,25 +910,25 @@ export const QUOTES = DEFAULTS.global.testimonials.items.map((i) => ({ q: i.quot
 /** the admin's testimonials in the carousel's shape */
 export const quotesOf = (g: GlobalContent) => g.testimonials.items.map((i) => ({ q: i.quote, who: i.who, role: i.role, photo: i.photo ?? "" }));
 
-/** how long a quote holds before the next: a beat to land, then its
- *  words at a reading pace, so a short one moves on and a long one can be
- *  finished (the client, 3 Dec 2026). Milliseconds */
-const HOLD = { base: 1200, word: 200, min: 5000, max: 20000 };
-const holdFor = (q: string) => Math.max(HOLD.min, Math.min(HOLD.max, HOLD.base + q.trim().split(/\s+/).length * HOLD.word));
+/** how long a quote holds before the next (Wilfred, 7 Dec 2026). Milliseconds */
+const HOLD = 2500;
 
 /**
  * One bold italic quote at a time in the middle, and the edge of the one
  * before and the one after faded at either side, so it is plain there are
- * more (the client, 3 Dec 2026; the marks in the margin went the same
- * day). Each holds for as long as it takes to read. The quote block keeps
- * one height from slide to slide.
+ * more (the client, 3 Dec 2026). Every quote is in the stage at once, one
+ * on top of the other, and only the current one shows, so the stage is as
+ * tall as the longest and the page never moves between slides (Wilfred,
+ * 7 Dec 2026). It moves on every HOLD; under it, centred, the previous
+ * arrow, pause or play, and the next arrow. A pointer over it, or keyboard
+ * focus in it, holds it too. Reduced motion starts it paused.
  */
 export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [hover, setHover] = useState(false);
   const n = quotes.length;
   const go = (d: number) => setI((x) => (x + d + n) % n);
-  const cur = quotes[i % Math.max(1, n)];
   // a swipe on touch moves one slide, arrows stay for everyone
   const touch = useRef<number | null>(null);
   const onTouchStart = (e: TouchEvent) => { touch.current = e.touches[0].clientX; };
@@ -938,13 +938,15 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
     touch.current = null;
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
   };
-  const words = cur?.q ?? "";
   useEffect(() => {
-    if (paused || n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setTimeout(() => setI((x) => (x + 1) % n), holdFor(words));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+  useEffect(() => {
+    if (!playing || hover || n < 2) return;
+    const t = window.setTimeout(() => setI((x) => (x + 1) % n), HOLD);
     return () => window.clearTimeout(t);
-  }, [paused, n, i, words]);
-  if (!cur) return null;
+  }, [playing, hover, n, i]);
+  if (!n) return null;
   const side = (d: number) => {
     const q = quotes[(i + d + n) % n];
     return n > 2 ? (
@@ -954,24 +956,40 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
     ) : <span aria-hidden="true" />;
   };
   return (
-    <div className="L-car2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      {side(-1)}
-      <figure className="L-car2-slide" key={i}>
-        <blockquote>&ldquo;{cur.q}&rdquo;</blockquote>
-        <figcaption>
-          <span className="L-car-who">{cur.who}</span>
-          {cur.role ? <span className="L-cap">{cur.role}</span> : null}
-        </figcaption>
-        <div className="L-car2-nav">
-          <button className="L-car-arrow" onClick={() => go(-1)} aria-label="Previous testimonial">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
-          <button className="L-car-arrow" onClick={() => go(1)} aria-label="Next testimonial">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
+    <div className="L-car2-wrap" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHover(false); }}>
+      <div className="L-car2" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        {side(-1)}
+        <div className="L-car2-stage" aria-live={playing ? "off" : "polite"}>
+          {quotes.map((q, k) => (
+            <figure className="L-car2-slide" key={k} data-on={k === i || undefined} aria-hidden={k !== i || undefined}>
+              <blockquote>&ldquo;{q.q}&rdquo;</blockquote>
+              <figcaption>
+                {q.photo ? <Image className="L-car-photo" src={q.photo} alt="" width={160} height={160} sizes="64px" /> : null}
+                <span className="L-car-by">
+                  <span className="L-car-who">{q.who}</span>
+                  {q.role ? <span className="L-cap">{q.role}</span> : null}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
-      </figure>
-      {side(1)}
+        {side(1)}
+      </div>
+      <div className="L-car2-nav">
+        <button className="L-car-arrow" onClick={() => go(-1)} aria-label="Previous testimonial">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button className="L-car-arrow L-car-play" onClick={() => setPlaying((v) => !v)} aria-label={playing ? "Pause the testimonials" : "Play the testimonials"} aria-pressed={!playing}>
+          {playing ? (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>
+          )}
+        </button>
+        <button className="L-car-arrow" onClick={() => go(1)} aria-label="Next testimonial">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
     </div>
   );
 }
