@@ -2395,6 +2395,8 @@
 .L-workshops-body { color: var(--text); font-size: 17px; }
 .L-page .L-sec-h > .L-wrap > .btn { justify-self: start; }
 .L-workshops-body { margin-bottom: calc(16px * var(--space, 1)); }
+/* on a phone the workshops button runs the full width with its words centred, as the options' and assessments' do (Wilfred, 9 Dec 2026) */
+@container page (max-width: 900px) { .btn.L-workshops-cta { display: flex; width: 100%; justify-content: center; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .L-panel { animation: none; } .L-tab { transition: none; } }
 /* the eyebrow's words change as the stages come up: the new ones fade in */
 .L-kick-swap { display: inline-block; animation: L-stage-in calc(var(--dur) * 1.5) var(--ease) both; }

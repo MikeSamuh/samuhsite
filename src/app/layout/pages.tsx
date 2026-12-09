@@ -520,7 +520,7 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
             <div key={f.name}><dt>{f.name}</dt><dd>{f.line}</dd></div>
           ))}
         </dl>
-        {c.workshops.button ? <Link className="btn" href={talkAbout("workshops")}>{c.workshops.button}</Link> : null}
+        {c.workshops.button ? <Link className="btn L-workshops-cta" href={talkAbout("workshops")}>{c.workshops.button}</Link> : null}
       </Sec>
       <Faq n="05" c={c.faq} />
     </>
