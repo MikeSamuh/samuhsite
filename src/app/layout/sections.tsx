@@ -964,15 +964,17 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
         {side(-1)}
         <div className="L-car2-stage" aria-live={playing ? "off" : "polite"}>
           {quotes.map((q, k) => (
-            <figure className="L-car2-slide" key={k} data-on={k === i || undefined} aria-hidden={k !== i || undefined}>
-              <blockquote>&ldquo;{q.q}&rdquo;</blockquote>
-              <figcaption>
-                {q.photo ? <Image className="L-car-photo" src={q.photo} alt="" width={240} height={240} sizes="120px" /> : null}
-                <span className="L-car-by">
+            <figure className="L-car2-slide" key={k} data-on={k === i || undefined} data-photo={q.photo ? "" : undefined} aria-hidden={k !== i || undefined}>
+              {/* the photo on the left, the quote and who said it beside it,
+                  both starting on one line (Wilfred, 9 Dec 2026) */}
+              {q.photo ? <Image className="L-car-photo" src={q.photo} alt="" width={440} height={440} sizes="(max-width: 700px) 120px, 220px" /> : null}
+              <div className="L-car-text">
+                <blockquote>&ldquo;{q.q}&rdquo;</blockquote>
+                <figcaption className="L-car-by">
                   <span className="L-car-who">{q.who}</span>
                   {q.role ? <span className="L-cap">{q.role}</span> : null}
-                </span>
-              </figcaption>
+                </figcaption>
+              </div>
             </figure>
           ))}
         </div>

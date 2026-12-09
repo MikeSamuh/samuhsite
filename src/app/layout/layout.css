@@ -940,7 +940,8 @@
    neighbours faded at either side, a fixed height so the page does not
    jump between slides */
 .L-car2 {
-  --car-w: min(100% - 2 * var(--car-peek), 780px);
+  /* wide enough for the photo beside the quote (9 Dec 2026; 780px before) */
+  --car-w: min(100% - 2 * var(--car-peek), 1040px);
   --car-peek: clamp(34px, 9cqw, 150px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--car-w) minmax(0, 1fr);
@@ -950,7 +951,7 @@
 }
 /* a neighbour: a whole quote at the slide's width, hung off the edge so
    only its near side shows, dim and fading out */
-.L-car2-side { width: min(780px, 80cqw); cursor: pointer; opacity: 0.3; transition: opacity var(--dur) var(--ease); animation: L-drop calc(var(--dur) * 1.2) var(--ease) backwards; }
+.L-car2-side { width: min(1040px, 80cqw); cursor: pointer; opacity: 0.3; transition: opacity var(--dur) var(--ease); animation: L-drop calc(var(--dur) * 1.2) var(--ease) backwards; }
 .L-car2-side:hover { opacity: 0.5; }
 .L-car2-side p { margin: 0; font-family: var(--font-display); font-weight: 700; font-style: italic; letter-spacing: var(--display-tracking); font-size: clamp(20px, 2.3cqw, 30px); line-height: 1.3; color: var(--muted); max-height: 9em; overflow: hidden; }
 .L-car2-side-prev { justify-self: end; -webkit-mask-image: linear-gradient(to left, black, transparent var(--car-peek)); mask-image: linear-gradient(to left, black, transparent var(--car-peek)); }
@@ -979,12 +980,19 @@
   line-height: 1.3;
   max-width: 30ch;
 }
-.L-car2-slide figcaption { display: flex; align-items: center; gap: 16px; }
+/* the photo in its own column on the left, the quote and its caption in a
+   column beside it, the caption's left edge on the quote's (Wilfred, 9 Dec 2026) */
+.L-car2-slide[data-photo] { grid-template-columns: 220px minmax(0, 1fr); column-gap: clamp(24px, 3cqw, 44px); align-items: start; }
+.L-car-text { display: grid; align-content: start; gap: 22px; }
 .L-car-by { display: grid; gap: 4px; }
 /* the photo from the engagement the quote comes from (Rahul, 5 Dec 2026) */
-/* large enough to read what is going on in the room (Calina, 9 Dec 2026) */
-.L-car-photo { width: 120px; height: 120px; flex: none; border-radius: 50%; object-fit: cover; }
-@container page (max-width: 700px) { .L-car-photo { width: 88px; height: 88px; } }
+/* large enough to read what is going on in the room (Calina and Wilfred, 9 Dec 2026) */
+.L-car-photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; }
+/* a phone: the photo over the quote, smaller, the text under it on its left edge */
+@container page (max-width: 700px) {
+  .L-car2-slide[data-photo] { grid-template-columns: 1fr; row-gap: 18px; }
+  .L-car-photo { width: 96px; height: 96px; }
+}
 .L-car-who { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 18px; }
 /* the controls under the stage, centred: previous, pause or play, next */
 .L-car2-nav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: calc(24px * var(--space, 1)); }
