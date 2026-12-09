@@ -220,7 +220,7 @@ function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.R
  *  is under the section's title (StageHeadFigure) and the stages come in
  *  one at a time beside it; narrower, each stage carries its own figure.
  *  `how` is still the nav's anchor. */
-function Stages({ figures, c, tag, listRef, figRef, stage }: { figures?: boolean; /** over the timeline where the section's eyebrow does not say it (a phone) */ tag?: string; c: SolutionsContent["stages"]; listRef: React.RefObject<HTMLDivElement | null>; figRef: React.RefObject<HTMLSpanElement | null>; stage: { active: number; started: boolean; live: boolean; pick: (i: number) => void } }) {
+function Stages({ figures, c, tag, listRef, figRef, stage, button }: { /** the sprint's button, at the foot of the held part on a phone */ button?: string; figures?: boolean; /** over the timeline where the section's eyebrow does not say it (a phone) */ tag?: string; c: SolutionsContent["stages"]; listRef: React.RefObject<HTMLDivElement | null>; figRef: React.RefObject<HTMLSpanElement | null>; stage: { active: number; started: boolean; live: boolean; pick: (i: number) => void } }) {
   const items = c.items.slice(0, STAGE_ART.length);
   const last = items.length - 1;
   const [icon, pose] = STAGE_ART[Math.min(stage.active, STAGE_ART.length - 1)];
@@ -274,6 +274,9 @@ function Stages({ figures, c, tag, listRef, figRef, stage }: { figures?: boolean
           })}
         </ol>
       </div>
+      {/* on a phone the sprint's button sits at the foot of the held part, in view
+          through every stage (Wilfred, 9 Dec 2026) */}
+      {button ? <Link className="btn L-stage-pin-cta" href={talkAbout("executive-sprints")}>{button}</Link> : null}
       </div>
     </div>
   );
@@ -356,7 +359,7 @@ function Tabs({ base, label, items, active, onPick }: { base: string; label: str
     <div className="L-tabs" role="tablist" aria-label={label} ref={row} onKeyDown={key}>
       {items.map((it, i) => (
         <button key={it.name} type="button" role="tab" id={it.id ?? `${base}-tab-${i}`} className="L-tab L-assess-anchor" aria-selected={i === active} aria-controls={`${base}-panel-${i}`} tabIndex={i === active ? 0 : -1} onClick={() => onPick(i)}>
-          <span className="L-tab-tag">{it.tag}</span>
+          {it.tag ? <span className="L-tab-tag">{it.tag}</span> : null}
           <span className="L-tab-name">{it.name}</span>
         </button>
       ))}
@@ -430,7 +433,7 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
         </div>
         <div className="L-exec-track">
           <div className="L-exec-pin">
-            <Stages figures={figures} c={c.stages} tag={c.exec.processTag} listRef={stagesRef} figRef={figRef} stage={stage} />
+            <Stages figures={figures} c={c.stages} tag={c.exec.processTag} listRef={stagesRef} figRef={figRef} stage={stage} button={c.exec.button} />
           </div>
         </div>
         {/* the sprint's button under the stages where they are a column (a phone); pinned, it is under the stage's name */}
@@ -462,11 +465,13 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
       </>}>
         <div className="L-scrollpick" ref={tiersRef} style={{ "--n": TIERS.length } as React.CSSProperties}>
         <div className="L-tabbed L-scrollpick-pin">
-        <Tabs base="tier" label={c.tiers.kicker} items={TIERS} active={tier} onPick={pickTier} />
+        {/* the tabs carry the names only; each option's line is its first row (Wilfred, 9 Dec 2026) */}
+        <Tabs base="tier" label={c.tiers.kicker} items={TIERS.map((t) => ({ tag: "", name: t.name }))} active={tier} onPick={pickTier} />
         {TIERS.map((t, i) => (
           <div className="L-panel" role="tabpanel" id={`tier-panel-${i}`} aria-labelledby={`tier-tab-${i}`} hidden={i !== tier} key={t.name}>
             {t.what ? <p className="L-panel-what">{t.what}</p> : null}
             <dl className="L-rows">
+              {t.tag ? <div><dt>{c.tiers.rowHow ?? DEFAULTS.solutions.tiers.rowHow}</dt><dd>{t.tag}</dd></div> : null}
               <div><dt>{c.tiers.rowWho}</dt><dd>{t.who}</dd></div>
               <div><dt>{c.tiers.rowGet}</dt><dd>{t.get}</dd></div>
               {c.tiers.rows.map((r) => (

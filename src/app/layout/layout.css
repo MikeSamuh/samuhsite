@@ -140,6 +140,9 @@
   animation: L-drop calc(var(--dur) * 1.4) var(--ease) backwards;
 }
 @keyframes L-drop { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+/* the menu's close: the X alone, no box round it (Wilfred, 9 Dec 2026) */
+.L-overlay-head .L-burger, .L-overlay-head .L-burger:hover { border-color: transparent; }
+.L-overlay-head .L-burger:focus-visible { outline: var(--rule-fat) solid var(--accent-2); outline-offset: 2px; }
 .L-overlay-head { display: flex; align-items: center; gap: 16px; padding-top: 22px; padding-bottom: 22px; border-bottom: var(--rule-thin) solid var(--border); }
 .L-overlay-links { display: grid; gap: 6px; padding-top: 40px; padding-bottom: 40px; }
 .L-overlay-links a {
@@ -2288,7 +2291,7 @@
 .L-stage-tag { margin: 0 0 16px; }
 /* the sprint's button: under the stages where they are a column, under
    the stage's name where the section is pinned (17 Nov 2026) */
-.L-stage-cta { display: none; }
+.L-stage-cta, .L-stage-pin-cta { display: none; }
 .L-exec-cta { justify-self: start; margin-top: calc(32px * var(--space, 1)); }
 /* a phone: one stage at a time under the timeline, picked on it, with
    its own art; the others wait. Our process has room over the line
@@ -2310,12 +2313,19 @@
   .L-exec-stages .L-stage[data-on] .L-stage-art { width: min(var(--stage-art), 17svh); }
   .L-exec-stages .L-stage-pin .L-stage-bar { gap: 16px; padding: 12px 0 14px; }
   .L-exec-stages .L-stage-pin .L-stage[data-on] { padding-top: calc(12px * var(--space, 1)); gap: 10px; }
+  /* the held part fills the screen under the nav, the sprint's button at its
+     foot, full width, in view through every stage (Wilfred, 9 Dec 2026) */
+  .L-stage-pin { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h, 0px)); padding-bottom: 20px; }
+  .L-stage-pin .L-stage-pin-cta { display: flex; margin-top: auto; width: 100%; justify-content: center; text-align: center; }
+  .L-exec-cta { display: none; }
 }
 /* a screen too short to hold a whole stage (an iPhone SE): no hold, the
    steps are picked on the line as before */
 @media (max-height: 640px) {
   .L-exec-stages { min-height: 0; }
-  .L-stage-pin { position: static; }
+  .L-stage-pin { position: static; min-height: 0; }
+  .L-stage-pin .L-stage-pin-cta { display: none; }
+  .L-exec-cta { display: inline-flex; }
 }
 /* and on a phone, 30% larger than the 144px the stages' art has there */
 @container page (max-width: 560px) { .L-exec-stages .L-stage[data-on] { --stage-art: 187px; } }

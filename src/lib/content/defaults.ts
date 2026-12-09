@@ -546,6 +546,8 @@ export const DEFAULTS = {
         { tag: "Our method, in your hands.", name: "Self-guided", what: "", who: "Teams that are ready to work at their own pace and organisations rolling the sprint out across many teams.", get: "The platform walks your team through each step at your own pace. The team reads its TeamQ results to understand its environment, then co-creates a new practice and makes it a ritual, led by your own ritual keepers. Optional: On-demand coaching with Samuh, at extra cost." },
       ],
       rowWhat: "",
+      // the option's line, moved from over its tab into the panel (Wilfred, 9 Dec 2026)
+      rowHow: "How we'll work with you",
       rowWho: "Recommended for",
       rowGet: "How we deliver it",
       rows: [] as { label: string; a: string; b: string }[],
