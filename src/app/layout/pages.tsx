@@ -125,7 +125,7 @@ const STAGE_ART: [string, PoseId | null][] = [
  *  carries its own art under the timeline (Wilfred, 18 Nov 2026). */
 /** of the view's height: the scroll each stage holds for at desktop width
  *  (the track's tail in layout.css is four of these) */
-const STAGE_STEP = 0.5;
+const STAGE_STEP = 1;
 
 function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.RefObject<HTMLElement | null>) {
   const [st, setSt] = useState({ active: 0, started: false, live: false });
@@ -167,7 +167,7 @@ function useStages(listRef: React.RefObject<HTMLElement | null>, figRef: React.R
         now.style.setProperty("--now-gap", `${Math.max(28, Math.round(want - natural))}px`);
       }
       // desktop: the section holds under the nav and the scroll walks the
-      // four stages, half a view each, then lets go (the client, notes of
+      // four stages, a full view each (Wilfred, 9 Dec 2026: half a view went by in one swipe), then lets go (the client, notes of
       // 4 Dec 2026; it was picked on the timeline from 18 Nov)
       const track = body.parentElement;
       let at = active, began = started;
