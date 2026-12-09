@@ -1368,6 +1368,8 @@
 .L-tier-sec:hover { background: color-mix(in srgb, var(--accent-2) 50%, var(--base)); }
 .L-tier-k { font-size: 21px; font-weight: 700; color: var(--text); letter-spacing: 0.06em; }
 .L-tier-cta { align-self: end; display: grid; gap: 8px; justify-items: start; }
+/* the button under a tier on a phone runs the full width: its words centred (Wilfred, 9 Dec 2026) */
+.btn.L-tier-cta { justify-content: center; justify-items: center; text-align: center; }
 .L-text-cta { font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
 .L-text-cta .arrow { transition: transform var(--dur) var(--ease); }
 .L-text-cta:hover .arrow { transform: translateX(4px); }
