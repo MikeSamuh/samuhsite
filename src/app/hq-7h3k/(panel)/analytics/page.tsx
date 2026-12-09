@@ -4,8 +4,7 @@ import { ga4Config, getAnalytics, type Analytics, type Totals } from "@/lib/admi
 import { ADMIN_BASE } from "@/lib/admin/paths";
 import { downloadStat } from "@/lib/admin/downloads";
 import { getContent } from "@/lib/content/content";
-import { gaId as gaIdOf } from "@/lib/tags";
-import { getVercelAnalytics, vercelToken, type VercelAnalytics } from "@/lib/admin/vercel-analytics";
+import { getVercelAnalytics, vercelToken, type VercelAnalytics, type VercelRow } from "@/lib/admin/vercel-analytics";
 
 const RANGES = [7, 28, 90];
 
@@ -87,63 +86,43 @@ function Dashboard({ a }: { a: Analytics }) {
   );
 }
 
-/** Vercel Web Analytics: everyone who came, cookies or not */
+/** Vercel Web Analytics: everyone who came, cookies or not. Every
+ *  breakdown the plan answers (9 Dec 2026) */
 function VercelPanel({ v }: { v: VercelAnalytics }) {
-  const rows = (list: VercelAnalytics["pages"]) => list.map((r) => ({ label: r.label, n: r.views }));
+  const rows = (list: VercelRow[]) => list.map((r) => ({ label: r.label, n: r.views }));
+  const visitorsOf = (list: VercelRow[]) => list.map((r) => ({ label: r.label, n: r.visitors }));
+  const up = (now: number, before: number) => (before ? now >= before : null);
+  const ppv = (views: number, visitors: number) => (visitors ? views / visitors : 0);
+  const card = (title: string, note: string, list: { label: string; n: number }[]) => (
+    <div className="adm-card">
+      <div className="adm-card-title">{title}</div>
+      <div className="adm-card-note">{note}</div>
+      <Bars rows={list} max={Math.max(0, ...list.map((r) => r.n))} />
+    </div>
+  );
   return (
     <>
       <div className="adm-tiles">
-        <Tile k="Visitors" v={v.visitors.toLocaleString()} />
-        <Tile k="Page views" v={v.views.toLocaleString()} />
+        <Tile k="Visitors" v={v.visitors.toLocaleString()} d={pct(v.visitors, v.previous.visitors)} up={up(v.visitors, v.previous.visitors)} />
+        <Tile k="Page views" v={v.views.toLocaleString()} d={pct(v.views, v.previous.views)} up={up(v.views, v.previous.views)} />
+        <Tile k="Pages per visitor" v={ppv(v.views, v.visitors).toFixed(1)} d={pct(ppv(v.views, v.visitors), ppv(v.previous.views, v.previous.visitors))} up={up(ppv(v.views, v.visitors), ppv(v.previous.views, v.previous.visitors))} />
+        <Tile k="Downloads and events" v={v.events.reduce((n, e) => n + e.views, 0).toLocaleString()} />
+      </div>
+      <div className="adm-card" style={{ marginTop: 16 }}>
+        <div className="adm-card-title">Visitors by day</div>
+        <TrendChart points={v.series.map((s) => ({ date: s.date, value: s.visitors }))} label="Visitors" />
       </div>
       <div className="adm-grid adm-grid-2" style={{ marginTop: 16 }}>
-        <div className="adm-card">
-          <div className="adm-card-title">Top pages</div>
-          <div className="adm-card-note">Views. The admin&rsquo;s own pages are left out</div>
-          <Bars rows={rows(v.pages)} max={v.pages[0]?.views ?? 0} />
-        </div>
-        <div className="adm-card">
-          <div className="adm-card-title">Where visitors came from</div>
-          <div className="adm-card-note">Views, by the site that sent them</div>
-          <Bars rows={rows(v.referrers)} max={v.referrers[0]?.views ?? 0} />
-        </div>
-        <div className="adm-card">
-          <div className="adm-card-title">Campaigns</div>
-          <div className="adm-card-note">Views, by utm_source</div>
-          {v.campaigns.length ? <Bars rows={rows(v.campaigns)} max={v.campaigns[0]?.views ?? 0} /> : <p className="adm-note">Not on this plan: Vercel shows campaigns with its Web Analytics Plus add-on. GA4 has them under Traffic acquisition.</p>}
-        </div>
-        <div className="adm-card">
-          <div className="adm-card-title">Devices and countries</div>
-          <div className="adm-card-note">Views</div>
-          <Bars rows={[...rows(v.devices), ...rows(v.countries)]} max={Math.max(v.devices[0]?.views ?? 0, v.countries[0]?.views ?? 0)} />
-        </div>
+        {card("Top pages", "Views. The admin\u2019s own pages are left out", rows(v.pages))}
+        {card("Where visitors came from", "Views, by the site that sent them. Google and Bing show here as google.com and bing.com", rows(v.referrers))}
+        {card("Countries", "Visitors", visitorsOf(v.countries))}
+        {card("Events", "Times each happened. case_study_download: a case study downloaded", rows(v.events))}
+        {card("Devices", "Visitors", visitorsOf(v.devices))}
+        {card("Browsers", "Visitors", visitorsOf(v.browsers))}
+        {card("Operating systems", "Visitors", visitorsOf(v.os))}
       </div>
-      <p className="adm-note" style={{ marginTop: 12 }}>Last {v.days} days, everyone who visited: Vercel Analytics sets no cookie. Fetched {new Date(v.fetchedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}, cached ten minutes.</p>
+      <p className="adm-note" style={{ marginTop: 12 }}>Last {v.days} days against the {v.days} before, everyone who visited: Vercel Analytics sets no cookie. Search words are not here: Google keeps them in Search Console. Fetched {new Date(v.fetchedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}, cached ten minutes.</p>
     </>
-  );
-}
-
-function Setup({ gaId }: { gaId?: string }) {
-  return (
-    <div className="adm-grid adm-grid-2">
-      <div className="adm-card">
-        <div className="adm-card-title">1. Turn on the tag</div>
-        <ol className="adm-steps">
-          <li>The site loads Google Analytics 4, measurement ID <span className="adm-code">{gaId ?? "G-GTW2GRE9WY"}</span>, on the live site, once a visitor accepts cookies. Nothing to set up.</li>
-          <li>Visitors who decline cookies are not counted in GA4. Vercel Analytics sets no cookie and counts everyone.</li>
-          <li>Page views, plus the site&rsquo;s own events, start flowing: <span className="adm-code">lead_submit</span>, <span className="adm-code">teaser_interact</span>, <span className="adm-code">booking_open</span>. Mark <span className="adm-code">lead_submit</span> as a key event in GA4 so it counts as a conversion.</li>
-        </ol>
-        <p className="adm-note" style={{ marginTop: 12 }}>{gaId ? <><span className="adm-badge adm-badge-ok">Tag on</span> GA4 {gaId} loads on this deployment.</> : <><span className="adm-badge adm-badge-warn">Tag off</span> GA4 only loads on the production deployment.</>}</p>
-      </div>
-      <div className="adm-card">
-        <div className="adm-card-title">2. Connect this tab</div>
-        <ol className="adm-steps">
-          <li>In Google Cloud, make a project (or reuse one), enable the <strong>Google Analytics Data API</strong>, and create a service account. Create a JSON key for it and download it.</li>
-          <li>In GA4, Admin &rarr; Property access management, add the service account&rsquo;s email as a <strong>Viewer</strong>.</li>
-          <li>In Vercel, add <span className="adm-code">GA4_PROPERTY_ID</span> (the numeric id under Admin &rarr; Property details) and <span className="adm-code">GA4_SERVICE_ACCOUNT_KEY</span>, the JSON key file pasted as one line, or base64 of it. Redeploy.</li>
-        </ol>
-      </div>
-    </div>
   );
 }
 
@@ -151,7 +130,6 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const { days: d } = await searchParams;
   const days = RANGES.includes(Number(d)) ? Number(d) : 28;
   const cfg = ga4Config();
-  const gaId = gaIdOf() ?? undefined;
   let data: Analytics | null = null;
   let error: string | null = null;
   if (cfg) {
@@ -183,7 +161,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <div className="adm-head">
         <div>
           <h1 className="adm-title">Analytics</h1>
-          <p className="adm-lede">{cfg ? `Google Analytics 4, last ${days} days` : vdata ? `Vercel Analytics, last ${days} days. GA4 is collecting; its numbers are not connected to this tab yet` : "GA4 and Vercel Analytics are collecting. Neither is connected to this tab yet"}</p>
+          <p className="adm-lede">{cfg ? `Google Analytics 4, last ${days} days` : `Vercel Analytics, last ${days} days`}</p>
         </div>
         <div className="adm-actions">
           {cfg || vdata ? (
@@ -214,9 +192,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           </p>
         ))}
       </div>
-      {data ? <Dashboard a={data} /> : <Setup gaId={gaId} />}
+      {/* GA4's own panel only once it is connected; no set-up steps here (Wilfred, 9 Dec 2026) */}
+      {data ? <Dashboard a={data} /> : null}
       <div className="adm-section">
-        <h2 className="adm-section-title">Vercel Analytics</h2>
+        {cfg ? <h2 className="adm-section-title">Vercel Analytics</h2> : null}
         {vdata ? <VercelPanel v={vdata} /> : (
           <div className="adm-card">
             {verror ? <p className="adm-note adm-note-error">{verror}. The token may have expired or lost access to the project.</p> : null}
