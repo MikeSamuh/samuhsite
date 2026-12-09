@@ -848,7 +848,7 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
             <Image src="/samuh-logo.png" alt="SAMUH" width={960} height={LOGO_H} sizes="(max-width: 900px) 100vw, 360px" />
           </Link>
           <p className="L-foot-line">{mark(g.footer.line, "L-hl")}</p>
-          <p className="L-foot-about">{g.footer.about}</p>
+          {g.footer.about ? <p className="L-foot-about">{g.footer.about}</p> : null}
           <a className="L-foot-partner" href={g.report.page} target="_blank" rel="noopener noreferrer" aria-label="In partnership with Sapien Labs">
             <span className="L-cap">{g.footer.partnerCap}</span>
             <Image src="/sapien-labs.png" alt="Sapien Labs" width={820} height={240} sizes="132px" />
@@ -883,7 +883,8 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
             <span className="L-foot-link L-foot-todo">TODO(content): phone number</span>
           )}
           {g.contact.email ? (
-            <span className="L-foot-link L-foot-plain">{g.contact.email.replace("@", " [at] ")}</span>
+            // the address written out and clickable (Calina, 9 Dec 2026; it was "[at]" against harvesters)
+            <a className="L-foot-link" href={`mailto:${g.contact.email}`}>{g.contact.email}</a>
           ) : (
             <span className="L-foot-link L-foot-todo">TODO(content): email address</span>
           )}
@@ -910,8 +911,11 @@ export const QUOTES = DEFAULTS.global.testimonials.items.map((i) => ({ q: i.quot
 /** the admin's testimonials in the carousel's shape */
 export const quotesOf = (g: GlobalContent) => g.testimonials.items.map((i) => ({ q: i.quote, who: i.who, role: i.role, photo: i.photo ?? "" }));
 
-/** how long a quote holds before the next (Wilfred, 7 Dec 2026). Milliseconds */
-const HOLD = 2500;
+/** how long a quote holds before the next: a beat to land, then its words
+ *  at a reading pace, so a short one moves on and a long one can be read
+ *  (Calina, 9 Dec 2026: a flat 2.5 seconds was too fast). Milliseconds */
+const HOLD = { base: 1500, word: 220, min: 5000, max: 16000 };
+const holdFor = (q: string) => Math.max(HOLD.min, Math.min(HOLD.max, HOLD.base + q.trim().split(/\s+/).length * HOLD.word));
 
 /**
  * One bold italic quote at a time in the middle, and the edge of the one
@@ -919,7 +923,7 @@ const HOLD = 2500;
  * more (the client, 3 Dec 2026). Every quote is in the stage at once, one
  * on top of the other, and only the current one shows, so the stage is as
  * tall as the longest and the page never moves between slides (Wilfred,
- * 7 Dec 2026). It moves on every HOLD; under it, centred, the previous
+ * 7 Dec 2026). It moves on after holdFor, a reading pace; under it, centred, the previous
  * arrow, pause or play, and the next arrow. Only the pause button stops
  * it (a pointer over it held it until 7 Dec, and read as broken). Reduced motion starts it paused.
  */
@@ -942,9 +946,9 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
   }, []);
   useEffect(() => {
     if (!playing || n < 2) return;
-    const t = window.setTimeout(() => setI((x) => (x + 1) % n), HOLD);
+    const t = window.setTimeout(() => setI((x) => (x + 1) % n), holdFor(quotes[i]?.q ?? ""));
     return () => window.clearTimeout(t);
-  }, [playing, n, i]);
+  }, [playing, n, i, quotes]);
   if (!n) return null;
   const side = (d: number) => {
     const q = quotes[(i + d + n) % n];
@@ -963,7 +967,7 @@ export function Carousel({ quotes = QUOTES }: { quotes?: typeof QUOTES }) {
             <figure className="L-car2-slide" key={k} data-on={k === i || undefined} aria-hidden={k !== i || undefined}>
               <blockquote>&ldquo;{q.q}&rdquo;</blockquote>
               <figcaption>
-                {q.photo ? <Image className="L-car-photo" src={q.photo} alt="" width={160} height={160} sizes="64px" /> : null}
+                {q.photo ? <Image className="L-car-photo" src={q.photo} alt="" width={240} height={240} sizes="120px" /> : null}
                 <span className="L-car-by">
                   <span className="L-car-who">{q.who}</span>
                   {q.role ? <span className="L-cap">{q.role}</span> : null}
@@ -1106,17 +1110,6 @@ export function Section({ def, variant, copy = {}, demo, content }: { def: (type
               {copy.eyebrowOnThesis || copy.noEyebrow ? null : <p className="eyebrow">{h.hero.eyebrow}</p>}
               <h1 className="display">{mark(h.hero.title)}</h1>
               {heroLede ? <p className="lede">{heroLede}</p> : null}
-              {/* the proof under the line: what moved, and where (the client, notes of 4 Dec 2026) */}
-              {content && h.hero.proof?.length ? (
-                <dl className="L-hero-proof">
-                  {h.hero.proof.map((p) => (
-                    <div key={p.n + p.label}>
-                      <dt className="L-hero-proof-n">{p.n}</dt>
-                      <dd>{p.label}{p.who ? <span className="L-cap">{p.who}</span> : null}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
               {copy.noHeroCtas ? null : (
                 <div className="cta-row">
                   <Link className="btn" href={ROUTES.start}>{h.hero.ctaPrimary} <span className="arrow">&rarr;</span></Link>

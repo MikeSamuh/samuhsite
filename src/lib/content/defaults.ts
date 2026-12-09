@@ -122,7 +122,9 @@ export const DEFAULTS = {
     },
     footer: {
       line: "High performance *without* the cost to people.",
-      about: "Organizational and high-performance consulting. We work with teams on the conditions they work in.",
+      // off under the line (Calina, 9 Dec 2026); it still describes SAMUH to search
+      // engines in the site's structured data
+      about: "",
       talkHeading: "Talk to us",
       bookCall: "Request Call Back",
       reportLabel: "Work Culture Report",
@@ -186,12 +188,6 @@ export const DEFAULTS = {
       // the client's words, site map, 2 Dec 2026 (docs/decisions.md)
       title: "Better teams create better performance.",
       lede: "A scientifically validated approach to improving the way teams work together.",
-      // the credibility figures under the lede (the client's, notes of 4 Dec 2026)
-      proof: [
-        { n: "+39%", label: "feedback practice in 90 days", who: "Fortune 10 healthcare company" },
-        { n: "+30%", label: "in goal alignment and managing conflict", who: "Fortune 500 technology company" },
-        { n: "+23%", label: "recovered performance days", who: "Global professional services firm" },
-      ],
       ctaPrimary: "Get started",
       ctaSecondary: "Talk to us",
     },
@@ -227,6 +223,13 @@ export const DEFAULTS = {
         { name: "Ritualize", line: "Embed the practice and measure the change." },
       ],
       stepsFoot: "One practice. 90 days. Measurable change.",
+      // the impact figures, in the sprint beat under its closing line (the
+      // client's, notes of 4 Dec 2026; out of the hero, Calina, 9 Dec 2026)
+      proof: [
+        { n: "+39%", label: "feedback practice in 90 days", who: "Fortune 10 healthcare company" },
+        { n: "+30%", label: "in goal alignment and managing conflict", who: "Fortune 500 technology company" },
+        { n: "+23%", label: "recovered performance days", who: "Global professional services firm" },
+      ],
       titleHow: "How teams reach their *best*",
       // the fourth beat: the team as three people, who fill up as the dial
       // sweeps from one end to the other. Its two ends alone are tagged,
@@ -510,7 +513,7 @@ export const DEFAULTS = {
       // the LeadQ ask under the head (notes of 4 Dec 2026). Every ask lands on
       // Let's talk for now
       ctaLine: "Want to learn more about your team and how we can help?",
-      cta: "Start with LeadQ, free",
+      cta: "Start with the 5 minute, free LeadQ",
     },
     assess: {
       kicker: "Assessments",
@@ -739,8 +742,8 @@ export const DEFAULTS = {
   insights: {
     head: {
       kicker: "Insights",
-      title: "Video, articles and research.",
-      lede: "Perspectives based on cutting-edge research, and guided by timeless wisdom. Start with the Human Expansion episodes if the argument is new to you.",
+      title: "Research, case studies, articles and videos",
+      lede: "Perspectives guided by timeless wisdom, rooted in cutting-edge research, applied in organizations with measurable outcomes.",
     },
     research: {
       eyebrow: "Research",

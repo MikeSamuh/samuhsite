@@ -361,6 +361,14 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
   const lost = lerp(RECOVERABLE, 0, sweep);
   // the dial is at rest on thriving: the cost gives way to the line
   const there = sweep > 0.985;
+  // a burst of confetti the moment the team reaches thriving, once each
+  // time it gets there (Mike, 9 Dec 2026). Not for reduced motion
+  const [burst, setBurst] = useState(0);
+  const wasThere = useRef(false);
+  useEffect(() => {
+    if (there && !wasThere.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setBurst((b) => b + 1);
+    wasThere.current = there;
+  }, [there]);
   // the ask has the stage: the head, the meter and the readout are gone
   const asking = over(p, CTA) > 0.5;
 
@@ -532,6 +540,17 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
             ))}
           </ol>
           {words.stepsFoot ? <p className="L-fm-steps-foot">{words.stepsFoot}</p> : null}
+          {/* the impact figures under it (Calina, 9 Dec 2026: out of the hero) */}
+          {words.proof?.length ? (
+            <dl className="L-fm-proof">
+              {words.proof.map((pf) => (
+                <div key={pf.n + pf.label}>
+                  <dt>{pf.n}</dt>
+                  <dd>{pf.label}{pf.who ? <span className="L-cap">{pf.who}</span> : null}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
         </div>
       ) : null}
       {/* the call-out, alone on the stage between the circles and the people */}
@@ -604,7 +623,7 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
           <p className="L-fm-readout-big" aria-hidden="true"><strong>{there ? "0" : fmtDays(lost)} {words.daysUnit}</strong> {words.daysLine}</p>
           <div className="L-fm-readout-cost" aria-hidden="true">
             <p className="L-fm-readout-big L-fm-readout-money"><strong>{money(teamCost(lost))}</strong> {words.moneyLine} <span className="L-fm-readout-note">{words.moneyNote}</span></p>
-            <p className="L-fm-readout-big L-fm-readout-wide L-fm-readout-done">{words.doneLine}</p>
+            <p className="L-fm-readout-big L-fm-readout-wide L-fm-readout-done">{words.doneLine}{burst ? <Confetti key={burst} /> : null}</p>
           </div>
           <p className="L-fm-sr">
             {`${words.dialLow}: ${RECOVERABLE} ${words.daysUnit} ${words.daysLine}, ${money(teamCost(RECOVERABLE))} ${words.moneyLine}. ${words.moneyNote} ${words.dialHigh}: 0 ${words.daysUnit}. ${words.doneLine}`}
@@ -617,5 +636,25 @@ export function FocusMorph({ words = DEFAULTS.home.focus, cta }: { /** the heads
         </div>
       </div>
     </>
+  );
+}
+
+/** A short burst of confetti from the congratulations line: thirty-odd
+ *  slips in the site's three colours fly up and out and fall away in about
+ *  a second and a half, then the element is done. Positions and turns are
+ *  set once, in the render, from a seeded sequence so they are the same
+ *  each time (Mike, 9 Dec 2026). */
+const CONFETTI = Array.from({ length: 34 }, (_, k) => {
+  const r = (n: number) => { const x = Math.sin(k * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+  return { dx: (r(1) - 0.5) * 520, dy: -(140 + r(2) * 220), turn: (r(3) - 0.5) * 900, delay: r(4) * 120, tone: k % 3, w: 6 + r(5) * 6 };
+});
+
+function Confetti() {
+  return (
+    <span className="L-confetti" aria-hidden="true">
+      {CONFETTI.map((c, k) => (
+        <i key={k} data-tone={c.tone} style={{ "--dx": `${c.dx.toFixed(0)}px`, "--dy": `${c.dy.toFixed(0)}px`, "--turn": `${c.turn.toFixed(0)}deg`, "--w": `${c.w.toFixed(1)}px`, animationDelay: `${c.delay.toFixed(0)}ms` } as React.CSSProperties} />
+      ))}
+    </span>
   );
 }

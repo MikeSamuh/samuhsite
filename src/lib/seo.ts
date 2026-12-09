@@ -65,7 +65,7 @@ export function organizationLd(g: GlobalContent) {
     name: SITE_NAME,
     url: SITE_URL,
     logo: abs("/samuh-logo.png"),
-    description: g.footer.about,
+    description: g.footer.about || "Organizational and high-performance consulting. We work with teams on the conditions they work in.",
     slogan: TAGLINE,
     ...(g.contact.email ? { email: g.contact.email } : {}),
     ...(g.contact.phone ? { telephone: g.contact.phone.replace(/[^+\d]/g, "") } : {}),
