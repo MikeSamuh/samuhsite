@@ -110,7 +110,7 @@ function VercelPanel({ v }: { v: VercelAnalytics }) {
         <div className="adm-card">
           <div className="adm-card-title">Campaigns</div>
           <div className="adm-card-note">Views, by utm_source</div>
-          <Bars rows={rows(v.campaigns)} max={v.campaigns[0]?.views ?? 0} />
+          {v.campaigns.length ? <Bars rows={rows(v.campaigns)} max={v.campaigns[0]?.views ?? 0} /> : <p className="adm-note">Not on this plan: Vercel shows campaigns with its Web Analytics Plus add-on. GA4 has them under Traffic acquisition.</p>}
         </div>
         <div className="adm-card">
           <div className="adm-card-title">Devices and countries</div>

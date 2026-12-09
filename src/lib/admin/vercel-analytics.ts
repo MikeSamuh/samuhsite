@@ -57,7 +57,9 @@ async function fetchVercelAnalytics(days: number): Promise<VercelAnalytics> {
     by("referrerHostname", range),
     by("country", range),
     by("deviceType", range),
-    by("utmSource", range),
+    // UTM breakdowns need Web Analytics Plus or Enterprise; without it Vercel
+    // answers 402, so the campaigns are left empty rather than failing the tab (9 Dec 2026)
+    by("utmSource", range).catch(() => [] as VercelRow[]),
   ]);
   return {
     days,
