@@ -378,6 +378,11 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
   const tiersRef = useRef<HTMLDivElement>(null);
   const pickTier = useScrollPick(tiersRef, TIERS.length, setTier);
   const [measure, setMeasure] = useState(0);
+  // LeadQ, TeamQ and OrgQ walked by the scroll as the delivery options are (Wilfred, 9 Dec 2026)
+  const assessRef = useRef<HTMLDivElement>(null);
+  const pickMeasure = useScrollPick(assessRef, ASSESS.length, setMeasure);
+  const pickMeasureRef = useRef(pickMeasure);
+  pickMeasureRef.current = pickMeasure;
   const stagesRef = useRef<HTMLDivElement>(null);
   const figRef = useRef<HTMLSpanElement>(null);
   const stage = useStages(stagesRef, figRef);
@@ -385,7 +390,8 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
   useEffect(() => {
     const pick = (hash: string) => {
       const i = ASSESS.findIndex((it) => `#${it.door}` === hash);
-      if (i >= 0) setMeasure(i);
+      // after the browser's own jump to the anchor, on to that tab's stretch of scroll
+      if (i >= 0) requestAnimationFrame(() => pickMeasureRef.current(i));
     };
     pick(window.location.hash);
     const onHash = () => pick(window.location.hash);
@@ -397,7 +403,6 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
     document.addEventListener("click", onClick);
     return () => { window.removeEventListener("hashchange", onHash); document.removeEventListener("click", onClick); };
   }, [ASSESS]);
-  const pickMeasure = (i: number) => setMeasure(i);
   return (
     <>
       <PageHead n="01" kicker={c.head.kicker} title={c.head.title} lede={c.head.lede} art="/solutions-hero-sketch.png">
@@ -474,7 +479,7 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
         </div>
         </div>
       </Sec>
-      <Sec n="03" kicker={c.assess.kicker} title={c.assess.title} id="assess" cls="L-sec-still" extra={<>
+      <Sec n="03" kicker={c.assess.kicker} title={c.assess.title} id="assess" cls="L-sec-pick" extra={<>
         {c.assess.note ? <p className="L-sub L-head-note">{c.assess.note}</p> : null}
         {/* the open assessment's button, under the head as the tiers' is (Wilfred, 18 Nov 2026) */}
         {ASSESS[measure] ? (ASSESS[measure].door === "orgq" ? (
@@ -484,7 +489,8 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
           <Link className="btn L-tier-cta-head" href={ROUTES.contact}>{ASSESS[measure].button}</Link>
         )) : null}
       </>}>
-        <div className="L-tabbed">
+        <div className="L-scrollpick" ref={assessRef} style={{ "--n": ASSESS.length } as React.CSSProperties}>
+        <div className="L-tabbed L-scrollpick-pin">
         {c.assess.lede ? <p className="L-mid">{c.assess.lede}</p> : null}
         <Tabs base="assess" label={c.assess.kicker} items={ASSESS.map((it) => ({ tag: it.tag, name: it.name, id: it.door }))} active={measure} onPick={pickMeasure} />
         {ASSESS.map((it, i) => (
@@ -503,6 +509,7 @@ function Solutions({ figures, c = DEFAULTS.solutions }: { figures?: boolean; c?:
             )}
           </div>
         ))}
+        </div>
         </div>
       </Sec>
       <Sec n="04" kicker={c.workshops.kicker} title={c.workshops.title} id="workshops">

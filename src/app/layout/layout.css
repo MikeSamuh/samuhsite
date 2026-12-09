@@ -2422,7 +2422,8 @@
    2026): the tabs and the open option hold under the nav, and a stretch of
    scroll per option goes by before the section lets go. A short screen
    keeps the tabs as they were */
-.L-scrollpick::after { content: ""; display: block; height: calc((var(--n, 3) - 1) * 60svh); }
+/* a full view of scroll per option, as the sprint stages (Wilfred, 9 Dec 2026) */
+.L-scrollpick::after { content: ""; display: block; height: calc((var(--n, 3) - 1) * 100svh); }
 .L-scrollpick-pin { position: sticky; top: calc(var(--nav-h, 0px) + var(--head-top, 28px)); background: var(--base); }
 @container page (max-width: 900px) { .L-scrollpick-pin { top: var(--nav-h, 0px); padding-top: 12px; } }
 @media (max-height: 640px) {
