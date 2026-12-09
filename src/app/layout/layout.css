@@ -1351,6 +1351,11 @@
 .L-page-head .lede { margin-bottom: 0; max-width: none; }
 .L-head-ask { display: grid; justify-items: start; gap: 14px; margin-top: calc(28px * var(--space, 1)); }
 .L-head-ask .L-mid { margin: 0; }
+/* every button on Solutions, on a phone: full width, its words centred (Wilfred, 9 Dec 2026).
+   Width and alignment only: each keeps its own rule for when it shows */
+@container page (max-width: 900px) {
+  .L-head-ask .btn, .btn.L-exec-cta, .btn.L-tier-cta, .btn.L-workshops-cta, .btn.L-stage-pin-cta { justify-self: stretch; width: 100%; justify-content: center; justify-items: center; text-align: center; }
+}
 /* a drawing behind a page's head (The Science's sketch, 17 Nov 2026): white
    lines, faint, across the head's width, the words over it */
 .L-page-head[data-art] { position: relative; isolation: isolate; }
