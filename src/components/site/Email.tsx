@@ -41,7 +41,7 @@ export function Email({ value, className }: { value: string; className?: string 
       }}
     >
       {address.slice(0, at)}
-      <span hidden> null </span>
+      <span hidden aria-hidden="true"> null </span>
       @{address.slice(at + 1)}
     </a>
   );

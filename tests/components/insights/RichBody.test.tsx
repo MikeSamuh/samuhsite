@@ -51,4 +51,17 @@ describe("RichBody", () => {
     const { container } = render(<RichBody html="" />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it("keeps an email address in the editor's HTML out of a harvester's reach, and gives the mail link back on a reach", async () => {
+    const { container } = render(<RichBody html={'<p>Write to team@example.com or <a href="mailto:jobs@example.com">the hiring team</a>.</p>'} />);
+    expect(container.innerHTML).not.toContain("mailto:");
+    expect(container.innerHTML.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/g)).toBeNull();
+    // what a visitor reads: the text without the piece no one sees
+    container.querySelectorAll("[hidden]").forEach((el) => el.remove());
+    expect(container.querySelector("p")).toHaveTextContent("Write to team@example.com or the hiring team.");
+    const link = screen.getByRole("link", { name: "the hiring team" });
+    expect(link).toHaveAttribute("href", "/contact");
+    await userEvent.hover(link);
+    expect(link).toHaveAttribute("href", "mailto:jobs@example.com");
+  });
 });

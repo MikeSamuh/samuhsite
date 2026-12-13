@@ -200,6 +200,17 @@ describe("copy on every public page", () => {
     expect(found).toEqual([]);
   });
 
+  it("holds no email address and no mailto in its markup, only the forms' example addresses", async () => {
+    // a harvester reads the markup; <Email> shows the address without it (src/lib/email-guard.ts)
+    const { pages } = await survey();
+    const found: string[] = [];
+    for (const p of pages) {
+      if (p.html.includes("mailto:")) found.push(`${p.path}: mailto:`);
+      for (const a of p.html.match(/[A-Za-z0-9._%+-]+(?:@|&#64;|%40)[A-Za-z0-9.-]+\.[a-z]{2,}/g) ?? []) if (!a.endsWith("@company.com")) found.push(`${p.path}: ${a}`);
+    }
+    expect(found).toEqual([]);
+  });
+
   it("has no TODO(content) with the defaults, shown or hidden", async () => {
     const { pages } = await survey();
     expect(pages.filter((p) => p.html.includes("TODO(content)")).map((p) => p.path)).toEqual([]);

@@ -1,6 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Markdown } from "@/components/insights/Markdown";
+import { EMAIL_IN_TEXT, encodeEmail } from "@/lib/email-guard";
+import { ROUTES } from "@/lib/site";
+
+/** The link whose name is this address. The name comes from the two halves
+ *  of the address around a piece no one sees or hears; the test library
+ *  joins the halves with a space, where a browser does not. */
+const named = (address: string) => (name: string) => name.replace(/\s/g, "") === address;
 
 describe("Markdown", () => {
   it("renders ## as an h2 and ### as an h3", () => {
@@ -77,5 +84,21 @@ describe("Markdown", () => {
   it("renders nothing for an empty source", () => {
     const { container } = render(<Markdown source={"\n\n   \n\n"} />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("shows an address in the text through the guarded link, never as plain text or a mailto", () => {
+    const { container } = render(<Markdown source={"Write to team@example.com. We answer **first.last@example.org** too."} />);
+    expect(screen.getByRole("link", { name: named("team@example.com") })).toHaveAttribute("href", ROUTES.contact);
+    expect(screen.getByRole("link", { name: named("first.last@example.org") }).closest("strong")).not.toBeNull();
+    expect(container.innerHTML.match(new RegExp(EMAIL_IN_TEXT.source, "g"))).toBeNull();
+    expect(container.innerHTML).not.toContain("mailto:");
+    expect(container.querySelector("p")).toHaveTextContent(/^Write to team/);
+  });
+
+  it("shows an address that arrives as a code, as the policies do, the same way", () => {
+    const { container } = render(<Markdown source={`To ask, email ${encodeEmail("team@example.com")}. We will answer.`} />);
+    expect(screen.getByRole("link", { name: named("team@example.com") })).toBeInTheDocument();
+    expect(container.textContent).not.toContain("e1:");
+    expect(container.querySelector("p")).toHaveTextContent(/We will answer\.$/);
   });
 });

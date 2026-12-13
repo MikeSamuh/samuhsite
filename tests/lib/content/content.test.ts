@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { store } from "@/lib/admin/store";
-import { CONTENT_TAG, cleanPage, contentMeta, getContent, getPageContent, resetPageContent, savePageContent, type ContentRecord } from "@/lib/content/content";
+import { CONTENT_TAG, cleanPage, contentMeta, getContent, getPageContent, getPageContentForEdit, resetPageContent, savePageContent, type ContentRecord } from "@/lib/content/content";
+import { EMAIL_IN_TEXT, decodeEmail, encodeEmail } from "@/lib/email-guard";
 import { DEFAULTS, type PageKey } from "@/lib/content/defaults";
 import { storeKeys, ttlOf } from "../../helpers/store";
 
@@ -9,15 +10,58 @@ vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn, revalidatePa
 
 const record = (data: Record<string, unknown>): ContentRecord => ({ data, updatedAt: "2026-12-01T09:00:00.000Z", updatedBy: "mike@example.com" });
 
+/** a text with its addresses as codes, as a public page gets it */
+const codes = (text: string) => text.replace(new RegExp(EMAIL_IN_TEXT.source, "g"), (a) => encodeEmail(a));
+
 beforeEach(() => {
   cache.revalidatePath.mockClear();
   cache.revalidateTag.mockClear();
 });
 
 describe("getContent", () => {
-  it("is the defaults, every page, when nothing has been saved", async () => {
-    expect(await getContent()).toEqual(DEFAULTS);
+  it("is the defaults, every page, when nothing has been saved, with the email addresses as codes", async () => {
+    const content = await getContent();
+    const { privacy, terms, cookies } = DEFAULTS.legal;
+    expect(content).toEqual({
+      ...DEFAULTS,
+      global: { ...DEFAULTS.global, contact: { ...DEFAULTS.global.contact, email: encodeEmail(DEFAULTS.global.contact.email) } },
+      legal: { ...DEFAULTS.legal, privacy: { ...privacy, body: codes(privacy.body) }, terms: { ...terms, body: codes(terms.body) }, cookies: { ...cookies, body: codes(cookies.body) } },
+    });
   });
+
+  it("sends no page anything shaped like the contact address", async () => {
+    // much of this is handed to client components, and so sent with the page as plain text
+    expect(DEFAULTS.global.contact.email).toMatch(/@/);
+    expect(JSON.stringify(DEFAULTS)).toContain(DEFAULTS.global.contact.email);
+    expect(JSON.stringify(await getContent())).not.toContain(DEFAULTS.global.contact.email);
+    expect(JSON.stringify(await getPageContent("legal"))).not.toContain("@");
+  });
+
+  it("guards an address the team saved in the contact details or in a policy, and decodes back to it", async () => {
+    await store().set("content:global", record({ contact: { email: "team@example.com" } }));
+    await store().set("content:legal", record({ privacy: { body: "Write to privacy@example.com. Or to team@example.com, soon." } }));
+    const { global, legal } = await getContent();
+    expect(global.contact.email).toBe(encodeEmail("team@example.com"));
+    expect(decodeEmail(global.contact.email)).toBe("team@example.com");
+    expect(legal.privacy.body).toBe(`Write to ${encodeEmail("privacy@example.com")}. Or to ${encodeEmail("team@example.com")}, soon.`);
+  });
+
+  it("leaves an empty contact email empty", async () => {
+    await store().set("content:global", record({ contact: { email: "" } }));
+    expect((await getPageContent("global")).contact.email).toBe("");
+  });
+});
+
+describe("getPageContentForEdit", () => {
+  it("is the words as the team wrote them, addresses and all, for the admin's editor", async () => {
+    expect(await getPageContentForEdit("global")).toEqual(DEFAULTS.global);
+    expect(await getPageContentForEdit("legal")).toEqual(DEFAULTS.legal);
+    await store().set("content:global", record({ contact: { email: "team@example.com" } }));
+    expect((await getPageContentForEdit("global")).contact.email).toBe("team@example.com");
+  });
+});
+
+describe("getContent, the rest", () => {
 
   it("reads each page's document under content:<page>", async () => {
     const get = vi.spyOn(store(), "get");

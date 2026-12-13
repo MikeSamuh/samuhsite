@@ -49,6 +49,6 @@ export function guardEmailsInHtml(html: string, fallback: string): string {
     .replace(/href=(["'])mailto:([^"'?]+)([^"']*)\1/gi, (_m, q: string, address: string) => `href=${q}${fallback}${q} data-email=${q}${encodeEmail(address)}${q}`)
     .replace(EMAIL_IN_TEXT, (address) => {
       const at = address.indexOf("@");
-      return `${address.slice(0, at)}<span hidden> null </span>&#64;${address.slice(at + 1)}`;
+      return `${address.slice(0, at)}<span hidden aria-hidden="true"> null </span>&#64;${address.slice(at + 1)}`;
     });
 }

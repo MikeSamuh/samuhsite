@@ -80,9 +80,11 @@ describe("organizationLd", () => {
     expect(fallback).not.toContain(String.fromCharCode(0x2014));
   });
 
-  it("gives the email as it is and the phone as digits with its plus", () => {
+  it("gives the phone as digits with its plus, and never the email: structured data is plain text for a harvester", () => {
     const ld = organizationLd(global({ contact: { email: "team@example.com", phone: "+1 (555) 010-9999" } }));
-    expect(ld).toMatchObject({ email: "team@example.com", telephone: "+15550109999" });
+    expect(ld).toMatchObject({ telephone: "+15550109999" });
+    expect(ld).not.toHaveProperty("email");
+    expect(JSON.stringify(ld)).not.toContain("team@example.com");
   });
 
   it("leaves out the email and the phone when there is none", () => {
