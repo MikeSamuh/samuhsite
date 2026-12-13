@@ -51,6 +51,12 @@ credible, it is the wrong change.
 
 `npm run build` must pass before any push to main.
 
+**Run the full checks before every change goes out** (Mike, 13 Dec 2026),
+to prove nothing else is affected. There are no unit tests yet, so the full
+set is: `npx tsc --noEmit`, `npm run lint`, `npm run build`, and a request
+of every page in `/sitemap.xml`, each of which must answer 200. If unit
+tests are added, run all of them as well. Say what ran and what did not.
+
 Stop `npm run dev` before `npm run build`. They share `.next`, and a build
 under a running dev server leaves it serving broken chunks
 (`__webpack_modules__[moduleId] is not a function`). Restart dev after.
