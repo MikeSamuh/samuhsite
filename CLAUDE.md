@@ -153,10 +153,12 @@ From the signed scope. These are contractual, not aspirational.
 - **Local only until told to push.** Commit on a branch as much as you like,
   but never `git push`, open a PR, or merge until Wilfred says so. The repo
   is the client's and every push is visible to them
-- **In Mike's own sessions, always give a preview** (Mike, 13 Dec 2026).
-  When a change is ready, push its branch without asking, wait for the
-  Vercel preview build, check that it loads, and give Mike the preview URL.
-  Never merge to `main` until he says so: `main` is production
+- **In Mike's own sessions, show the change without being asked** (Mike,
+  13 Dec 2026). For a small visual change, a screenshot from the local
+  site and a short explanation are enough. When he needs to click through
+  it, push the branch and give the Vercel preview URL. For a change with
+  nothing to see, say what changed and how to confirm it. Never merge to
+  `main` until he says so: `main` is production
 - If a change touches scope, pricing or the launch date, flag it rather than
   building it
 - When the client contradicts a doc in `docs/`, update the doc in the same
