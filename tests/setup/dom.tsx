@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unused-vars -- the stand-ins take Next.js props off before the rest reaches the DOM */
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes, ReactNode } from "react";
-import { afterEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
 /** For the jsdom project: the matchers, a clean document after each test,
  *  and stand-ins for what jsdom and a test run do not have (the Next.js
@@ -35,13 +36,13 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("next/link", () => ({
-  default: ({ href, children, prefetch: _p, scroll: _s, replace: _r, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string | { pathname?: string }; children?: ReactNode; prefetch?: unknown; scroll?: unknown; replace?: unknown }) => (
+  default: ({ href, children, prefetch: _p, scroll: _s, replace: _r, ...rest }: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { href: string | { pathname?: string }; children?: ReactNode; prefetch?: unknown; scroll?: unknown; replace?: unknown }) => (
     <a href={typeof href === "string" ? href : (href.pathname ?? "")} {...rest}>{children}</a>
   ),
 }));
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, fill: _f, priority: _p, sizes: _s, quality: _q, placeholder: _ph, blurDataURL: _b, unoptimized: _u, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src: string | { src: string }; fill?: unknown; priority?: unknown; quality?: unknown; placeholder?: unknown; blurDataURL?: unknown; unoptimized?: unknown }) => (
+  default: ({ src, alt, fill: _f, priority: _p, sizes: _s, quality: _q, placeholder: _ph, blurDataURL: _b, unoptimized: _u, ...rest }: Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & { src: string | { src: string }; fill?: unknown; priority?: unknown; quality?: unknown; placeholder?: unknown; blurDataURL?: unknown; unoptimized?: unknown }) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={typeof src === "string" ? src : src.src} alt={alt ?? ""} {...rest} />
   ),
@@ -79,10 +80,9 @@ function browser() {
   }));
   vi.stubGlobal("IntersectionObserver", Observer);
   vi.stubGlobal("ResizeObserver", Observer);
-  if (!("scrollTo" in window) || true) window.scrollTo = (() => {}) as typeof window.scrollTo;
+  window.scrollTo = (() => {}) as typeof window.scrollTo;
 }
 
-import { beforeEach } from "vitest";
 beforeEach(() => {
   media.matches.clear();
   browser();

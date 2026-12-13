@@ -12,6 +12,9 @@ const alias = { "@": path.resolve(__dirname, "src") };
 export default defineConfig({
   plugins: [react()],
   resolve: { alias },
+  // the site's PostCSS config is Next.js's (a plugin named by a string),
+  // which Vite refuses. Tests need no styles, so none are processed
+  css: { postcss: { plugins: [] } },
   test: {
     coverage: {
       provider: "v8",

@@ -4,8 +4,12 @@ import type { Store, StoreKind } from "@/lib/admin/store";
  *  src/lib/admin/store.ts. Values are copied in and out as JSON, as the
  *  real backends do, so a test cannot pass by sharing an object.
  *  A ttl is recorded, not enforced: read it with `ttlOf`. */
-const data = new Map<string, string>();
-const ttls = new Map<string, number>();
+// The maps live on globalThis, not in this module: after
+// `vi.resetModules()` a test gets a fresh copy of this file, and the copy
+// the mock holds and the copy the setup empties must still be one store.
+const shared = globalThis as typeof globalThis & { __testStore?: { data: Map<string, string>; ttls: Map<string, number> } };
+shared.__testStore ??= { data: new Map(), ttls: new Map() };
+const { data, ttls } = shared.__testStore;
 
 export const memoryStore: Store = {
   async get<T>(key: string) {
