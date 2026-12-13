@@ -1,10 +1,28 @@
 import type { ReactNode } from "react";
+import { Email } from "@/components/site/Email";
+import { EMAIL_CODE_IN_TEXT, EMAIL_IN_TEXT, encodeEmail } from "@/lib/email-guard";
 
 /**
  * The small markdown the Insights posts use: ##, ###, paragraphs, - and 1.
  * lists, **bold** and *italic*. Anything else is text. A `<Transcript />`
  * tag in the source is dropped; the page renders the transcript itself.
  */
+
+/** an address in the text, plain or already a code (the policies arrive
+ *  with codes), out of a harvester's reach (email-guard.ts) */
+function emails(s: string, key: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = new RegExp(`${EMAIL_CODE_IN_TEXT.source}|${EMAIL_IN_TEXT.source}`, "g");
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(s.slice(last, m.index));
+    out.push(<Email key={`${key}-e${m.index}`} className="inline-link" value={encodeEmail(m[0])} />);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push(s.slice(last));
+  return out;
+}
 
 function inline(s: string, key: number): ReactNode[] {
   const out: ReactNode[] = [];
@@ -13,11 +31,11 @@ function inline(s: string, key: number): ReactNode[] {
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(s))) {
-    if (m.index > last) out.push(s.slice(last, m.index));
-    out.push(m[1] ? <strong key={`${key}-${i++}`}>{m[1]}</strong> : <em key={`${key}-${i++}`}>{m[2]}</em>);
+    if (m.index > last) out.push(...emails(s.slice(last, m.index), `${key}-${last}`));
+    out.push(m[1] ? <strong key={`${key}-${i++}`}>{emails(m[1], `${key}-b${i}`)}</strong> : <em key={`${key}-${i++}`}>{emails(m[2], `${key}-i${i}`)}</em>);
     last = m.index + m[0].length;
   }
-  if (last < s.length) out.push(s.slice(last));
+  if (last < s.length) out.push(...emails(s.slice(last), `${key}-${last}`));
   return out;
 }
 

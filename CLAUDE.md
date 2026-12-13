@@ -143,6 +143,11 @@ From the signed scope. These are contractual, not aspirational.
 - **Every page's metadata goes through `pageMeta()`** in `src/lib/seo.ts`,
   so the canonical URL and the sharing cards never drift. Structured data
   goes through `<JsonLd>`
+- **Every email address shown on the site goes through `<Email>`**
+  (`src/components/site/Email.tsx`, Mike, 13 Dec 2026). Never a
+  `mailto:` or a plain address in JSX, in structured data, or typed into a
+  string in `src/`: a harvester reads the HTML, the page data and the
+  scripts. `src/lib/email-guard.ts` says how it works
 - Prefer editing an existing file to creating a new one
 - Branch, review on the Vercel preview URL, then merge
 - **Local only until told to push.** Commit on a branch as much as you like,

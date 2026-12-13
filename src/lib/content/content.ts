@@ -11,6 +11,7 @@ import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { store } from "@/lib/admin/store";
 import { DEFAULTS, type PageKey, type SiteContent } from "./defaults";
 import { pageSchema, type AnyFieldDef } from "./schema";
+import { EMAIL_IN_TEXT, encodeEmail } from "@/lib/email-guard";
 
 export const CONTENT_TAG = "content";
 
@@ -51,12 +52,39 @@ const readAll = unstable_cache(
   { tags: [CONTENT_TAG] },
 );
 
-/** Every page's words, defaults filled in. */
+/** The content as it leaves for a public page, with its email addresses
+ *  as codes (src/lib/email-guard.ts). Much of it is handed to client
+ *  components, and what they are handed is sent with the page as plain
+ *  text. Two places hold an address: the contact details, which <Email>
+ *  shows, and the policies' words, which Markdown shows. An address typed
+ *  into any other field is left as it is, so it still reads right. */
+function guarded(all: SiteContent): SiteContent {
+  const codes = (text: string) => text.replace(EMAIL_IN_TEXT, (address) => encodeEmail(address));
+  const { privacy, terms, cookies } = all.legal;
+  return {
+    ...all,
+    global: { ...all.global, contact: { ...all.global.contact, email: encodeEmail(all.global.contact.email) } },
+    legal: {
+      ...all.legal,
+      privacy: { ...privacy, body: codes(privacy.body) },
+      terms: { ...terms, body: codes(terms.body) },
+      cookies: { ...cookies, body: codes(cookies.body) },
+    },
+  };
+}
+
+/** Every page's words, defaults filled in, for the public site. */
 export async function getContent(): Promise<SiteContent> {
-  return readAll();
+  return guarded(await readAll());
 }
 
 export async function getPageContent<P extends PageKey>(page: P): Promise<SiteContent[P]> {
+  return (await getContent())[page];
+}
+
+/** A page's words as the team wrote them, addresses and all, for the
+ *  admin's editor. Never for a public page. */
+export async function getPageContentForEdit<P extends PageKey>(page: P): Promise<SiteContent[P]> {
   return (await readAll())[page];
 }
 

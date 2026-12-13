@@ -5,6 +5,7 @@ import { Honeypot } from "@/components/lead/Honeypot";
 import { Turnstile } from "@/components/lead/Turnstile";
 import { useLeadSubmit } from "@/components/lead/useLeadSubmit";
 import { CONTACT_EMAIL } from "@/lib/contact-details";
+import { Email } from "@/components/site/Email";
 import type { ContactContent, GlobalContent } from "@/lib/content/defaults";
 import { useFormWords } from "@/components/site/GlobalWords";
 
@@ -191,7 +192,7 @@ export function ContactForm({ c }: { c: ContactContent["form"] }) {
       {state === "error" ? (
         <p className="lead-error contact-failed" role="alert">
           {f.failedMessage}
-          {CONTACT_EMAIL ? <>, {f.orEmail} {CONTACT_EMAIL.replace("@", " [at] ")}</> : null}.
+          {CONTACT_EMAIL ? <>, {f.orEmail} <Email className="inline-link" value={CONTACT_EMAIL} /></> : null}.
         </p>
       ) : null}
       <button className="btn" type="submit" disabled={pending}>

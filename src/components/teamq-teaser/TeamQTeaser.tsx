@@ -9,6 +9,7 @@ import { Turnstile } from "@/components/lead/Turnstile";
 import { useLeadSubmit } from "@/components/lead/useLeadSubmit";
 import { track } from "@/lib/analytics";
 import { CONTACT_EMAIL } from "@/lib/contact-details";
+import { Email } from "@/components/site/Email";
 import { EMAIL_SHAPE, PERSONAL_DOMAINS } from "@/lib/lead";
 import { mhqBand } from "@/lib/tokens";
 import { ROUTES } from "@/lib/site";
@@ -563,7 +564,7 @@ export function TeamQAsk({ words = ASK_WORDS }: { /** the ask's words, from the 
             {f.failedDetails}
             {CONTACT_EMAIL ? (
               <>
-                , {f.orEmail} <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                , {f.orEmail} <Email className="inline-link" value={CONTACT_EMAIL} />
               </>
             ) : null}
             .

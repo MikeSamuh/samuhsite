@@ -1,13 +1,18 @@
 import { YouTube } from "./YouTube";
+import { EmailLinks } from "@/components/site/Email";
+import { guardEmailsInHtml } from "@/lib/email-guard";
+import { ROUTES } from "@/lib/site";
 
 /**
  * The body of a post written in the admin: HTML from the editor. YouTube
  * embeds the editor placed are swapped for the site's own player, which
- * loads nothing until play is pressed; everything else is set as it came.
+ * loads nothing until play is pressed; an email address is kept out of a
+ * harvester's reach (email-guard.ts); everything else is set as it came.
  */
 const YT_BLOCK = /<div[^>]*data-youtube-video[^>]*>[\s\S]*?<\/div>/gi;
 
-export function RichBody({ html }: { html: string }) {
+export function RichBody({ html: raw }: { html: string }) {
+  const html = guardEmailsInHtml(raw, ROUTES.contact);
   const parts: React.ReactNode[] = [];
   let last = 0;
   let m: RegExpExecArray | null;
@@ -21,5 +26,5 @@ export function RichBody({ html }: { html: string }) {
     last = m.index + m[0].length;
   }
   if (last < html.length) parts.push(<div key={`h${i++}`} className="ins-rich" dangerouslySetInnerHTML={{ __html: html.slice(last) }} />);
-  return <>{parts}</>;
+  return <>{parts}{html.includes("data-email=") ? <EmailLinks /> : null}</>;
 }

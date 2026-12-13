@@ -67,7 +67,8 @@ export function organizationLd(g: GlobalContent) {
     logo: abs("/samuh-logo.png"),
     description: g.footer.about || "Organizational and high-performance consulting. We work with teams on the conditions they work in.",
     slogan: TAGLINE,
-    ...(g.contact.email ? { email: g.contact.email } : {}),
+    // no email here: structured data is plain text, the first place a
+    // harvester looks (Mike, 13 Dec 2026). The phone and the site stay
     ...(g.contact.phone ? { telephone: g.contact.phone.replace(/[^+\d]/g, "") } : {}),
     sameAs: [LINKEDIN_URL, g.footer.youtubeUrl, GOOGLE_BUSINESS_URL].filter(Boolean),
   };

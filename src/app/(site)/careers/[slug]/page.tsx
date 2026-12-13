@@ -9,6 +9,8 @@ import { getPageContent } from "@/lib/content/content";
 import { breadcrumbLd, jobLd, pageMeta } from "@/lib/seo";
 import { CAREERS_PATH } from "@/lib/site";
 import "@/components/insights/insights.css";
+import { Email } from "@/components/site/Email";
+import { encodeEmail } from "@/lib/email-guard";
 
 // Built at deploy for every open role; one opened in the admin after that
 // renders on its first visit. Draft and closed roles are not found
@@ -63,9 +65,13 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <h2 className="sec">{w.howToApply}</h2>
             <p>
               {email ? `${w.writeTo} ` : null}
-              <a className="inline-link" href={applyHref(job.apply)} {...(email ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                {email ? job.apply : <>{w.apply} <span className="arrow">&rarr;</span></>}
-              </a>
+              {email ? (
+                <Email className="inline-link" value={encodeEmail(job.apply)} />
+              ) : (
+                <a className="inline-link" href={applyHref(job.apply)} target="_blank" rel="noopener noreferrer">
+                  {w.apply} <span className="arrow">&rarr;</span>
+                </a>
+              )}
               {email ? "." : null}
             </p>
             <p className="ins-back"><Link href={CAREERS_PATH} className="inline-link">{w.all} <span className="arrow">&rarr;</span></Link></p>

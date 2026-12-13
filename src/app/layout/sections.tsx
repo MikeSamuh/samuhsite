@@ -1,6 +1,7 @@
 "use client";
 
 import { useGlobalWords } from "@/components/site/GlobalWords";
+import { Email } from "@/components/site/Email";
 import { Fragment, useEffect, useId, useRef, useState, type TouchEvent } from "react";
 import { preload } from "react-dom";
 import { REPORT } from "@/lib/report";
@@ -883,8 +884,9 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
             <span className="L-foot-link L-foot-todo">TODO(content): phone number</span>
           )}
           {g.contact.email ? (
-            // the address written out and clickable (Calina, 9 Dec 2026; it was "[at]" against harvesters)
-            <a className="L-foot-link" href={`mailto:${g.contact.email}`}>{g.contact.email}</a>
+            // the address written out and clickable (Calina, 9 Dec 2026; it was "[at]" against harvesters),
+            // and out of a harvester's reach again without changing how it reads (Mike, 13 Dec 2026)
+            <Email className="L-foot-link" value={g.contact.email} />
           ) : (
             <span className="L-foot-link L-foot-todo">TODO(content): email address</span>
           )}

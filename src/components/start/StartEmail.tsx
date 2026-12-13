@@ -8,6 +8,7 @@ import { Honeypot } from "@/components/lead/Honeypot";
 import { Turnstile } from "@/components/lead/Turnstile";
 import { useLeadSubmit } from "@/components/lead/useLeadSubmit";
 import { CONTACT_EMAIL } from "@/lib/contact-details";
+import { Email } from "@/components/site/Email";
 import type { StartContent } from "@/lib/content/defaults";
 import { fill } from "@/lib/content/shared";
 import { EMAIL_SHAPE } from "@/lib/lead";
@@ -125,7 +126,7 @@ function EmailBox({ c, intent, talk, utm = [] }: { c: StartContent["form"]; inte
           {f.failed}
           {CONTACT_EMAIL ? (
             <>
-              , {f.orEmail} <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              , {f.orEmail} <Email className="inline-link" value={CONTACT_EMAIL} />
             </>
           ) : null}
           .
