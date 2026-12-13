@@ -875,11 +875,13 @@ export function Footer({ content }: { /** site-wide words from the admin; the de
           {/* the direct details (Wilfred, 5 Nov 2026): the phone dialable, the
               email written with [at] and without a mailto so harvesters get less */}
           {g.contact.phone ? (
-            <>
+            <span className="L-foot-phone">
               <a className="L-foot-link" href={`tel:${g.contact.phone.replace(/[^+\d]/g, "")}`}>{g.contact.phone}</a>
-              {/* the number as letters, for fun (Wilfred, 6 Nov 2026): grey, small, under the number */}
-              {g.contact.vanity ? <span className="L-foot-vanity">{g.contact.vanity}</span> : null}
-            </>
+              {/* the number as letters, for fun (Wilfred, 6 Nov 2026): grey, small, under the number;
+                  in parentheses and centred under it (Mike, 13 Dec 2026). Parentheses typed in the
+                  admin are not doubled */}
+              {g.contact.vanity ? <span className="L-foot-vanity">({g.contact.vanity.replace(/^\(|\)$/g, "")})</span> : null}
+            </span>
           ) : (
             <span className="L-foot-link L-foot-todo">TODO(content): phone number</span>
           )}

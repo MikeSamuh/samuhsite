@@ -198,7 +198,18 @@ describe("Footer", () => {
     const phone = screen.getByRole("link", { name: g.contact.phone });
     expect(phone).toHaveAttribute("href", `tel:${g.contact.phone.replace(/[^+\d]/g, "")}`);
     expect(phone.getAttribute("href")).toMatch(/^tel:\+\d+$/);
-    expect(document.querySelector(".L-foot-vanity")).toHaveTextContent(g.contact.vanity);
+    // in parentheses, in one box with the number so it can sit centred under it
+    expect(document.querySelector(".L-foot-vanity")?.textContent).toBe(`(${g.contact.vanity})`);
+    expect(document.querySelector(".L-foot-vanity")?.parentElement).toBe(document.querySelector(".L-foot-phone"));
+    expect(document.querySelector(".L-foot-phone a")).toHaveAttribute("href", `tel:${g.contact.phone.replace(/[^+\d]/g, "")}`);
+  });
+
+  it("does not double parentheses an editor typed round the lettered number, and shows none when it is empty", () => {
+    const { container, rerender } = render(<Footer content={{ ...g, contact: { ...g.contact, vanity: "(1 MIND)" } }} />);
+    expect(container.querySelector(".L-foot-vanity")?.textContent).toBe("(1 MIND)");
+    rerender(<Footer content={{ ...g, contact: { ...g.contact, vanity: "" } }} />);
+    expect(container.querySelector(".L-foot-vanity")).toBeNull();
+    expect(container.querySelector(".L-foot-phone a")).not.toBeNull();
   });
 
   it("leaves a visible TODO(content), not a guess, where a contact detail is missing", () => {
