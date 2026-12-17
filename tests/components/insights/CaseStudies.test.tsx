@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CaseStudies } from "@/components/insights/CaseStudies";
 import { DEFAULTS, type InsightsContent } from "@/lib/content/defaults";
 import { stubGtag } from "../helpers";
+import { isPublicFile } from "../../app/pages/_kit";
 
 const vercel = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("@vercel/analytics", () => ({ track: vercel.track }));
@@ -14,6 +15,16 @@ const item = (over: Partial<Item>): Item => ({ ...base.items[0], ...over });
 const cases = (items: Item[]): InsightsContent["cases"] => ({ ...base, items });
 
 describe("CaseStudies", () => {
+  it("ships a cover and a PDF for each case study, and no cover is a photo of people", () => {
+    for (const it of base.items) {
+      expect(isPublicFile(it.cover), it.cover).toBe(true);
+      expect(isPublicFile(it.url), it.url).toBe(true);
+      // Mike, 17 Dec 2026: a drawing, not a real photo. The photos of
+      // sessions live in /testimonials
+      expect(it.cover.startsWith("/testimonials/"), it.cover).toBe(false);
+    }
+  });
+
   it("renders a card for each case study that has a file, the whole card the download", () => {
     const items = [item({ slug: "one", title: "First study", tag: "Tag one", line: "Line one", url: "/files/one.pdf" }), item({ slug: "two", title: "Second study", tag: "Tag two", line: "", url: "/files/two.pdf" })];
     render(<CaseStudies c={cases(items)} />);
