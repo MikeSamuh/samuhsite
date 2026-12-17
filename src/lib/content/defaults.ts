@@ -763,7 +763,7 @@ export const DEFAULTS = {
       cta: "Download the case study",
       items: [
         { slug: "case-study", tag: "Fortune 10 healthcare company", title: "1 high-performance practice. 90 days. Measurable change.", line: "How the leadership team within a Fortune 10 healthcare company strengthened its ability to navigate a challenging business environment by ritualizing a new team practice.", cover: "/case-study.png", url: "/samuh-leadership-team-performance-case-study.pdf" },
-        { slug: "professional-services-case-study", tag: "Professional services firm", title: "The firm was growing faster than it could transfer expertise.", line: "Samuh helped embed learning into the flow of work: +23% capacity to perform at eight months, measured by TeamQ.", cover: "/testimonials/psf-2.jpg", url: "/samuh-professional-services-case-study.pdf" },
+        { slug: "professional-services-case-study", tag: "Professional services firm", title: "The firm was growing faster than it could transfer expertise.", line: "Samuh helped embed learning into the flow of work: +23% capacity to perform at eight months, measured by TeamQ.", cover: "/case-study-professional-services.webp", url: "/samuh-professional-services-case-study.pdf" },
       ],
     },
     feed: {
